@@ -153,6 +153,15 @@
       transform: scale(1.1);
       box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #ffffff, 0 0 12px rgba(255, 255, 255, 0.55);
     }
+
+    /* Header glossy khas PS3 Piano Black (dengan kilau lak hitam & aksen krom tipis) */
+    .ps3-piano-black {
+      background-color: #07080a;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 28%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0.06) 76%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(180deg, #1b1e24 0%, #090b0f 48%, #020305 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+    }
   </style>
 </head>
 <body class="bg-ps-canvas text-slate-800 font-sans antialiased min-h-screen flex flex-col">
@@ -653,13 +662,13 @@
 
         <!-- KARTU PS3 -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
-          <div class="p-6 bg-slate-100 border-b border-slate-200">
+          <div class="p-6 ps3-piano-black text-white border-b border-zinc-700/80">
             <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Ekonomis</span>
-              <span class="text-xs font-semibold text-slate-500">Generasi 7</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/15 text-zinc-100 border border-white/25">Ekonomis</span>
+              <span class="text-xs font-semibold text-zinc-300">Generasi 7</span>
             </div>
-            <h3 class="text-2xl font-extrabold text-slate-900">PlayStation 3</h3>
-            <p class="text-xs text-slate-600 mt-0.5">Slim / Super Slim 250GB–500GB Full Game</p>
+            <h3 class="text-2xl font-extrabold text-white tracking-tight">PlayStation 3</h3>
+            <p class="text-xs text-zinc-300 mt-0.5">Slim / Super Slim 250GB–500GB Full Game</p>
           </div>
 
           <div class="p-6 space-y-4 flex-1 flex flex-col">

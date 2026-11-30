@@ -691,59 +691,57 @@
       <!-- Grid 2 Grafik: Donut Modal Awal + Horizontal Bar Operasional -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-        <!-- Kartu Donut: Komposisi Modal Awal -->
+        <!-- Kartu Donut: Komposisi Modal Awal (Dinamis mengikuti Simulator) -->
         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col">
           <div class="mb-4">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-ps-blue bg-ps-light px-2.5 py-0.5 rounded-full mb-1.5">Skenario Rekomendasi</span>
-            <h2 class="text-lg font-bold text-slate-900">Komposisi Modal Awal Hybrid 5 Unit</h2>
-            <p class="text-xs text-slate-500 mt-0.5">3 Unit PS4 Slim + 2 Unit PS5 Slim — Total Peralatan: <strong class="text-slate-800">Rp65.000.000</strong></p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ps-blue bg-ps-light px-2.5 py-0.5 rounded-full mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-ps-blue animate-pulse"></span>
+              Dinamis • Sinkron Simulator
+            </span>
+            <h2 id="modal-donut-title" class="text-lg font-bold text-slate-900">Komposisi Modal Awal (5 Unit)</h2>
+            <p id="modal-donut-sub" class="text-xs text-slate-500 mt-0.5">3× PS4 Slim + 2× PS5 Slim — Total Peralatan: <strong class="text-slate-800">Rp65.000.000</strong></p>
           </div>
 
           <div class="relative h-64 sm:h-72 w-full my-2">
             <canvas id="modalDonutChart"></canvas>
           </div>
 
-          <!-- Rincian Daftar Item Modal -->
-          <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs sm:text-sm">
-            <div class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#003791]"></span>2 Unit PS5 Slim Resmi</span><span class="font-bold text-slate-800">Rp21.000.000</span></div>
-            <div class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#0070D1]"></span>5 Unit TV LED 43 inci</span><span class="font-bold text-slate-800">Rp17.500.000</span></div>
-            <div class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#38BDF8]"></span>3 Unit PS4 Slim + 2 Stik</span><span class="font-bold text-slate-800">Rp9.900.000</span></div>
-            <div class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#6366F1]"></span>Renovasi Ringan, AC/Kipas, Stabilizer &amp; CCTV</span><span class="font-bold text-slate-800">Rp6.600.000</span></div>
-            <div class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#10B981]"></span>Sofa/Bean Bag, Meja &amp; Bracket (5 set)</span><span class="font-bold text-slate-800">Rp5.000.000</span></div>
-            <div class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#F59E0B]"></span>Langganan Game (PS Plus Extra) &amp; Game Bola</span><span class="font-bold text-slate-800">Rp3.000.000</span></div>
-            <div class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#94A3B8]"></span>2 Stik PS5 DualSense Tambahan</span><span class="font-bold text-slate-800">Rp2.000.000</span></div>
-          </div>
+          <!-- Rincian Daftar Item Modal (Dirender Dinamis) -->
+          <div id="modal-donut-list" class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs sm:text-sm"></div>
 
           <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
             <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
             </svg>
-            <span><strong>Catatan:</strong> Belum termasuk biaya sewa tempat sekitar <strong>Rp15.000.000 – Rp25.000.000/tahun</strong> jika menyewa kios di luar rumah sendiri.</span>
+            <span id="modal-rent-note"><strong>Catatan Sewa Tempat:</strong> Input sewa saat ini <strong>Rp1.500.000/bln</strong> (<strong>Rp18.000.000/tahun</strong>), dihitung di beban operasional bulanan.</span>
           </div>
         </div>
 
-        <!-- Kartu Horizontal Bar: Rincian Operasional Bulanan -->
+        <!-- Kartu Horizontal Bar: Rincian Operasional Bulanan (Dinamis mengikuti Simulator) -->
         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col">
           <div class="mb-4">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full mb-1.5">Beban Tetap Bulanan</span>
-            <h2 class="text-lg font-bold text-slate-900">Rincian Operasional Bulanan (5 Unit)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Total: <strong class="text-slate-800">Rp6.000.000/bulan</strong> atau <strong class="text-slate-800">Rp200.000/hari</strong> (skema sewa kios &amp; 1 penjaga)</p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              Dinamis • Sinkron Simulator
+            </span>
+            <h2 id="modal-opex-title" class="text-lg font-bold text-slate-900">Rincian Operasional Bulanan (5 Unit)</h2>
+            <p id="modal-opex-sub" class="text-xs text-slate-500 mt-0.5">Total: <strong class="text-slate-800">Rp6.025.000/bulan</strong> atau <strong class="text-slate-800">Rp200.833/hari</strong></p>
           </div>
 
           <div class="relative h-72 sm:h-80 w-full my-2">
             <canvas id="opexBarChart"></canvas>
           </div>
 
-          <div class="mt-auto pt-4 border-t border-slate-100 grid grid-cols-2 gap-3">
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-              <div class="text-xs text-slate-500 font-medium">Skema Sewa Kios + Penjaga</div>
-              <div class="text-lg font-extrabold text-slate-900 mt-0.5">Rp6.000.000<span class="text-xs font-normal text-slate-500">/bln</span></div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Rp200.000 / hari</div>
+          <div class="mt-auto pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+              <div class="text-xs text-slate-600 font-semibold">Konfigurasi Aktif Saat Ini</div>
+              <div id="modal-opex-current-val" class="text-lg font-extrabold text-slate-900 mt-0.5">Rp6.025.000<span class="text-xs font-normal text-slate-500">/bln</span></div>
+              <div id="modal-opex-current-sub" class="text-[11px] text-slate-500 mt-0.5">Rp200.833 / hari</div>
             </div>
-            <div class="bg-emerald-50 rounded-xl p-3.5 border border-emerald-100">
-              <div class="text-xs text-emerald-700 font-medium">Rumah Sendiri + Jaga Sendiri</div>
-              <div class="text-lg font-extrabold text-emerald-800 mt-0.5">Rp2.550.000<span class="text-xs font-normal text-emerald-600">/bln</span></div>
-              <div class="text-[11px] text-emerald-700 mt-0.5">Rp85.000 / hari (Hemat 57%)</div>
+            <div class="bg-emerald-50/90 rounded-xl p-3.5 border border-emerald-200/80">
+              <div class="text-xs text-emerald-700 font-semibold">Pembanding: Rumah + Jaga Sendiri</div>
+              <div id="modal-opex-self-val" class="text-lg font-extrabold text-emerald-800 mt-0.5">Rp2.525.000<span class="text-xs font-normal text-emerald-600">/bln</span></div>
+              <div id="modal-opex-self-sub" class="text-[11px] text-emerald-700 mt-0.5">Rp84.167 / hari (Hemat 58%)</div>
             </div>
           </div>
         </div>
@@ -2023,20 +2021,22 @@
           opexBadgeEl.textContent = 'Opex: ' + formatRupiah(opexMonthly) + '/bln';
         }
 
-        // Sinkronkan seluruh batang grafik Operasional di Tab 2 jika sudah diinisialisasi
-        if (state.opexBarChart) {
-          state.opexBarChart.data.labels[0] =
-            penjagaQty > 0 ? `Gaji Penjaga (${penjagaQty} org)` : 'Gaji Penjaga (Jaga Sendiri)';
-          state.opexBarChart.data.labels[4] = `Internet (${ispProvider.shortName} ${ispPkg.speed})`;
-          state.opexBarChart.data.datasets[0].data = [
-            totalGajiPenjaga,
-            sewaBulanan,
-            FIXED_UTILITY_OPEX.listrik,
-            FIXED_UTILITY_OPEX.servis,
-            ispPkg.price,
-          ];
-          state.opexBarChart.update();
-        }
+        // Sinkronkan seluruh Tab 2 (Rincian Modal & Operasional) mengikuti input Simulator
+        updateModalBreakdownUI({
+          uPs3,
+          uPs4,
+          uPs5,
+          totalUnits,
+          totalModal,
+          sewaBulanan,
+          penjagaQty,
+          penjagaGajiPerOrg,
+          totalGajiPenjaga,
+          ispProvider,
+          ispPkg,
+          opexMonthly,
+          opexDaily,
+        });
 
         // Pendapatan Sewa per Jam (gabungan semua unit aktif bersamaan)
         const hourlyAllUnits = (uPs3 * tarifPs3) + (uPs4 * tarifPs4) + (uPs5 * tarifPs5);
@@ -2218,35 +2218,218 @@
     }
 
     /**
+     * Menghitung rincian item modal awal dinamis sesuai jumlah PS3 / PS4 / PS5 di Simulator
+     */
+    function buildModalItems(uPs3, uPs4, uPs5) {
+      const items = [];
+      const ps45Units = uPs4 + uPs5;
+
+      if (uPs5 > 0) {
+        items.push({
+          label: `${uPs5} Unit PS5 Slim Resmi`,
+          value: uPs5 * 10500000,
+          color: '#003791',
+        });
+      }
+      if (ps45Units > 0) {
+        items.push({
+          label: `${ps45Units} Unit TV LED 43 inci (PS4/PS5)`,
+          value: ps45Units * 3500000,
+          color: '#0070D1',
+        });
+      }
+      if (uPs4 > 0) {
+        items.push({
+          label: `${uPs4} Unit PS4 Slim + 2 Stik`,
+          value: uPs4 * 3300000,
+          color: '#38BDF8',
+        });
+      }
+      if (uPs3 > 0) {
+        items.push({
+          label: `${uPs3} Unit Paket PS3 (Konsol + TV + Setup)`,
+          value: uPs3 * 5000000,
+          color: '#0EA5E9',
+        });
+      }
+      if (ps45Units > 0) {
+        items.push({
+          label: 'Renovasi Ringan, AC/Kipas, Stabilizer & CCTV',
+          value: 6600000,
+          color: '#6366F1',
+        });
+        items.push({
+          label: `Sofa/Bean Bag, Meja & Bracket (${ps45Units} set)`,
+          value: ps45Units * 1000000,
+          color: '#10B981',
+        });
+        items.push({
+          label: 'Langganan Game (PS Plus Extra) & Game Bola',
+          value: (uPs4 * 300000) + (uPs5 * 1050000),
+          color: '#F59E0B',
+        });
+      }
+      if (uPs5 > 0) {
+        items.push({
+          label: `${uPs5} Stik PS5 DualSense Tambahan`,
+          value: uPs5 * 1000000,
+          color: '#94A3B8',
+        });
+      }
+
+      return items;
+    }
+
+    /**
+     * Memperbarui seluruh teks, daftar rincian, kartu perbandingan, & grafik di Tab 2
+     */
+    function updateModalBreakdownUI(data) {
+      state.lastModalData = data;
+      const items = buildModalItems(data.uPs3, data.uPs4, data.uPs5);
+
+      // 1. Kartu Donut Modal Awal
+      const titleEl = document.getElementById('modal-donut-title');
+      if (titleEl) {
+        titleEl.textContent =
+          data.totalUnits > 0
+            ? `Komposisi Modal Awal (${data.totalUnits} Unit)`
+            : 'Komposisi Modal Awal (Belum Ada Unit)';
+      }
+
+      const subEl = document.getElementById('modal-donut-sub');
+      if (subEl) {
+        const parts = [];
+        if (data.uPs3 > 0) parts.push(`${data.uPs3}× PS3`);
+        if (data.uPs4 > 0) parts.push(`${data.uPs4}× PS4 Slim`);
+        if (data.uPs5 > 0) parts.push(`${data.uPs5}× PS5 Slim`);
+        const unitDesc = parts.length > 0 ? parts.join(' + ') : 'Pilih minimal 1 unit di Simulator';
+        subEl.innerHTML = `${unitDesc} — Total Peralatan: <strong class="text-slate-800">${formatRupiah(data.totalModal)}</strong>`;
+      }
+
+      const listEl = document.getElementById('modal-donut-list');
+      if (listEl) {
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="text-center text-xs text-slate-500 py-3">Belum ada unit konsol dipilih pada tab Simulator.</div>';
+        } else {
+          listEl.innerHTML = items
+            .map((item) => {
+              const pct = data.totalModal > 0 ? formatDecimal((item.value / data.totalModal) * 100, 1) : '0,0';
+              return `
+                <div class="flex justify-between items-center gap-2">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.color};"></span>
+                    <span class="truncate text-slate-700">${item.label}</span>
+                  </span>
+                  <span class="font-bold text-slate-800 whitespace-nowrap">${formatRupiah(item.value)} <span class="text-[11px] font-medium text-slate-500">(${pct}%)</span></span>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      const rentNoteEl = document.getElementById('modal-rent-note');
+      if (rentNoteEl) {
+        if (data.sewaBulanan > 0) {
+          rentNoteEl.innerHTML =
+            `<strong>Catatan Sewa Tempat:</strong> Input sewa saat ini <strong>${formatRupiah(data.sewaBulanan)}/bln</strong> (<strong>${formatRupiah(data.sewaBulanan * 12)}/tahun</strong>), dihitung pada beban operasional bulanan di samping.`;
+        } else {
+          rentNoteEl.innerHTML =
+            '<strong>Catatan Sewa Tempat:</strong> Saat ini Anda memilih <strong>tempat sendiri (Rp0/bln)</strong>, sehingga tidak ada tambahan biaya sewa kios.';
+        }
+      }
+
+      if (state.modalDonutChart) {
+        if (items.length === 0) {
+          state.modalDonutChart.data.labels = ['Belum ada unit'];
+          state.modalDonutChart.data.datasets[0].data = [1];
+          state.modalDonutChart.data.datasets[0].backgroundColor = ['#CBD5E1'];
+        } else {
+          state.modalDonutChart.data.labels = items.map((i) => i.label);
+          state.modalDonutChart.data.datasets[0].data = items.map((i) => i.value);
+          state.modalDonutChart.data.datasets[0].backgroundColor = items.map((i) => i.color);
+        }
+        state.modalDonutChart.update();
+      }
+
+      // 2. Kartu Horizontal Bar Operasional Bulanan
+      const opexTitleEl = document.getElementById('modal-opex-title');
+      if (opexTitleEl) {
+        opexTitleEl.textContent = `Rincian Operasional Bulanan (${data.totalUnits} Unit)`;
+      }
+
+      const opexSubEl = document.getElementById('modal-opex-sub');
+      if (opexSubEl) {
+        const guardDesc = data.penjagaQty > 0 ? `${data.penjagaQty} penjaga` : 'jaga sendiri';
+        const rentDesc = data.sewaBulanan > 0 ? `sewa ${formatRupiah(data.sewaBulanan)}` : 'tempat sendiri';
+        opexSubEl.innerHTML =
+          `Total: <strong class="text-slate-800">${formatRupiah(data.opexMonthly)}/bulan</strong> atau <strong class="text-slate-800">${formatRupiah(data.opexDaily)}/hari</strong> (${rentDesc} • ${guardDesc} • ${data.ispProvider.shortName} ${data.ispPkg.speed})`;
+      }
+
+      const selfOpexMonthly = FIXED_UTILITY_OPEX.listrik + FIXED_UTILITY_OPEX.servis + data.ispPkg.price;
+      const selfOpexDaily = selfOpexMonthly / 30;
+      const savingsPct =
+        data.opexMonthly > selfOpexMonthly
+          ? Math.round(((data.opexMonthly - selfOpexMonthly) / data.opexMonthly) * 100)
+          : 0;
+
+      const curValEl = document.getElementById('modal-opex-current-val');
+      const curSubEl = document.getElementById('modal-opex-current-sub');
+      const selfValEl = document.getElementById('modal-opex-self-val');
+      const selfSubEl = document.getElementById('modal-opex-self-sub');
+
+      if (curValEl) {
+        curValEl.innerHTML = `${formatRupiah(data.opexMonthly)}<span class="text-xs font-normal text-slate-500">/bln</span>`;
+      }
+      if (curSubEl) {
+        curSubEl.textContent = `${formatRupiah(data.opexDaily)} / hari`;
+      }
+      if (selfValEl) {
+        selfValEl.innerHTML = `${formatRupiah(selfOpexMonthly)}<span class="text-xs font-normal text-emerald-600">/bln</span>`;
+      }
+      if (selfSubEl) {
+        selfSubEl.textContent =
+          savingsPct > 0
+            ? `${formatRupiah(selfOpexDaily)} / hari (Hemat ${savingsPct}%)`
+            : `${formatRupiah(selfOpexDaily)} / hari (Sudah mode paling hemat)`;
+      }
+
+      if (state.opexBarChart) {
+        state.opexBarChart.data.labels = [
+          data.penjagaQty > 0 ? `Gaji Penjaga (${data.penjagaQty} org)` : 'Gaji Penjaga (Jaga Sendiri)',
+          'Sewa Tempat (Bulanan)',
+          'Listrik (TV, PS, AC)',
+          'Dana Servis Stik & Perawatan',
+          `Internet (${data.ispProvider.shortName} ${data.ispPkg.speed})`,
+        ];
+        state.opexBarChart.data.datasets[0].data = [
+          data.totalGajiPenjaga,
+          data.sewaBulanan,
+          FIXED_UTILITY_OPEX.listrik,
+          FIXED_UTILITY_OPEX.servis,
+          data.ispPkg.price,
+        ];
+        state.opexBarChart.update();
+      }
+    }
+
+    /**
      * Inisialisasi Grafik Tab 2 (Donut Modal Awal & Horizontal Bar Operasional)
      */
     function initModalCharts() {
-      // 1. Donut Chart: Komposisi Modal Awal (Rp65.000.000)
+      const d = state.lastModalData;
+      const items = d ? buildModalItems(d.uPs3, d.uPs4, d.uPs5) : buildModalItems(0, 3, 2);
+
+      // 1. Donut Chart: Komposisi Modal Awal (Dinamis mengikuti Simulator)
       const donutCtx = document.getElementById('modalDonutChart').getContext('2d');
       state.modalDonutChart = new Chart(donutCtx, {
         type: 'doughnut',
         data: {
-          labels: [
-            '2 Unit PS5 Slim Resmi',
-            '5 Unit TV LED 43 inci',
-            '3 Unit PS4 Slim + 2 Stik',
-            'Renovasi, AC/Kipas, Stabilizer & CCTV',
-            'Sofa/Bean Bag, Meja & Bracket (5 set)',
-            'PS Plus Extra & Game Bola',
-            '2 Stik PS5 DualSense Tambahan',
-          ],
+          labels: items.length > 0 ? items.map((i) => i.label) : ['Belum ada unit'],
           datasets: [
             {
-              data: [21000000, 17500000, 9900000, 6600000, 5000000, 3000000, 2000000],
-              backgroundColor: [
-                '#003791',
-                '#0070D1',
-                '#38BDF8',
-                '#6366F1',
-                '#10B981',
-                '#F59E0B',
-                '#94A3B8',
-              ],
+              data: items.length > 0 ? items.map((i) => i.value) : [1],
+              backgroundColor: items.length > 0 ? items.map((i) => i.color) : ['#CBD5E1'],
               borderWidth: 2,
               borderColor: '#FFFFFF',
               hoverOffset: 8,
@@ -2265,8 +2448,12 @@
               cornerRadius: 10,
               callbacks: {
                 label: (ctx) => {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
+                  if (state.lastModalData && state.lastModalData.totalUnits === 0) {
+                    return ' Belum ada unit konsol dipilih';
+                  }
                   const val = ctx.raw;
-                  const pct = ((val / 65000000) * 100).toFixed(1).replace('.', ',');
+                  const pct = ((val / total) * 100).toFixed(1).replace('.', ',');
                   return ` ${formatRupiah(val)} (${pct}%)`;
                 },
               },
@@ -2275,21 +2462,23 @@
         },
       });
 
-      // 2. Horizontal Bar Chart: Rincian Operasional Bulanan (sinkron dengan input simulator)
+      // 2. Horizontal Bar Chart: Rincian Operasional Bulanan (Dinamis mengikuti Simulator)
       const opexCtx = document.getElementById('opexBarChart').getContext('2d');
-      const initIspProv = getCurrentIspProvider();
-      const initIspPkg = getCurrentIspPackage();
-      const initSewa = Math.max(0, parseInt(document.getElementById('input-sewa').value, 10) || 0);
-      const initPenjagaQty = Math.max(0, parseInt(document.getElementById('input-penjaga-qty').value, 10) || 0);
-      const initPenjagaGaji = Math.max(0, parseInt(document.getElementById('input-penjaga-gaji').value, 10) || 0);
-      const initTotalGaji = initPenjagaQty * initPenjagaGaji;
+      const initIspProv = d ? d.ispProvider : getCurrentIspProvider();
+      const initIspPkg = d ? d.ispPkg : getCurrentIspPackage();
+      const initSewa = d ? d.sewaBulanan : Math.max(0, parseInt(document.getElementById('input-sewa').value, 10) || 0);
+      const initPenjagaQty = d ? d.penjagaQty : Math.max(0, parseInt(document.getElementById('input-penjaga-qty').value, 10) || 0);
+      const initTotalGaji = d
+        ? d.totalGajiPenjaga
+        : initPenjagaQty * Math.max(0, parseInt(document.getElementById('input-penjaga-gaji').value, 10) || 0);
+
       state.opexBarChart = new Chart(opexCtx, {
         type: 'bar',
         data: {
           labels: [
             initPenjagaQty > 0 ? `Gaji Penjaga (${initPenjagaQty} org)` : 'Gaji Penjaga (Jaga Sendiri)',
-            'Sewa Tempat (Prorata)',
-            'Listrik (5 TV, 5 PS, AC)',
+            'Sewa Tempat (Bulanan)',
+            'Listrik (TV, PS, AC)',
             'Dana Servis Stik & Perawatan',
             `Internet (${initIspProv.shortName} ${initIspPkg.speed})`,
           ],

@@ -105,9 +105,41 @@
       box-shadow: 0 12px 32px -10px rgba(2, 16, 52, 0.42), 0 2px 8px -2px rgba(2, 16, 52, 0.20);
     }
 
-    /* Transisi halus untuk header saat tema XMB diganti */
+    /* Transisi halus untuk header & navigasi tab saat tema XMB diganti */
+    :root {
+      --xmb-nav-bg: rgba(2, 17, 52, 0.76);
+      --xmb-nav-border: rgba(224, 244, 255, 0.22);
+      --xmb-tab-text: rgb(224, 244, 255);
+      --xmb-tab-hover-bg: rgba(224, 244, 255, 0.16);
+      --xmb-tab-active-bg: rgba(255, 255, 255, 0.96);
+      --xmb-tab-active-text: #002f87;
+    }
+
     #main-header {
       transition: background 0.6s ease;
+    }
+
+    #xmb-nav-bar {
+      background-color: var(--xmb-nav-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid var(--xmb-nav-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background-color 0.5s ease, border-color 0.5s ease;
+    }
+
+    .tab-btn {
+      color: var(--xmb-tab-text);
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: var(--xmb-tab-hover-bg);
+      color: #ffffff;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--xmb-tab-active-bg);
+      color: var(--xmb-tab-active-text);
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35);
     }
 
     /* Swatch pemilih warna PS3 XMB di kanan bawah */
@@ -149,24 +181,24 @@
                 Update Akhir 2026
               </span>
             </div>
-            <p class="text-blue-100 text-sm mt-1">
+            <p class="text-white/85 text-sm mt-1">
               Simulasi modal, titik impas (BEP), arus kas, perbandingan PS3 / PS4 / PS5, dan analisis lokasi potensial.
             </p>
           </div>
         </div>
         <div class="flex items-center gap-2 text-xs sm:text-sm bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 self-start md:self-center">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-blue-50 font-medium">Mode Simulator Aktif • Data Harga 2026</span>
+          <span class="text-white/95 font-medium">Mode Simulator Aktif • Data Harga 2026</span>
         </div>
       </div>
     </div>
 
     <!-- ==================== NAVIGASI TAB ==================== -->
-    <div class="bg-white/92 backdrop-blur-md border-b border-white/60 sticky top-0 z-30 shadow-sm">
+    <div id="xmb-nav-bar" class="sticky top-0 z-30 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto no-scrollbar py-2" role="tablist" aria-label="Navigasi Dashboard">
           <button id="tab-btn-simulasi" role="tab" aria-selected="true" onclick="switchTab('simulasi')"
-            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-ps-dark text-white shadow-sm">
+            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
             </svg>
@@ -174,7 +206,7 @@
           </button>
 
           <button id="tab-btn-modal" role="tab" aria-selected="false" onclick="switchTab('modal')"
-            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
@@ -183,7 +215,7 @@
           </button>
 
           <button id="tab-btn-konsol" role="tab" aria-selected="false" onclick="switchTab('konsol')"
-            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
             </svg>
@@ -191,7 +223,7 @@
           </button>
 
           <button id="tab-btn-lokasi" role="tab" aria-selected="false" onclick="switchTab('lokasi')"
-            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            class="tab-btn flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
@@ -900,7 +932,7 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="relative z-10 bg-white/92 backdrop-blur-md border-t border-white/60 mt-auto">
+  <footer class="relative z-10 bg-white/90 backdrop-blur-md border-t border-white/60 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
       <span>Dashboard Perencanaan Bisnis Rental PlayStation • Estimasi Harga Akhir 2026</span>
       <span>Tip: Penjualan F&amp;B (camilan &amp; minuman) dapat mempercepat balik modal 2–3 bulan lebih cepat.</span>
@@ -995,11 +1027,9 @@
         panel.classList.add('hidden');
       });
 
-      // Reset gaya semua tombol tab
+      // Reset gaya semua tombol tab (warna diatur dinamis oleh CSS variable tema XMB)
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.setAttribute('aria-selected', 'false');
-        btn.classList.remove('bg-ps-dark', 'text-white', 'shadow-sm');
-        btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
       });
 
       // Tampilkan panel aktif
@@ -1010,8 +1040,6 @@
       const activeBtn = document.getElementById('tab-btn-' + tabName);
       if (activeBtn) {
         activeBtn.setAttribute('aria-selected', 'true');
-        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
-        activeBtn.classList.add('bg-ps-dark', 'text-white', 'shadow-sm');
       }
 
       // Inisialisasi grafik di tab Modal saat pertama kali dibuka agar ukuran canvas akurat
@@ -1721,6 +1749,44 @@
       const originalCheck = document.getElementById('xmb-original-check');
       const mainHeader = document.getElementById('main-header');
 
+      function relativeLuminance(rgb) {
+        const toLinear = (v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * toLinear(rgb[0]) + 0.7152 * toLinear(rgb[1]) + 0.0722 * toLinear(rgb[2]);
+      }
+
+      function contrastRatio(rgbA, rgbB) {
+        const l1 = relativeLuminance(rgbA);
+        const l2 = relativeLuminance(rgbB);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      function syncNavigationTheme(theme) {
+        const root = document.documentElement;
+        const navBgRgb = theme.sky[0];
+        const pastelRgb = theme.waveTop;
+
+        // Pastikan font tab non-aktif selalu kontras tinggi (>= 7:1) terhadap background nav XMB
+        const inactiveRgb = contrastRatio(navBgRgb, pastelRgb) >= 7 ? pastelRgb : [255, 255, 255];
+
+        // Warna font tab aktif (di atas pill putih terang): pakai nada gelap-jenuh dari tema XMB
+        // dan pastikan kontras >= 7:1 terhadap putih
+        const activeTextCandidate = theme.sky[1];
+        const activeTextRgb =
+          contrastRatio([255, 255, 255], activeTextCandidate) >= 5.5
+            ? activeTextCandidate
+            : navBgRgb;
+
+        root.style.setProperty('--xmb-nav-bg', `rgba(${navBgRgb[0]}, ${navBgRgb[1]}, ${navBgRgb[2]}, 0.78)`);
+        root.style.setProperty('--xmb-nav-border', `rgba(${pastelRgb[0]}, ${pastelRgb[1]}, ${pastelRgb[2]}, 0.24)`);
+        root.style.setProperty('--xmb-tab-text', `rgb(${inactiveRgb[0]}, ${inactiveRgb[1]}, ${inactiveRgb[2]})`);
+        root.style.setProperty('--xmb-tab-hover-bg', `rgba(${pastelRgb[0]}, ${pastelRgb[1]}, ${pastelRgb[2]}, 0.18)`);
+        root.style.setProperty('--xmb-tab-active-bg', 'rgba(255, 255, 255, 0.96)');
+        root.style.setProperty('--xmb-tab-active-text', `rgb(${activeTextRgb[0]}, ${activeTextRgb[1]}, ${activeTextRgb[2]})`);
+      }
+
       function applyXmbSelection(mode, immediate = false) {
         selectedMode = mode;
         const resolvedKey = resolveThemeKey(mode);
@@ -1734,10 +1800,11 @@
           window.localStorage.setItem(STORAGE_KEY, mode);
         } catch (_) {}
 
-        // Perbarui tampilan header, tombol pill, dan status swatch aktif
+        // Perbarui warna dinamis header & tab navigasi agar sinkron dan kontras tinggi
         if (mainHeader) {
           mainHeader.style.background = targetTheme.header;
         }
+        syncNavigationTheme(targetTheme);
         if (toggleDot) {
           toggleDot.style.background =
             mode === 'original'

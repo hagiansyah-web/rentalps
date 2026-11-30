@@ -819,9 +819,9 @@
             <tbody class="divide-y divide-slate-100 text-sm">
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-4 px-4 font-bold text-slate-900">Rumahan 4 Unit PS3</td>
-                <td class="py-4 px-4 text-slate-600">4× PS3 HEN + 4× TV 43&quot; FHD + 8 Kursi Lesehan</td>
-                <td class="py-4 px-4 font-extrabold text-slate-900">Rp26.420.000</td>
-                <td class="py-4 px-4 text-slate-600">Modal paling ringan, tanpa PS Plus &amp; patch bola gratis (HEN).</td>
+                <td class="py-4 px-4 text-slate-600">4× PS3 HEN + 4× TV 43&quot; FHD + Billing 6CH + CCTV + 8 Kursi</td>
+                <td class="py-4 px-4 font-extrabold text-slate-900">Rp28.530.000</td>
+                <td class="py-4 px-4 text-slate-600">Modal paling ringan, sudah siap billing otomatis, CCTV &amp; stik cadangan.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('rumahan')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -830,9 +830,9 @@
               </tr>
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-4 px-4 font-bold text-slate-900">Full 5 Unit PS4</td>
-                <td class="py-4 px-4 text-slate-600">5× PS4 HEN + 5× TV 43&quot; FHD + 10 Kursi Lesehan</td>
-                <td class="py-4 px-4 font-extrabold text-slate-900">Rp42.000.000</td>
-                <td class="py-4 px-4 text-slate-600">Perputaran kas paling stabil, tanpa PS Plus &amp; patch bola gratis (HEN).</td>
+                <td class="py-4 px-4 text-slate-600">5× PS4 HEN + 5× TV 43&quot; FHD + Billing 6CH + Stik TMR + AC</td>
+                <td class="py-4 px-4 font-extrabold text-slate-900">Rp44.150.000</td>
+                <td class="py-4 px-4 text-slate-600">Perputaran kas paling stabil, tanpa PS Plus &amp; stik cadangan TMR anti-drift.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('fullps4')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -844,9 +844,9 @@
                   Hybrid 5 Unit
                   <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ps-blue text-white">Rekomendasi</span>
                 </td>
-                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 HEN (TV 43&quot;) + 2× PS5 (TV 50&quot; 4K, 1 Akun PS Plus)</td>
-                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp63.510.000</td>
-                <td class="py-4 px-4 text-slate-700">PS4 HEN jaga arus kas harian, 2× PS5 cukup 1 akun PS Plus Extra (sharing).</td>
+                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 HEN + 2× PS5 (TV 50&quot; 4K) + Billing 6CH + TMR + AC</td>
+                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp65.800.000</td>
+                <td class="py-4 px-4 text-slate-700">Lengkap siap buka: billing otomatis, CCTV, stabilizer, stik TMR &amp; 1 akun PS Plus.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('hybrid')" class="px-3.5 py-2 rounded-xl bg-ps-dark hover:bg-ps-blue text-white text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -2353,11 +2353,12 @@
         document.getElementById('val-jam').textContent = (jamAktif % 1 === 0 ? jamAktif : formatDecimal(jamAktif)) + ' jam';
         document.getElementById('val-fnb').textContent = formatRupiah(fnbMonthly);
 
+        const jamBuka = Math.max(1, parseInt(document.getElementById('input-jam-buka').value, 10) || 12);
+        const coolingKey = document.getElementById('input-cooling').value || 'ac1';
+
         // Perhitungan Modal Peralatan otomatis (single source of truth dari buildModalItems):
-        // - PS3 & PS4 otomatis tambah TV 43" FHD (Coocaa 43S3U Plus / Polytron 43" FHD @ Rp3.200.000)
-        // - PS5 otomatis tambah TV 50" 4K UHD (TCL 50P755 / LG 50UR7500 @ Rp4.900.000)
-        // - Setiap 1 unit konsol otomatis tambah 2 kursi lesehan plastik (Olymplast / Napolly @ Rp115.000/kursi)
-        const modalItems = buildModalItems(uPs3, uPs4, uPs5);
+        // Termasuk TV sesuai segmen, Billing Otomatis (Mitraboss/Relay), Stabilizer+CCTV, Stik Cadangan TMR/Hall Effect, AC/Kipas, & 2 Kursi Lesehan/unit
+        const modalItems = buildModalItems(uPs3, uPs4, uPs5, coolingKey);
         const totalModal = modalItems.reduce((sum, item) => sum + item.value, 0);
 
         // Operasional Bulanan & Harian (sewa tempat + gaji penjaga + listrik dinamis + servis per unit + internet)
@@ -2374,8 +2375,6 @@
         // Listrik dinamis:
         // 1) Konsol + TV mengikuti jumlah unit & jam aktif PS per hari
         // 2) AC & Lampu ruangan mengikuti jam buka toko (default 12 jam/hari)
-        const jamBuka = Math.max(1, parseInt(document.getElementById('input-jam-buka').value, 10) || 12);
-        const coolingKey = document.getElementById('input-cooling').value || 'ac1';
         const coolingWatts = ELECTRICITY_MODEL.coolingWatt[coolingKey] || ELECTRICITY_MODEL.coolingWatt.ac1;
         const coolingName = ELECTRICITY_MODEL.coolingLabel[coolingKey] || '1× AC + Lampu';
 
@@ -2473,6 +2472,7 @@
           totalModal,
           jamAktif,
           jamBuka,
+          coolingKey,
           coolingName,
           listrikKonsolBulanan,
           listrikRuanganBulanan,
@@ -2668,20 +2668,36 @@
     }
 
     /**
-     * Menghitung rincian item modal awal dinamis sesuai jumlah PS3 / PS4 / PS5 di Simulator:
-     * - PS3 & PS4 -> otomatis TV 43" FHD (Coocaa 43S3U Plus / Polytron 43" FHD @ Rp3.200.000), pakai HEN (tanpa PS Plus & patch bola gratis)
-     * - PS5       -> otomatis TV 50" 4K UHD (TCL 50P755 / LG 50UR7500 @ Rp4.900.000) + PS Plus Extra 12 Bln sharing (1 akun = 2 PS5 @ Rp1.710.000)
-     * - 1 Konsol  -> otomatis 2 Kursi Lesehan Plastik Sandaran (Olymplast / Napolly @ Rp115.000)
+     * Memilih paket hardware Sistem Billing & Timer Otomatis (Mitraboss / Relay) sesuai jumlah unit TV
      */
-    function buildModalItems(uPs3, uPs4, uPs5) {
+    function getBillingTier(totalUnits) {
+      if (totalUnits <= 6) return { label: '6 Channel', price: 1000000 };
+      if (totalUnits <= 8) return { label: '8 Channel', price: 1250000 };
+      if (totalUnits <= 16) return { label: '16 Channel', price: 1950000 };
+      if (totalUnits <= 24) return { label: '24 Channel', price: 2750000 };
+      return { label: '2×16 Channel', price: 3900000 };
+    }
+
+    /**
+     * Menghitung rincian item modal awal dinamis sesuai jumlah PS3 / PS4 / PS5 & pendingin di Simulator
+     * Mengacu pada standar kesiapan rental PS (Ferry Pratondo / AbelPS):
+     * - TV 43" FHD (PS3/PS4) & TV 50" 4K UHD (PS5)
+     * - Sistem Billing & Timer Otomatis (Mitraboss / Relay per channel)
+     * - Stabilizer/UPS & CCTV Wi-Fi (anti mati lampu & anti kecurangan)
+     * - Stik Cadangan (1/unit: PS3 OP / PS4 TMR AbelPS / PS5 DualSense) + Upgrade TMR/Hall Effect PS5
+     * - AC/Kipas & Renovasi Ringan (sinkron pilihan pendingin)
+     * - 1 Konsol = 2 Kursi Lesehan Plastik (Olymplast / Napolly) & Bracket/Rak
+     * - PS Plus Extra 12 Bln sharing (1 akun = 2 PS5)
+     */
+    function buildModalItems(uPs3, uPs4, uPs5, coolingKey = 'ac1') {
       const items = [];
       const totalUnits = uPs3 + uPs4 + uPs5;
       if (totalUnits <= 0) return items;
 
       const tv43Units = uPs3 + uPs4;
       const kursiCount = totalUnits * 2;
-      const hasPs4Or5 = uPs4 > 0 || uPs5 > 0;
       const psPlusAccounts = uPs5 > 0 ? Math.ceil(uPs5 / 2) : 0;
+      const billingTier = getBillingTier(totalUnits);
 
       if (uPs5 > 0) {
         items.push({
@@ -2718,13 +2734,59 @@
           color: '#38BDF8',
         });
       }
+
+      // AC / Kipas & Renovasi Ringan (sinkron pilihan pendingin di Simulator)
+      if (coolingKey === 'ac2') {
+        items.push({
+          label: '2× AC 1 PK + Pasang & Renovasi Ringan Ruangan',
+          value: 8500000,
+          color: '#6366F1',
+        });
+      } else if (coolingKey === 'kipas') {
+        items.push({
+          label: 'Kipas Angin, Karpet Lesehan & Kelistrikan Rapi',
+          value: 1500000,
+          color: '#6366F1',
+        });
+      } else {
+        items.push({
+          label: '1× AC 1 PK + Pasang & Renovasi Ringan Ruangan',
+          value: 4750000,
+          color: '#6366F1',
+        });
+      }
+
+      // Stik Cadangan (1 cadangan per unit konsol — termasuk DS4 TMR AbelPS)
+      const spareCost = (uPs3 * 65000) + (uPs4 * 230000) + (uPs5 * 1000000);
+      const spareParts = [];
+      if (uPs3 > 0) spareParts.push(`${uPs3}× PS3 OP`);
+      if (uPs4 > 0) spareParts.push(`${uPs4}× DS4 TMR AbelPS`);
+      if (uPs5 > 0) spareParts.push(`${uPs5}× DualSense PS5`);
+      if (spareCost > 0) {
+        items.push({
+          label: `Stik Cadangan (${spareParts.join(' + ')})`,
+          value: spareCost,
+          color: '#8B5CF6',
+        });
+      }
+
+      // Stabilizer / UPS & CCTV Wi-Fi (anti mati lampu & cegah kecurangan)
+      const securityCost = totalUnits <= 5 ? 1850000 : totalUnits <= 10 ? 2650000 : 3500000;
+      const cctvCount = totalUnits <= 5 ? 2 : totalUnits <= 10 ? 3 : 4;
       items.push({
-        label: hasPs4Or5
-          ? 'Renovasi Ringan, AC/Kipas, Stabilizer & CCTV'
-          : 'Setup Ringan (Karpet Lesehan, Kipas & Kelistrikan)',
-        value: hasPs4Or5 ? 6600000 : 2500000,
-        color: '#6366F1',
+        label: `Stabilizer / UPS & CCTV Wi-Fi (${cctvCount} Titik + MicroSD)`,
+        value: securityCost,
+        color: '#EC4899',
       });
+
+      // Bracket TV & Rak Konsol
+      items.push({
+        label: `Bracket TV & Rak Konsol (${totalUnits} set @Rp350rb)`,
+        value: totalUnits * 350000,
+        color: '#14B8A6',
+      });
+
+      // PS Plus Extra 12 Bln (khusus PS5, 1 akun = 2 PS5)
       if (psPlusAccounts > 0) {
         items.push({
           label: `${psPlusAccounts} Akun PS Plus Extra 12 Bln (1 akun = 2 PS5 • @Rp1,71jt)`,
@@ -2732,23 +2794,29 @@
           color: '#F59E0B',
         });
       }
-      if (uPs5 > 0) {
-        items.push({
-          label: `${uPs5} Stik PS5 DualSense Tambahan (@Rp1jt)`,
-          value: uPs5 * 1000000,
-          color: '#94A3B8',
-        });
-      }
-      items.push({
-        label: `Bracket TV & Rak Konsol (${totalUnits} set @Rp350rb)`,
-        value: totalUnits * 350000,
-        color: '#14B8A6',
-      });
+
+      // Kursi Lesehan Plastik (1 konsol = 2 kursi)
       items.push({
         label: `${kursiCount} Kursi Lesehan Plastik — Olymplast / Napolly (@Rp115rb)`,
         value: kursiCount * 115000,
         color: '#10B981',
       });
+
+      // Sistem Billing & Timer Otomatis (Mitraboss / Relay per channel TV)
+      items.push({
+        label: `Sistem Billing & Timer Otomatis (${billingTier.label} — Mitraboss/Relay)`,
+        value: billingTier.price,
+        color: '#F43F5E',
+      });
+
+      // Upgrade Analog Hall Effect / TMR untuk stik aktif PS5 (anti stick drift)
+      if (uPs5 > 0) {
+        items.push({
+          label: `Upgrade Analog TMR/Hall Effect Stik PS5 (${uPs5} pasang @Rp300rb)`,
+          value: uPs5 * 300000,
+          color: '#94A3B8',
+        });
+      }
 
       return items;
     }
@@ -2758,7 +2826,7 @@
      */
     function updateModalBreakdownUI(data) {
       state.lastModalData = data;
-      const items = buildModalItems(data.uPs3, data.uPs4, data.uPs5);
+      const items = buildModalItems(data.uPs3, data.uPs4, data.uPs5, data.coolingKey);
 
       // 1. Kartu Donut Modal Awal
       const titleEl = document.getElementById('modal-donut-title');
@@ -2893,7 +2961,9 @@
      */
     function initModalCharts() {
       const d = state.lastModalData;
-      const items = d ? buildModalItems(d.uPs3, d.uPs4, d.uPs5) : buildModalItems(0, 3, 2);
+      const items = d
+        ? buildModalItems(d.uPs3, d.uPs4, d.uPs5, d.coolingKey)
+        : buildModalItems(0, 3, 2, 'ac1');
 
       // 1. Donut Chart: Komposisi Modal Awal (Dinamis mengikuti Simulator)
       const donutCtx = document.getElementById('modalDonutChart').getContext('2d');

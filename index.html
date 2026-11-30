@@ -36,38 +36,39 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
   <style>
-    /* Styling kustom ringan untuk range slider agar terlihat premium */
+    /* Styling range slider bergaya PS3 XMB (rel kaca bercahaya + thumb kristal putih) */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      height: 8px;
+      height: 7px;
       border-radius: 9999px;
-      background: #E2E8F0;
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 9999px;
-      background: #0070D1;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 55, 145, 0.35);
+      background: #ffffff;
+      border: 2.5px solid var(--xmb-accent-border, rgba(186, 230, 253, 0.9));
+      box-shadow: 0 0 12px var(--xmb-card-glow, rgba(56, 189, 248, 0.75)), 0 2px 6px rgba(0, 0, 0, 0.45);
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-      background: #003791;
+      transform: scale(1.14);
+      box-shadow: 0 0 16px var(--xmb-card-glow, rgba(125, 211, 252, 0.95)), 0 2px 8px rgba(0, 0, 0, 0.55);
     }
     input[type="range"]::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 9999px;
-      background: #0070D1;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 55, 145, 0.35);
+      background: #ffffff;
+      border: 2.5px solid var(--xmb-accent-border, rgba(186, 230, 253, 0.9));
+      box-shadow: 0 0 12px var(--xmb-card-glow, rgba(56, 189, 248, 0.75)), 0 2px 6px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
     /* Hilangkan scrollbar horizontal pada navigasi tab mobile */
@@ -96,37 +97,198 @@
       pointer-events: none;
     }
 
-    /* Kartu konten frosted glass transparan (cukup tembus XMB, teks tetap tajam terbaca) */
-    main .bg-white.rounded-2xl {
-      background-color: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(18px) saturate(1.25);
-      -webkit-backdrop-filter: blur(18px) saturate(1.25);
-      border-color: rgba(255, 255, 255, 0.65);
-      box-shadow:
-        0 14px 34px -10px rgba(2, 16, 52, 0.38),
-        0 2px 8px -2px rgba(2, 16, 52, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    /* ==================== TEMA TEXTBOX & KARTU ALA PS3 XMB ==================== */
+    :root {
+      --xmb-nav-bg: rgba(2, 17, 52, 0.78);
+      --xmb-nav-border: rgba(224, 244, 255, 0.24);
+      --xmb-tab-text: rgb(224, 244, 255);
+      --xmb-tab-hover-bg: rgba(224, 244, 255, 0.18);
+      --xmb-tab-active-bg: rgba(255, 255, 255, 0.96);
+      --xmb-tab-active-text: #002f87;
+      --xmb-card-bg: rgba(4, 18, 52, 0.62);
+      --xmb-card-bg-deep: rgba(2, 11, 34, 0.74);
+      --xmb-card-border: rgba(224, 244, 255, 0.25);
+      --xmb-card-glow: rgba(56, 189, 248, 0.40);
+      --xmb-accent-text: rgb(224, 244, 255);
+      --xmb-accent-soft: rgba(224, 244, 255, 0.16);
+      --xmb-accent-border: rgba(224, 244, 255, 0.58);
+      --xmb-input-bg: rgba(3, 12, 34, 0.56);
     }
 
-    /* Kotak dalam, input angka, dan caption ikut translucent serasi namun kontras tetap kuat */
-    main .bg-slate-50 {
-      background-color: rgba(255, 255, 255, 0.56);
+    /* Kartu konten utama: kaca gelap translucent khas PS3 XMB + kilau glossy atas */
+    main .bg-white.rounded-2xl {
+      background:
+        linear-gradient(162deg, rgba(255, 255, 255, 0.13) 0%, var(--xmb-card-bg) 34%, var(--xmb-card-bg-deep) 100%);
+      backdrop-filter: blur(20px) saturate(1.35);
+      -webkit-backdrop-filter: blur(20px) saturate(1.35);
+      border-color: var(--xmb-card-border);
+      color: #f1f5f9;
+      box-shadow:
+        0 16px 38px -12px rgba(0, 0, 0, 0.58),
+        0 0 26px -12px var(--xmb-card-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.3s ease;
     }
-    main input[type="number"],
-    main select {
-      background-color: rgba(255, 255, 255, 0.74);
-      color: #0f172a;
+
+    /* Tipografi kontras tinggi ala PS3 XMB (putih berkilau & perak terang) */
+    main .bg-white.rounded-2xl .text-slate-900,
+    main .bg-white.rounded-2xl .text-slate-800 {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
+    main .bg-white.rounded-2xl .text-slate-700 {
+      color: #f1f5f9;
+    }
+    main .bg-white.rounded-2xl .text-slate-600,
     main .bg-white.rounded-2xl .text-slate-500 {
-      color: #475569;
+      color: #cbd5e1;
     }
     main .bg-white.rounded-2xl .text-slate-400 {
-      color: #526074;
+      color: #94a3b8;
+    }
+    main .bg-white.rounded-2xl .text-ps-dark {
+      color: var(--xmb-accent-text);
+    }
+    main .bg-white.rounded-2xl .text-ps-blue {
+      color: var(--xmb-accent-text);
+    }
+    main .bg-white.rounded-2xl .text-emerald-600,
+    main .bg-white.rounded-2xl .text-emerald-700,
+    main .bg-white.rounded-2xl .text-emerald-800,
+    main .bg-white.rounded-2xl .text-emerald-900 {
+      color: #6ee7b7;
+    }
+    main .bg-white.rounded-2xl .text-rose-600,
+    main .bg-white.rounded-2xl .text-rose-700,
+    main .bg-white.rounded-2xl .text-rose-800,
+    main .bg-white.rounded-2xl .text-rose-900 {
+      color: #fda4af;
+    }
+    main .bg-white.rounded-2xl .text-amber-600,
+    main .bg-white.rounded-2xl .text-amber-700,
+    main .bg-white.rounded-2xl .text-amber-800 {
+      color: #fde047;
+    }
+    main .bg-white.rounded-2xl .text-indigo-600,
+    main .bg-white.rounded-2xl .text-indigo-700,
+    main .bg-white.rounded-2xl .text-indigo-800 {
+      color: #c7d2fe;
+    }
+    main .bg-white.rounded-2xl .text-sky-700 {
+      color: #7dd3fc;
+    }
+
+    /* Kotak dalam, panel sub-section, & divider kaca halus ala PS3 XMB */
+    main .bg-slate-50,
+    main .bg-slate-100 {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    main .hover\:bg-slate-100:hover,
+    main .hover\:bg-slate-50\/80:hover,
+    main .hover\:bg-white\/70:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+    main .bg-slate-200,
+    main .bg-slate-200\/80 {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+    main .border-slate-100,
+    main .border-slate-200,
+    main .border-slate-200\/80,
+    main .border-slate-300,
+    main .border-blue-100,
+    main .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Badge & pill highlight aktif ala XMB */
+    main .bg-ps-light,
+    main .bg-ps-light\/60,
+    main .bg-ps-light\/40 {
+      background-color: var(--xmb-accent-soft);
+      border-color: var(--xmb-accent-border);
+    }
+    main .border-ps-blue {
+      border-color: var(--xmb-accent-border);
+    }
+    main .bg-emerald-50,
+    main .bg-emerald-50\/70,
+    main .bg-emerald-50\/75,
+    main .bg-emerald-50\/90,
+    main .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+    main .bg-rose-50,
+    main .bg-rose-50\/70,
+    main .bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.18);
+      border-color: rgba(251, 113, 133, 0.36);
+    }
+    main .bg-amber-50,
+    main .bg-amber-100,
+    main .bg-amber-100\/90 {
+      background-color: rgba(245, 158, 11, 0.20);
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+    main .bg-indigo-50,
+    main .bg-indigo-100 {
+      background-color: rgba(99, 102, 241, 0.22);
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+    main .bg-sky-100 {
+      background-color: rgba(56, 189, 248, 0.20);
+      border-color: rgba(125, 211, 252, 0.36);
+    }
+    main .bg-white\/70 {
+      background-color: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+    }
+
+    /* Textbox angka & dropdown select ala kaca PS3 XMB */
+    main input[type="number"],
+    main select {
+      background-color: var(--xmb-input-bg);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.10);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    main input[type="number"]:focus,
+    main select:focus {
+      border-color: var(--xmb-accent-border);
+      background-color: rgba(2, 10, 28, 0.72);
+      box-shadow: 0 0 0 3px var(--xmb-card-glow), inset 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    main select option {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Pengecualian agar badge solid terang & sampul fisik PS5 tetap presisi */
+    main .text-slate-950 {
+      color: #020617 !important;
+      text-shadow: none !important;
+    }
+    main .disc-banner-ps5,
+    main .disc-banner-ps5 * {
+      color: #020617 !important;
+      text-shadow: none !important;
     }
     .game-case-caption {
-      background-color: rgba(255, 255, 255, 0.80);
+      background-color: rgba(5, 11, 26, 0.84);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Footer ikut tema kaca gelap PS3 XMB */
+    footer.xmb-footer {
+      background-color: var(--xmb-nav-bg);
+      border-top: 1px solid var(--xmb-nav-border);
+      color: var(--xmb-tab-text);
+      transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
     }
 
     /* Gaya top banner sampul fisik Blu-ray PS3 / PS4 / PS5 */
@@ -151,16 +313,6 @@
       letter-spacing: 0.08em;
       font-style: italic;
       line-height: 1;
-    }
-
-    /* Transisi halus untuk header & navigasi tab saat tema XMB diganti */
-    :root {
-      --xmb-nav-bg: rgba(2, 17, 52, 0.76);
-      --xmb-nav-border: rgba(224, 244, 255, 0.22);
-      --xmb-tab-text: rgb(224, 244, 255);
-      --xmb-tab-hover-bg: rgba(224, 244, 255, 0.16);
-      --xmb-tab-active-bg: rgba(255, 255, 255, 0.96);
-      --xmb-tab-active-text: #002f87;
     }
 
     #main-header {
@@ -645,17 +797,28 @@
             </div>
           </div>
 
-          <!-- Tambahan Laba Bersih F&B -->
-          <div class="pt-3 border-t border-slate-100">
-            <div class="flex justify-between items-center mb-1.5">
-              <span class="text-sm font-semibold text-slate-700">Laba Bersih F&amp;B / Warmindo (bln)</span>
-              <span id="val-fnb" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">Rp1.500.000</span>
-            </div>
-            <input id="input-fnb" type="range" min="0" max="3000000" step="100000" value="1500000" oninput="updateSimulation()" class="w-full" />
-            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-              <span>Rp0</span>
-              <span>Rp1.500.000</span>
-              <span>Rp3.000.000</span>
+          <!-- Tambahan Laba Bersih F&B & Paket Modal Warmindo -->
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2.5 cursor-pointer">
+              <span class="min-w-0">
+                <span class="block text-xs font-bold text-slate-900">Sertakan Paket Booth Warmindo</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Tambahkan modal peralatan &amp; stok awal Warmindo (+Rp4.550.000)</span>
+              </span>
+              <input id="input-warmindo-enabled" type="checkbox" checked onchange="updateSimulation()"
+                class="h-4 w-4 rounded border-slate-300 accent-sky-400 cursor-pointer shrink-0" />
+            </label>
+
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-sm font-semibold text-slate-700">Laba Bersih F&amp;B / Warmindo (bln)</span>
+                <span id="val-fnb" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">Rp1.500.000</span>
+              </div>
+              <input id="input-fnb" type="range" min="0" max="3000000" step="100000" value="1500000" oninput="updateSimulation()" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>Rp0</span>
+                <span>Rp1.500.000</span>
+                <span>Rp3.000.000</span>
+              </div>
             </div>
           </div>
         </div>
@@ -801,6 +964,92 @@
         </div>
       </div>
 
+      <!-- Kartu Rincian Kebutuhan & Modal Awal Warmindo (Dinamis sinkron dengan Toggle Warmindo) -->
+      <div id="warmindo-breakdown-card" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span id="warmindo-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Aktif • Masuk Komposisi Modal
+            </span>
+            <h3 class="text-lg font-extrabold text-slate-900">Rincian Kebutuhan &amp; Modal Awal Booth Warmindo</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Estimasi peralatan dapur mini &amp; stok awal F&amp;B untuk kolaborasi <strong>Rental PS + Warmindo</strong> (total <strong class="text-slate-900">Rp4.550.000</strong>).</p>
+          </div>
+          <button id="warmindo-toggle-tab2-btn" type="button" onclick="toggleWarmindoFromTab2()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border border-ps-blue bg-ps-light text-ps-dark hover:opacity-90 transition-all shrink-0 self-start sm:self-center">
+            Nonaktifkan Paket Warmindo
+          </button>
+        </div>
+
+        <div id="warmindo-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900">Showcase Cooler / Kulkas Minuman</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Unit</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Showcase mini 1 pintu (bekas mulus / baru compact) untuk minuman dingin, es teh, &amp; air mineral.</p>
+            </div>
+            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp1.600.000</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900">Booth Mini &amp; Rak Display Mi/Kopi</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Set</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Meja konter kasir/dapur mini, rak gantung rentengan kopi &amp; etalase camilan rapi.</p>
+            </div>
+            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp750.000</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900">Kompor 2 Tungku + 2 Tabung LPG 3kg</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Paket</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Kompor gas Rinnai/Miyako + selang regulator SNI + 2 tabung (1 pakai, 1 cadangan).</p>
+            </div>
+            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp650.000</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900">Dispenser Panas/Dingin + Galon &amp; Teko</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Set</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Mempercepat seduh kopi/teh &amp; rebus air mi instan saat jam ramai mabar.</p>
+            </div>
+            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp550.000</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900">Peralatan Masak &amp; Alat Saji</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Paket</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Panci rebus, wajan telur, 12 mangkuk, 12 gelas plastik/cup, sendok-garpu, nampan &amp; tisu.</p>
+            </div>
+            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp450.000</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900">Stok Awal Bahan &amp; Minuman</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Belanja Awal</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">5 dus mi instan, telur, kopi/teh/susu sachet, camilan kemasan, &amp; minuman botol dingin.</p>
+            </div>
+            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp550.000</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Tabel Perbandingan Cepat 3 Paket Modal -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
         <div class="mb-4">
@@ -824,7 +1073,7 @@
                 <td class="py-4 px-4 font-bold text-slate-900">Rumahan Pemula (4 Unit)</td>
                 <td class="py-4 px-4 text-slate-600">4× PS3 HEN + 4× TV 43&quot; FHD + Billing 6CH + CCTV + Kipas</td>
                 <td class="py-4 px-4 font-extrabold text-slate-900">Rp28.530.000</td>
-                <td class="py-4 px-4 text-slate-600">Skala garasi/teras rumah tanpa sewa &amp; jaga sendiri, cocok uji pasar awal.</td>
+                <td class="py-4 px-4 text-slate-600">Skala garasi/teras rumah tanpa sewa &amp; tanpa booth Warmindo, cocok uji pasar awal.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('rumahan')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -836,9 +1085,9 @@
                   Playbox + Warmindo (5 Unit)
                   <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ps-blue text-white">Rekomendasi</span>
                 </td>
-                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 HEN + 2× PS5 (TV 50&quot; 4K) + Billing 6CH + TMR + AC + F&amp;B</td>
-                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp65.800.000</td>
-                <td class="py-4 px-4 text-slate-700">Konsep andalan Ferry Pratondo: sewa PS + profit Warmindo percepat balik modal.</td>
+                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 HEN + 2× PS5 (TV 50&quot; 4K) + Billing + TMR + Booth Warmindo</td>
+                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp70.350.000</td>
+                <td class="py-4 px-4 text-slate-700">Konsep andalan Ferry Pratondo: sewa PS + modal Warmindo Rp4,55jt percepat balik modal.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('warmindo')" class="px-3.5 py-2 rounded-xl bg-ps-dark hover:bg-ps-blue text-white text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -847,8 +1096,8 @@
               </tr>
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-4 px-4 font-bold text-slate-900">Gaming Lounge / VIP (10 Unit)</td>
-                <td class="py-4 px-4 text-slate-600">4× PS4 HEN + 6× PS5 (TV 50&quot; 4K) + Billing 16CH + 2× AC + 2 Shift</td>
-                <td class="py-4 px-4 font-extrabold text-slate-900">Rp151.150.000</td>
+                <td class="py-4 px-4 text-slate-600">4× PS4 HEN + 6× PS5 (TV 50&quot; 4K) + Billing 16CH + 2× AC + Warmindo</td>
+                <td class="py-4 px-4 font-extrabold text-slate-900">Rp155.700.000</td>
                 <td class="py-4 px-4 text-slate-600">Skala eksklusif kota besar/kampus, 3 akun PS Plus sharing &amp; F&amp;B tinggi.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('lounge')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
@@ -1765,8 +2014,8 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="relative z-10 bg-white/75 backdrop-blur-md border-t border-white/60 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-slate-800">
+  <footer class="xmb-footer relative z-10 backdrop-blur-md mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium">
       <span>Dashboard Perencanaan Bisnis Rental PlayStation • Estimasi Harga Akhir 2026</span>
       <span>Tip: Penjualan F&amp;B (camilan &amp; minuman) dapat mempercepat balik modal 2–3 bulan lebih cepat.</span>
     </div>
@@ -2219,12 +2468,15 @@
     }
 
     // Definisi 3 preset model bisnis rental PS populer dari channel YouTube Ferry Pratondo
+    const WARMINDO_MODAL_TOTAL = 4550000; // Showcase 1,6jt + Booth 750rb + Kompor+LPG 650rb + Dispenser 550rb + Alat Masak 450rb + Stok Awal 550rb
+
     const PRESET_CONFIGS = {
       warmindo: {
         uPs3: 0, uPs4: 3, uPs5: 2, jamAktif: 6,
         tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
         sewaBulanan: 1500000, penjagaQty: 1, penjagaGajiPerOrg: 2000000,
         jamBuka: 12, coolingKey: 'ac1', fnbMonthly: 1500000,
+        warmindoEnabled: true,
         ispProvider: 'biznet', ispPkgIndex: 1,
       },
       rumahan: {
@@ -2232,6 +2484,7 @@
         tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
         sewaBulanan: 0, penjagaQty: 0, penjagaGajiPerOrg: 2000000,
         jamBuka: 12, coolingKey: 'kipas', fnbMonthly: 300000,
+        warmindoEnabled: false,
         ispProvider: 'offline', ispPkgIndex: 0,
       },
       lounge: {
@@ -2239,6 +2492,7 @@
         tarifPs3: 5500, tarifPs4: 12000, tarifPs5: 20000,
         sewaBulanan: 2500000, penjagaQty: 2, penjagaGajiPerOrg: 2000000,
         jamBuka: 16, coolingKey: 'ac2', fnbMonthly: 2500000,
+        warmindoEnabled: true,
         ispProvider: 'biznet', ispPkgIndex: 2,
       },
     };
@@ -2283,11 +2537,23 @@
           current.jamBuka === cfg.jamBuka &&
           current.coolingKey === cfg.coolingKey &&
           current.fnbMonthly === cfg.fnbMonthly &&
+          current.warmindoEnabled === cfg.warmindoEnabled &&
           current.ispProvider === cfg.ispProvider &&
           current.ispPkgIndex === cfg.ispPkgIndex;
         if (isMatch) return key;
       }
       return 'custom';
+    }
+
+    /**
+     * Toggle Paket Booth Warmindo langsung dari Tab 2
+     */
+    function toggleWarmindoFromTab2() {
+      const cb = document.getElementById('input-warmindo-enabled');
+      if (cb) {
+        cb.checked = !cb.checked;
+        updateSimulation();
+      }
     }
 
     /**
@@ -2317,6 +2583,8 @@
       document.getElementById('input-jam-buka').value = cfg.jamBuka;
       document.getElementById('input-cooling').value = cfg.coolingKey;
       document.getElementById('input-fnb').value = cfg.fnbMonthly;
+      const warmindoCb = document.getElementById('input-warmindo-enabled');
+      if (warmindoCb) warmindoCb.checked = cfg.warmindoEnabled;
       state.ispProvider = cfg.ispProvider;
       state.ispPkgIndex = cfg.ispPkgIndex;
       renderIspProviders();
@@ -2358,10 +2626,12 @@
 
         const jamBuka = Math.max(1, parseInt(document.getElementById('input-jam-buka').value, 10) || 12);
         const coolingKey = document.getElementById('input-cooling').value || 'ac1';
+        const warmindoCb = document.getElementById('input-warmindo-enabled');
+        const warmindoEnabled = warmindoCb ? warmindoCb.checked : true;
 
         // Perhitungan Modal Peralatan otomatis (single source of truth dari buildModalItems):
-        // Termasuk TV sesuai segmen, Billing Otomatis (Mitraboss/Relay), Stabilizer+CCTV, Stik Cadangan TMR/Hall Effect, AC/Kipas, & 2 Kursi Lesehan/unit
-        const modalItems = buildModalItems(uPs3, uPs4, uPs5, coolingKey);
+        // Termasuk TV sesuai segmen, Billing Otomatis (Mitraboss/Relay), Stabilizer+CCTV, Stik Cadangan TMR/Hall Effect, AC/Kipas, 2 Kursi Lesehan/unit, & opsional Booth Warmindo
+        const modalItems = buildModalItems(uPs3, uPs4, uPs5, coolingKey, warmindoEnabled);
         const totalModal = modalItems.reduce((sum, item) => sum + item.value, 0);
 
         // Operasional Bulanan & Harian (sewa tempat + gaji penjaga + listrik dinamis + servis per unit + internet)
@@ -2461,6 +2731,7 @@
           jamBuka,
           coolingKey,
           fnbMonthly,
+          warmindoEnabled,
           ispProvider: state.ispProvider,
           ispPkgIndex: state.ispPkgIndex,
         });
@@ -2477,6 +2748,7 @@
           jamBuka,
           coolingKey,
           coolingName,
+          warmindoEnabled,
           listrikKonsolBulanan,
           listrikRuanganBulanan,
           totalListrikBulanan,
@@ -2641,9 +2913,9 @@
             scales: {
               y: {
                 beginAtZero: true,
-                grid: { color: '#F1F5F9' },
+                grid: { color: 'rgba(255, 255, 255, 0.12)' },
                 ticks: {
-                  color: '#64748B',
+                  color: '#cbd5e1',
                   font: { family: 'Inter', size: 11 },
                   callback: (val) => {
                     if (Math.abs(val) >= 1000000) {
@@ -2656,7 +2928,7 @@
               x: {
                 grid: { display: false },
                 ticks: {
-                  color: '#334155',
+                  color: '#f8fafc',
                   font: { family: 'Inter', size: 12, weight: '600' },
                 },
               },
@@ -2692,15 +2964,15 @@
      * - 1 Konsol = 2 Kursi Lesehan Plastik (Olymplast / Napolly) & Bracket/Rak
      * - PS Plus Extra 12 Bln sharing (1 akun = 2 PS5)
      */
-    function buildModalItems(uPs3, uPs4, uPs5, coolingKey = 'ac1') {
+    function buildModalItems(uPs3, uPs4, uPs5, coolingKey = 'ac1', warmindoEnabled = true) {
       const items = [];
       const totalUnits = uPs3 + uPs4 + uPs5;
-      if (totalUnits <= 0) return items;
+      if (totalUnits <= 0 && !warmindoEnabled) return items;
 
       const tv43Units = uPs3 + uPs4;
       const kursiCount = totalUnits * 2;
       const psPlusAccounts = uPs5 > 0 ? Math.ceil(uPs5 / 2) : 0;
-      const billingTier = getBillingTier(totalUnits);
+      const billingTier = totalUnits > 0 ? getBillingTier(totalUnits) : null;
 
       if (uPs5 > 0) {
         items.push({
@@ -2738,86 +3010,97 @@
         });
       }
 
-      // AC / Kipas & Renovasi Ringan (sinkron pilihan pendingin di Simulator)
-      if (coolingKey === 'ac2') {
+      if (totalUnits > 0) {
+        // AC / Kipas & Renovasi Ringan (sinkron pilihan pendingin di Simulator)
+        if (coolingKey === 'ac2') {
+          items.push({
+            label: '2× AC 1 PK + Pasang & Renovasi Ringan Ruangan',
+            value: 8500000,
+            color: '#6366F1',
+          });
+        } else if (coolingKey === 'kipas') {
+          items.push({
+            label: 'Kipas Angin, Karpet Lesehan & Kelistrikan Rapi',
+            value: 1500000,
+            color: '#6366F1',
+          });
+        } else {
+          items.push({
+            label: '1× AC 1 PK + Pasang & Renovasi Ringan Ruangan',
+            value: 4750000,
+            color: '#6366F1',
+          });
+        }
+
+        // Stik Cadangan (1 cadangan per unit konsol — termasuk DS4 TMR AbelPS)
+        const spareCost = (uPs3 * 65000) + (uPs4 * 230000) + (uPs5 * 1000000);
+        const spareParts = [];
+        if (uPs3 > 0) spareParts.push(`${uPs3}× PS3 OP`);
+        if (uPs4 > 0) spareParts.push(`${uPs4}× DS4 TMR AbelPS`);
+        if (uPs5 > 0) spareParts.push(`${uPs5}× DualSense PS5`);
+        if (spareCost > 0) {
+          items.push({
+            label: `Stik Cadangan (${spareParts.join(' + ')})`,
+            value: spareCost,
+            color: '#8B5CF6',
+          });
+        }
+
+        // Stabilizer / UPS & CCTV Wi-Fi (anti mati lampu & cegah kecurangan)
+        const securityCost = totalUnits <= 5 ? 1850000 : totalUnits <= 10 ? 2650000 : 3500000;
+        const cctvCount = totalUnits <= 5 ? 2 : totalUnits <= 10 ? 3 : 4;
         items.push({
-          label: '2× AC 1 PK + Pasang & Renovasi Ringan Ruangan',
-          value: 8500000,
-          color: '#6366F1',
+          label: `Stabilizer / UPS & CCTV Wi-Fi (${cctvCount} Titik + MicroSD)`,
+          value: securityCost,
+          color: '#EC4899',
         });
-      } else if (coolingKey === 'kipas') {
+
+        // Bracket TV & Rak Konsol
         items.push({
-          label: 'Kipas Angin, Karpet Lesehan & Kelistrikan Rapi',
-          value: 1500000,
-          color: '#6366F1',
+          label: `Bracket TV & Rak Konsol (${totalUnits} set @Rp350rb)`,
+          value: totalUnits * 350000,
+          color: '#14B8A6',
         });
-      } else {
+
+        // PS Plus Extra 12 Bln (khusus PS5, 1 akun = 2 PS5)
+        if (psPlusAccounts > 0) {
+          items.push({
+            label: `${psPlusAccounts} Akun PS Plus Extra 12 Bln (1 akun = 2 PS5 • @Rp1,71jt)`,
+            value: psPlusAccounts * 1710000,
+            color: '#F59E0B',
+          });
+        }
+
+        // Kursi Lesehan Plastik (1 konsol = 2 kursi)
         items.push({
-          label: '1× AC 1 PK + Pasang & Renovasi Ringan Ruangan',
-          value: 4750000,
-          color: '#6366F1',
+          label: `${kursiCount} Kursi Lesehan Plastik — Olymplast / Napolly (@Rp115rb)`,
+          value: kursiCount * 115000,
+          color: '#10B981',
         });
+
+        // Sistem Billing & Timer Otomatis (Mitraboss / Relay per channel TV)
+        items.push({
+          label: `Sistem Billing & Timer Otomatis (${billingTier.label} — Mitraboss/Relay)`,
+          value: billingTier.price,
+          color: '#F43F5E',
+        });
+
+        // Upgrade Analog Hall Effect / TMR untuk stik aktif PS5 (anti stick drift)
+        if (uPs5 > 0) {
+          items.push({
+            label: `Upgrade Analog TMR/Hall Effect Stik PS5 (${uPs5} pasang @Rp300rb)`,
+            value: uPs5 * 300000,
+            color: '#94A3B8',
+          });
+        }
       }
 
-      // Stik Cadangan (1 cadangan per unit konsol — termasuk DS4 TMR AbelPS)
-      const spareCost = (uPs3 * 65000) + (uPs4 * 230000) + (uPs5 * 1000000);
-      const spareParts = [];
-      if (uPs3 > 0) spareParts.push(`${uPs3}× PS3 OP`);
-      if (uPs4 > 0) spareParts.push(`${uPs4}× DS4 TMR AbelPS`);
-      if (uPs5 > 0) spareParts.push(`${uPs5}× DualSense PS5`);
-      if (spareCost > 0) {
+      // Paket Booth Warmindo & Stok Awal F&B (jika diaktifkan)
+      if (warmindoEnabled) {
         items.push({
-          label: `Stik Cadangan (${spareParts.join(' + ')})`,
-          value: spareCost,
-          color: '#8B5CF6',
-        });
-      }
-
-      // Stabilizer / UPS & CCTV Wi-Fi (anti mati lampu & cegah kecurangan)
-      const securityCost = totalUnits <= 5 ? 1850000 : totalUnits <= 10 ? 2650000 : 3500000;
-      const cctvCount = totalUnits <= 5 ? 2 : totalUnits <= 10 ? 3 : 4;
-      items.push({
-        label: `Stabilizer / UPS & CCTV Wi-Fi (${cctvCount} Titik + MicroSD)`,
-        value: securityCost,
-        color: '#EC4899',
-      });
-
-      // Bracket TV & Rak Konsol
-      items.push({
-        label: `Bracket TV & Rak Konsol (${totalUnits} set @Rp350rb)`,
-        value: totalUnits * 350000,
-        color: '#14B8A6',
-      });
-
-      // PS Plus Extra 12 Bln (khusus PS5, 1 akun = 2 PS5)
-      if (psPlusAccounts > 0) {
-        items.push({
-          label: `${psPlusAccounts} Akun PS Plus Extra 12 Bln (1 akun = 2 PS5 • @Rp1,71jt)`,
-          value: psPlusAccounts * 1710000,
-          color: '#F59E0B',
-        });
-      }
-
-      // Kursi Lesehan Plastik (1 konsol = 2 kursi)
-      items.push({
-        label: `${kursiCount} Kursi Lesehan Plastik — Olymplast / Napolly (@Rp115rb)`,
-        value: kursiCount * 115000,
-        color: '#10B981',
-      });
-
-      // Sistem Billing & Timer Otomatis (Mitraboss / Relay per channel TV)
-      items.push({
-        label: `Sistem Billing & Timer Otomatis (${billingTier.label} — Mitraboss/Relay)`,
-        value: billingTier.price,
-        color: '#F43F5E',
-      });
-
-      // Upgrade Analog Hall Effect / TMR untuk stik aktif PS5 (anti stick drift)
-      if (uPs5 > 0) {
-        items.push({
-          label: `Upgrade Analog TMR/Hall Effect Stik PS5 (${uPs5} pasang @Rp300rb)`,
-          value: uPs5 * 300000,
-          color: '#94A3B8',
+          label: 'Paket Booth Warmindo & Stok Awal F&B (6 pos)',
+          value: WARMINDO_MODAL_TOTAL,
+          color: '#FB923C',
         });
       }
 
@@ -2829,7 +3112,25 @@
      */
     function updateModalBreakdownUI(data) {
       state.lastModalData = data;
-      const items = buildModalItems(data.uPs3, data.uPs4, data.uPs5, data.coolingKey);
+      const items = buildModalItems(data.uPs3, data.uPs4, data.uPs5, data.coolingKey, data.warmindoEnabled);
+
+      // Sinkronkan tampilan kartu Rincian Warmindo di Tab 2
+      const warmindoBadge = document.getElementById('warmindo-status-badge');
+      const warmindoBtn = document.getElementById('warmindo-toggle-tab2-btn');
+      const warmindoGrid = document.getElementById('warmindo-items-grid');
+      if (warmindoBadge && warmindoBtn && warmindoGrid) {
+        if (data.warmindoEnabled) {
+          warmindoBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1';
+          warmindoBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Aktif • Masuk Komposisi Modal';
+          warmindoBtn.textContent = 'Nonaktifkan Paket Warmindo';
+          warmindoGrid.classList.remove('opacity-50');
+        } else {
+          warmindoBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full mb-1';
+          warmindoBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Nonaktif • Belum Dihitung di Modal';
+          warmindoBtn.textContent = 'Aktifkan Paket Warmindo (+Rp4,55jt)';
+          warmindoGrid.classList.add('opacity-50');
+        }
+      }
 
       // 1. Kartu Donut Modal Awal
       const titleEl = document.getElementById('modal-donut-title');
@@ -2965,8 +3266,8 @@
     function initModalCharts() {
       const d = state.lastModalData;
       const items = d
-        ? buildModalItems(d.uPs3, d.uPs4, d.uPs5, d.coolingKey)
-        : buildModalItems(0, 3, 2, 'ac1');
+        ? buildModalItems(d.uPs3, d.uPs4, d.uPs5, d.coolingKey, d.warmindoEnabled)
+        : buildModalItems(0, 3, 2, 'ac1', true);
 
       // 1. Donut Chart: Komposisi Modal Awal (Dinamis mengikuti Simulator)
       const donutCtx = document.getElementById('modalDonutChart').getContext('2d');
@@ -2977,9 +3278,9 @@
           datasets: [
             {
               data: items.length > 0 ? items.map((i) => i.value) : [1],
-              backgroundColor: items.length > 0 ? items.map((i) => i.color) : ['#CBD5E1'],
+              backgroundColor: items.length > 0 ? items.map((i) => i.color) : ['#475569'],
               borderWidth: 2,
-              borderColor: '#FFFFFF',
+              borderColor: 'rgba(15, 23, 42, 0.72)',
               hoverOffset: 8,
             },
           ],
@@ -3077,9 +3378,9 @@
           scales: {
             x: {
               beginAtZero: true,
-              grid: { color: '#F1F5F9' },
+              grid: { color: 'rgba(255, 255, 255, 0.12)' },
               ticks: {
-                color: '#64748B',
+                color: '#cbd5e1',
                 font: { family: 'Inter', size: 11 },
                 callback: (val) => 'Rp' + (val / 1000000).toFixed(1).replace('.0', '') + ' jt',
               },
@@ -3087,7 +3388,7 @@
             y: {
               grid: { display: false },
               ticks: {
-                color: '#334155',
+                color: '#f8fafc',
                 font: { family: 'Inter', size: 12, weight: '600' },
               },
             },
@@ -3387,6 +3688,18 @@
         root.style.setProperty('--xmb-tab-hover-bg', `rgba(${pastelRgb[0]}, ${pastelRgb[1]}, ${pastelRgb[2]}, 0.18)`);
         root.style.setProperty('--xmb-tab-active-bg', 'rgba(255, 255, 255, 0.96)');
         root.style.setProperty('--xmb-tab-active-text', `rgb(${activeTextRgb[0]}, ${activeTextRgb[1]}, ${activeTextRgb[2]})`);
+
+        // Sinkronkan tema kaca gelap PS3 XMB pada seluruh kartu, textbox, input & highlight
+        const deepRgb = theme.sky[0];
+        const glowRgb = theme.glow;
+        root.style.setProperty('--xmb-card-bg', `rgba(${deepRgb[0]}, ${deepRgb[1]}, ${deepRgb[2]}, 0.58)`);
+        root.style.setProperty('--xmb-card-bg-deep', `rgba(${Math.max(2, deepRgb[0] - 8)}, ${Math.max(4, deepRgb[1] - 8)}, ${Math.max(8, deepRgb[2] - 8)}, 0.76)`);
+        root.style.setProperty('--xmb-card-border', `rgba(${pastelRgb[0]}, ${pastelRgb[1]}, ${pastelRgb[2]}, 0.26)`);
+        root.style.setProperty('--xmb-card-glow', `rgba(${glowRgb[0]}, ${glowRgb[1]}, ${glowRgb[2]}, 0.42)`);
+        root.style.setProperty('--xmb-accent-text', `rgb(${inactiveRgb[0]}, ${inactiveRgb[1]}, ${inactiveRgb[2]})`);
+        root.style.setProperty('--xmb-accent-soft', `rgba(${pastelRgb[0]}, ${pastelRgb[1]}, ${pastelRgb[2]}, 0.16)`);
+        root.style.setProperty('--xmb-accent-border', `rgba(${pastelRgb[0]}, ${pastelRgb[1]}, ${pastelRgb[2]}, 0.58)`);
+        root.style.setProperty('--xmb-input-bg', `rgba(${Math.max(2, deepRgb[0] - 6)}, ${Math.max(4, deepRgb[1] - 6)}, ${Math.max(10, deepRgb[2] - 6)}, 0.62)`);
       }
 
       function applyXmbSelection(mode, immediate = false) {

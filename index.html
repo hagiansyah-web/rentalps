@@ -2330,7 +2330,7 @@
         if (items.length === 0) {
           listEl.innerHTML = '<div class="text-center text-xs text-slate-500 py-3">Belum ada unit konsol dipilih pada tab Simulator.</div>';
         } else {
-          const rowsHtml = items
+          listEl.innerHTML = items
             .map((item) => {
               const pct = data.totalModal > 0 ? formatDecimal((item.value / data.totalModal) * 100, 1) : '0,0';
               return `
@@ -2344,21 +2344,6 @@
               `;
             })
             .join('');
-
-          const freeNoteHtml =
-            data.uPs3 > 0 || data.uPs4 > 0
-              ? `
-                <div class="flex justify-between items-center gap-2 pt-1.5 mt-1.5 border-t border-dashed border-slate-200/80 text-[11px] sm:text-xs">
-                  <span class="flex items-center gap-2 min-w-0 text-emerald-700 font-medium">
-                    <span class="w-3 h-3 rounded-full shrink-0 bg-emerald-400"></span>
-                    <span class="truncate">Game HEN &amp; Patch Bola PS3/PS4 (bisa dipakai semua unit)</span>
-                  </span>
-                  <span class="font-bold text-emerald-700 whitespace-nowrap">Rp0 (Gratis)</span>
-                </div>
-              `
-              : '';
-
-          listEl.innerHTML = rowsHtml + freeNoteHtml;
         }
       }
 

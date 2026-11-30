@@ -771,9 +771,9 @@
             <tbody class="divide-y divide-slate-100 text-sm">
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-4 px-4 font-bold text-slate-900">Rumahan 4 Unit PS3</td>
-                <td class="py-4 px-4 text-slate-600">4× PS3 + 4× TV 43&quot; FHD + 8 Kursi Lesehan</td>
-                <td class="py-4 px-4 font-extrabold text-slate-900">Rp27.020.000</td>
-                <td class="py-4 px-4 text-slate-600">Modal paling ringan, cocok untuk teras rumah &amp; anak sekolah.</td>
+                <td class="py-4 px-4 text-slate-600">4× PS3 HEN + 4× TV 43&quot; FHD + 8 Kursi Lesehan</td>
+                <td class="py-4 px-4 font-extrabold text-slate-900">Rp26.420.000</td>
+                <td class="py-4 px-4 text-slate-600">Modal paling ringan, tanpa PS Plus &amp; patch bola gratis (HEN).</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('rumahan')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -782,9 +782,9 @@
               </tr>
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-4 px-4 font-bold text-slate-900">Full 5 Unit PS4</td>
-                <td class="py-4 px-4 text-slate-600">5× PS4 + 5× TV 43&quot; FHD + 10 Kursi Lesehan</td>
-                <td class="py-4 px-4 font-extrabold text-slate-900">Rp43.500.000</td>
-                <td class="py-4 px-4 text-slate-600">Perputaran kas paling stabil, koleksi game sangat lengkap.</td>
+                <td class="py-4 px-4 text-slate-600">5× PS4 HEN + 5× TV 43&quot; FHD + 10 Kursi Lesehan</td>
+                <td class="py-4 px-4 font-extrabold text-slate-900">Rp42.000.000</td>
+                <td class="py-4 px-4 text-slate-600">Perputaran kas paling stabil, tanpa PS Plus &amp; patch bola gratis (HEN).</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('fullps4')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -796,9 +796,9 @@
                   Hybrid 5 Unit
                   <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ps-blue text-white">Rekomendasi</span>
                 </td>
-                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 (TV 43&quot; FHD) + 2× PS5 (TV 50&quot; 4K) + 10 Kursi Lesehan</td>
-                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp64.800.000</td>
-                <td class="py-4 px-4 text-slate-700">PS4 jaga arus kas harian, PS5 + TV 50&quot; 4K tarik pelanggan baru &amp; margin tinggi.</td>
+                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 HEN (TV 43&quot;) + 2× PS5 (TV 50&quot; 4K, 1 Akun PS Plus)</td>
+                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp63.510.000</td>
+                <td class="py-4 px-4 text-slate-700">PS4 HEN jaga arus kas harian, 2× PS5 cukup 1 akun PS Plus Extra (sharing).</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('hybrid')" class="px-3.5 py-2 rounded-xl bg-ps-dark hover:bg-ps-blue text-white text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -2215,8 +2215,8 @@
 
     /**
      * Menghitung rincian item modal awal dinamis sesuai jumlah PS3 / PS4 / PS5 di Simulator:
-     * - PS3 & PS4 -> otomatis TV 43" FHD (Coocaa 43S3U Plus / Polytron 43" FHD @ Rp3.200.000)
-     * - PS5       -> otomatis TV 50" 4K UHD (TCL 50P755 / LG 50UR7500 @ Rp4.900.000)
+     * - PS3 & PS4 -> otomatis TV 43" FHD (Coocaa 43S3U Plus / Polytron 43" FHD @ Rp3.200.000), pakai HEN (tanpa PS Plus & patch bola gratis)
+     * - PS5       -> otomatis TV 50" 4K UHD (TCL 50P755 / LG 50UR7500 @ Rp4.900.000) + PS Plus Extra 12 Bln sharing (1 akun = 2 PS5 @ Rp1.710.000)
      * - 1 Konsol  -> otomatis 2 Kursi Lesehan Plastik Sandaran (Olymplast / Napolly @ Rp115.000)
      */
     function buildModalItems(uPs3, uPs4, uPs5) {
@@ -2227,6 +2227,7 @@
       const tv43Units = uPs3 + uPs4;
       const kursiCount = totalUnits * 2;
       const hasPs4Or5 = uPs4 > 0 || uPs5 > 0;
+      const psPlusAccounts = uPs5 > 0 ? Math.ceil(uPs5 / 2) : 0;
 
       if (uPs5 > 0) {
         items.push({
@@ -2237,14 +2238,14 @@
       }
       if (uPs4 > 0) {
         items.push({
-          label: `${uPs4} Unit PS4 Slim + 2 Stik (@Rp3,3jt)`,
+          label: `${uPs4} Unit PS4 Slim HEN + 2 Stik (@Rp3,3jt)`,
           value: uPs4 * 3300000,
           color: '#0070D1',
         });
       }
       if (uPs3 > 0) {
         items.push({
-          label: `${uPs3} Unit PS3 Slim + 2 Stik (@Rp2,2jt)`,
+          label: `${uPs3} Unit PS3 Slim HEN + 2 Stik (@Rp2,2jt)`,
           value: uPs3 * 2200000,
           color: '#0284C7',
         });
@@ -2270,13 +2271,10 @@
         value: hasPs4Or5 ? 6600000 : 2500000,
         color: '#6366F1',
       });
-      const gameBudget = (uPs3 * 150000) + (uPs4 * 300000) + (uPs5 * 1050000);
-      if (gameBudget > 0) {
+      if (psPlusAccounts > 0) {
         items.push({
-          label: hasPs4Or5
-            ? 'Langganan Game (PS Plus Extra) & Patch Bola'
-            : 'Isi Game Full & Patch Bola PS3',
-          value: gameBudget,
+          label: `${psPlusAccounts} Akun PS Plus Extra 12 Bln (1 akun = 2 PS5 • @Rp1,71jt)`,
+          value: psPlusAccounts * 1710000,
           color: '#F59E0B',
         });
       }
@@ -2332,7 +2330,7 @@
         if (items.length === 0) {
           listEl.innerHTML = '<div class="text-center text-xs text-slate-500 py-3">Belum ada unit konsol dipilih pada tab Simulator.</div>';
         } else {
-          listEl.innerHTML = items
+          const rowsHtml = items
             .map((item) => {
               const pct = data.totalModal > 0 ? formatDecimal((item.value / data.totalModal) * 100, 1) : '0,0';
               return `
@@ -2346,6 +2344,21 @@
               `;
             })
             .join('');
+
+          const freeNoteHtml =
+            data.uPs3 > 0 || data.uPs4 > 0
+              ? `
+                <div class="flex justify-between items-center gap-2 pt-1.5 mt-1.5 border-t border-dashed border-slate-200/80 text-[11px] sm:text-xs">
+                  <span class="flex items-center gap-2 min-w-0 text-emerald-700 font-medium">
+                    <span class="w-3 h-3 rounded-full shrink-0 bg-emerald-400"></span>
+                    <span class="truncate">Game HEN &amp; Patch Bola PS3/PS4 (bisa dipakai semua unit)</span>
+                  </span>
+                  <span class="font-bold text-emerald-700 whitespace-nowrap">Rp0 (Gratis)</span>
+                </div>
+              `
+              : '';
+
+          listEl.innerHTML = rowsHtml + freeNoteHtml;
         }
       }
 

@@ -96,13 +96,60 @@
       pointer-events: none;
     }
 
-    /* Kartu konten frosted glass agar tetap kontras & teks sangat mudah dibaca */
+    /* Kartu konten frosted glass transparan (cukup tembus XMB, teks tetap tajam terbaca) */
     main .bg-white.rounded-2xl {
-      background-color: rgba(255, 255, 255, 0.93);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 12px 32px -10px rgba(2, 16, 52, 0.42), 0 2px 8px -2px rgba(2, 16, 52, 0.20);
+      background-color: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(1.25);
+      -webkit-backdrop-filter: blur(18px) saturate(1.25);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 14px 34px -10px rgba(2, 16, 52, 0.38),
+        0 2px 8px -2px rgba(2, 16, 52, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    /* Kotak dalam, input angka, dan caption ikut translucent serasi namun kontras tetap kuat */
+    main .bg-slate-50 {
+      background-color: rgba(255, 255, 255, 0.56);
+    }
+    main input[type="number"] {
+      background-color: rgba(255, 255, 255, 0.74);
+      color: #0f172a;
+    }
+    main .bg-white.rounded-2xl .text-slate-500 {
+      color: #475569;
+    }
+    main .bg-white.rounded-2xl .text-slate-400 {
+      color: #526074;
+    }
+    .game-case-caption {
+      background-color: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Gaya top banner sampul fisik Blu-ray PS3 / PS4 / PS5 */
+    .disc-banner-ps3 {
+      background: linear-gradient(180deg, #2d3138 0%, #0d0f13 52%, #030406 100%);
+      border-bottom: 1.5px solid rgba(212, 212, 216, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .disc-banner-ps4 {
+      background: linear-gradient(180deg, #0072ce 0%, #0047a8 58%, #002e82 100%);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.90);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .disc-banner-ps5 {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border-bottom: 2.5px solid #00439c;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .disc-wordmark {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-style: italic;
+      line-height: 1;
     }
 
     /* Transisi halus untuk header & navigasi tab saat tema XMB diganti */
@@ -168,6 +215,46 @@
 
   <!-- Animasi Background Gelombang PS3 XMB -->
   <canvas id="xmb-canvas" aria-hidden="true"></canvas>
+
+  <!-- Simbol SVG Reusable: PlayStation Family Mark, Ikon Blu-ray, & Stempel Seal of Approval -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <linearGradient id="seal-gold-outer" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a" />
+        <stop offset="45%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#b45309" />
+      </linearGradient>
+      <radialGradient id="seal-gold-inner" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#b45309" />
+        <stop offset="100%" stop-color="#451a03" />
+      </radialGradient>
+    </defs>
+
+    <!-- PlayStation Family Mark (P + sweeping S) -->
+    <symbol id="icon-ps-family" viewBox="0 0 64 48">
+      <path fill="currentColor" d="M25.5 3.5v39.2l7.8 2.4V15.4c0-2.1 1-3.4 2.7-2.8 1.9.6 2.5 2.4 2.5 4.9v12.8c5.2 2.5 9.2-.2 9.2-6.8 0-6.5-2.6-10.3-9.3-12.7L25.5 3.5z" />
+      <path fill="currentColor" d="M23.1 28.4l-13.5 4.8c-4.2 1.5-5 3.9-2.1 5.7 3 1.8 8.3 2.1 13.3.5l2.3-.8v-5l-4.2 1.4c-1.8.6-3.6.5-4.3-.2-.6-.6-.2-1.5 1.3-2l7.2-2.6v-1.8z" />
+      <path fill="currentColor" d="M35.7 31.3v5l14.6-5.2c4.4-1.6 5.2-4.1 2-5.9-3.1-1.7-8.7-2-13.8-.3l-2.8 1v4.8l4.7-1.6c1.9-.6 3.7-.5 4.4.2.6.6.1 1.5-1.5 2.1l-7.6 2.7v-2.8z" />
+    </symbol>
+
+    <!-- Ikon Mini Blu-ray Disc -->
+    <symbol id="icon-disc-mini" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M12 5.2A6.8 6.8 0 0 1 18.8 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+
+    <!-- Stempel Seal of Approval "WAJIB RENTAL" -->
+    <symbol id="seal-wajib" viewBox="0 0 80 80">
+      <path fill="url(#seal-gold-outer)" stroke="#fef9c3" stroke-width="1.2"
+        d="M40 3 L45.5 8.5 L53 5.3 L56.1 12.6 L64.1 12.1 L64.5 20.1 L72.1 22.3 L69.8 30 L76 34.9 L71.2 41.3 L75.2 48.2 L68.5 52.5 L69.9 60.4 L62 61.9 L60.6 69.8 L52.7 68.5 L48.6 75.3 L41.5 71.4 L35.2 76.2 L30 70.1 L22.4 72.5 L20.1 64.8 L12.1 64.5 L12.5 56.5 L5.2 53.5 L8.3 46 L2.8 40.5 L8.2 34.8 L4.9 27.4 L12.2 24.3 L11.7 16.3 L19.7 15.8 L21.9 8.2 L29.6 10.5 L34.5 4.2 Z" />
+      <circle cx="40" cy="40" r="27.5" fill="url(#seal-gold-inner)" stroke="#fde047" stroke-width="1.8" />
+      <circle cx="40" cy="40" r="24" fill="none" stroke="#fef08a" stroke-width="0.9" stroke-dasharray="2 2" />
+      <text x="40" y="27" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-size="10" font-weight="900">★</text>
+      <text x="40" y="42.5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11.5" font-weight="900" letter-spacing="0.6">WAJIB</text>
+      <text x="40" y="53.5" text-anchor="middle" fill="#fef08a" font-family="Inter, sans-serif" font-size="6.8" font-weight="800" letter-spacing="1.2">RENTAL</text>
+    </symbol>
+  </svg>
 
   <!-- ==================== HEADER ==================== -->
   <header id="main-header" class="relative z-20 bg-gradient-to-r from-[#001d57]/85 via-[#003791]/80 to-[#0062c4]/80 backdrop-blur-md text-white shadow-lg border-b border-white/15">
@@ -724,65 +811,89 @@
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <!-- Game 1: PES 2018 -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5 flex items-center justify-between">
-                    <span>PS3</span>
-                    <span class="text-[8px] font-semibold text-amber-300">WAJIB</span>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps3 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS3</span>
+                    </span>
+                    <svg class="w-3 h-3 text-zinc-300/75 shrink-0"><use href="#icon-disc-mini" /></svg>
                   </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-slate-800 to-slate-900 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/592580/library_600x900.jpg"
                       alt="Sampul PES 2018" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <svg class="absolute bottom-1.5 right-1.5 z-10 w-12 h-12 -rotate-12 drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)] pointer-events-none" aria-label="Wajib Rental">
+                      <use href="#seal-wajib" />
+                    </svg>
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="PES 2018 (Patch 2026)">PES 2018 (Patch 2026)</div>
-                    <div class="text-[10px] text-slate-500 truncate">Bola • Mabar 2P</div>
+                    <div class="text-[10px] text-slate-600 truncate">Bola • Mabar 2P</div>
                   </div>
                 </div>
 
                 <!-- Game 2: GTA V -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS3</div>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps3 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS3</span>
+                    </span>
+                    <svg class="w-3 h-3 text-zinc-300/75 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-emerald-900 to-slate-900 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/271590/library_600x900.jpg"
                       alt="Sampul GTA V" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Grand Theft Auto V">GTA V</div>
-                    <div class="text-[10px] text-slate-500 truncate">Open World</div>
+                    <div class="text-[10px] text-slate-600 truncate">Open World</div>
                   </div>
                 </div>
 
                 <!-- Game 3: Need for Speed Most Wanted -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS3</div>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps3 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS3</span>
+                    </span>
+                    <svg class="w-3 h-3 text-zinc-300/75 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-amber-900 to-slate-900 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/1262560/library_600x900.jpg"
                       alt="Sampul Need for Speed Most Wanted" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Need for Speed: Most Wanted">NFS: Most Wanted</div>
-                    <div class="text-[10px] text-slate-500 truncate">Balapan</div>
+                    <div class="text-[10px] text-slate-600 truncate">Balapan</div>
                   </div>
                 </div>
 
                 <!-- Game 4: Call of Duty Black Ops II -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS3</div>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps3 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS3</span>
+                    </span>
+                    <svg class="w-3 h-3 text-zinc-300/75 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-orange-900 to-slate-900 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/202970/library_600x900.jpg"
                       alt="Sampul Call of Duty Black Ops II" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Call of Duty: Black Ops II">COD: Black Ops II</div>
-                    <div class="text-[10px] text-slate-500 truncate">FPS • Split-Screen</div>
+                    <div class="text-[10px] text-slate-600 truncate">FPS • Split-Screen</div>
                   </div>
                 </div>
               </div>
@@ -854,65 +965,89 @@
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <!-- Game 1: eFootball PES 2021 -->
-                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5 flex items-center justify-between">
-                    <span>PS4</span>
-                    <span class="text-[8px] font-semibold text-emerald-300">WAJIB</span>
+                <div class="group rounded-xl overflow-hidden border border-blue-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps4 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS4</span>
+                    </span>
+                    <svg class="w-3 h-3 text-blue-100/80 shrink-0"><use href="#icon-disc-mini" /></svg>
                   </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-ps-dark to-slate-900 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/1259970/library_600x900.jpg"
                       alt="Sampul eFootball PES 2021" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <svg class="absolute bottom-1.5 right-1.5 z-10 w-12 h-12 -rotate-12 drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)] pointer-events-none" aria-label="Wajib Rental">
+                      <use href="#seal-wajib" />
+                    </svg>
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="eFootball PES 2021 (Patch 2026)">PES 2021 (Patch 2026)</div>
-                    <div class="text-[10px] text-slate-500 truncate">Bola • Mabar 2P</div>
+                    <div class="text-[10px] text-slate-600 truncate">Bola • Mabar 2P</div>
                   </div>
                 </div>
 
                 <!-- Game 2: Naruto Storm 4 -->
-                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS4</div>
+                <div class="group rounded-xl overflow-hidden border border-blue-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps4 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS4</span>
+                    </span>
+                    <svg class="w-3 h-3 text-blue-100/80 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-orange-800 to-slate-900 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/349040/library_600x900.jpg"
                       alt="Sampul Naruto Shippuden Ultimate Ninja Storm 4" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Naruto Shippuden: Ultimate Ninja Storm 4">Naruto: UNS 4</div>
-                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                    <div class="text-[10px] text-slate-600 truncate">Fighting • 2P</div>
                   </div>
                 </div>
 
                 <!-- Game 3: Mortal Kombat 11 -->
-                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS4</div>
+                <div class="group rounded-xl overflow-hidden border border-blue-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps4 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS4</span>
+                    </span>
+                    <svg class="w-3 h-3 text-blue-100/80 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-amber-900 to-slate-950 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/976310/library_600x900.jpg"
                       alt="Sampul Mortal Kombat 11" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Mortal Kombat 11">Mortal Kombat 11</div>
-                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                    <div class="text-[10px] text-slate-600 truncate">Fighting • 2P</div>
                   </div>
                 </div>
 
                 <!-- Game 4: Red Dead Redemption 2 -->
-                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS4</div>
+                <div class="group rounded-xl overflow-hidden border border-blue-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps4 text-white px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-white shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-white">PS4</span>
+                    </span>
+                    <svg class="w-3 h-3 text-blue-100/80 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-rose-900 to-slate-950 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900.jpg"
                       alt="Sampul Red Dead Redemption 2" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Red Dead Redemption 2">Red Dead Redemption 2</div>
-                    <div class="text-[10px] text-slate-500 truncate">Open World</div>
+                    <div class="text-[10px] text-slate-600 truncate">Open World</div>
                   </div>
                 </div>
               </div>
@@ -984,65 +1119,89 @@
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <!-- Game 1: EA Sports FC 25 -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue flex items-center justify-between">
-                    <span>PS5</span>
-                    <span class="text-[8px] font-bold text-ps-blue">WAJIB</span>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps5 text-slate-950 px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-slate-950 shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-slate-950">PS5</span>
+                    </span>
+                    <svg class="w-3 h-3 text-slate-500 shrink-0"><use href="#icon-disc-mini" /></svg>
                   </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-slate-800 to-slate-950 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/2669320/library_600x900.jpg"
                       alt="Sampul EA Sports FC 25" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <svg class="absolute bottom-1.5 right-1.5 z-10 w-12 h-12 -rotate-12 drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)] pointer-events-none" aria-label="Wajib Rental">
+                      <use href="#seal-wajib" />
+                    </svg>
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="EA Sports FC 25 / 26">EA Sports FC 25</div>
-                    <div class="text-[10px] text-slate-500 truncate">Bola • Mabar 2P–4P</div>
+                    <div class="text-[10px] text-slate-600 truncate">Bola • Mabar 2P–4P</div>
                   </div>
                 </div>
 
                 <!-- Game 2: Tekken 8 -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue">PS5</div>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps5 text-slate-950 px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-slate-950 shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-slate-950">PS5</span>
+                    </span>
+                    <svg class="w-3 h-3 text-slate-500 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-indigo-950 to-slate-950 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/1778820/library_600x900.jpg"
                       alt="Sampul Tekken 8" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Tekken 8">Tekken 8</div>
-                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                    <div class="text-[10px] text-slate-600 truncate">Fighting • 2P</div>
                   </div>
                 </div>
 
                 <!-- Game 3: Marvel's Spider-Man 2 -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue">PS5</div>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps5 text-slate-950 px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-slate-950 shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-slate-950">PS5</span>
+                    </span>
+                    <svg class="w-3 h-3 text-slate-500 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-red-900 to-slate-950 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/2651280/library_600x900.jpg"
                       alt="Sampul Marvel's Spider-Man 2" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Marvel's Spider-Man 2">Spider-Man 2</div>
-                    <div class="text-[10px] text-slate-500 truncate">Action • Showcase PS5</div>
+                    <div class="text-[10px] text-slate-600 truncate">Action • Showcase PS5</div>
                   </div>
                 </div>
 
                 <!-- Game 4: Mortal Kombat 1 -->
-                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue">PS5</div>
+                <div class="group rounded-xl overflow-hidden border border-slate-300/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="disc-banner-ps5 text-slate-950 px-2 py-1 flex items-center justify-between">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-3 text-slate-950 shrink-0"><use href="#icon-ps-family" /></svg>
+                      <span class="disc-wordmark text-[11px] text-slate-950">PS5</span>
+                    </span>
+                    <svg class="w-3 h-3 text-slate-500 shrink-0"><use href="#icon-disc-mini" /></svg>
+                  </div>
                   <div class="relative aspect-[2/3] bg-gradient-to-br from-sky-900 to-slate-950 overflow-hidden">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/1971870/library_600x900.jpg"
                       alt="Sampul Mortal Kombat 1" loading="lazy" decoding="async"
                       onerror="this.style.display='none'"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
-                  <div class="p-2 bg-white">
+                  <div class="p-2 game-case-caption">
                     <div class="text-[11px] font-bold text-slate-900 truncate" title="Mortal Kombat 1">Mortal Kombat 1</div>
-                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                    <div class="text-[10px] text-slate-600 truncate">Fighting • 2P</div>
                   </div>
                 </div>
               </div>
@@ -1187,8 +1346,8 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="relative z-10 bg-white/90 backdrop-blur-md border-t border-white/60 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+  <footer class="relative z-10 bg-white/75 backdrop-blur-md border-t border-white/60 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-slate-800">
       <span>Dashboard Perencanaan Bisnis Rental PlayStation • Estimasi Harga Akhir 2026</span>
       <span>Tip: Penjualan F&amp;B (camilan &amp; minuman) dapat mempercepat balik modal 2–3 bulan lebih cepat.</span>
     </div>

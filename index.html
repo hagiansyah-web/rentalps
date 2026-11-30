@@ -112,7 +112,8 @@
     main .bg-slate-50 {
       background-color: rgba(255, 255, 255, 0.56);
     }
-    main input[type="number"] {
+    main input[type="number"],
+    main select {
       background-color: rgba(255, 255, 255, 0.74);
       color: #0f172a;
     }
@@ -498,20 +499,65 @@
             </div>
           </div>
 
-          <!-- Skema Tempat & Penjaga -->
-          <div class="pt-3 border-t border-slate-100">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Skema Tempat & Penjaga</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button type="button" id="scheme-kios" onclick="setScheme('kios')"
-                class="p-3 rounded-xl border text-left transition-all bg-ps-light border-ps-blue">
-                <div class="text-xs font-bold text-ps-dark">Sewa Kios + 1 Penjaga</div>
-                <div id="scheme-kios-price" class="text-xs text-ps-blue font-semibold mt-0.5">Rp6.025.000 / bln</div>
-              </button>
-              <button type="button" id="scheme-rumah" onclick="setScheme('rumah')"
-                class="p-3 rounded-xl border text-left transition-all bg-slate-50 border-slate-200 hover:bg-slate-100">
-                <div class="text-xs font-bold text-slate-700">Rumah Sendiri + Jaga Sendiri</div>
-                <div id="scheme-rumah-price" class="text-xs text-slate-500 font-semibold mt-0.5">Rp2.575.000 / bln</div>
-              </button>
+          <!-- Biaya Sewa Tempat & Penjaga -->
+          <div class="pt-3 border-t border-slate-100 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Sewa Tempat &amp; Penjaga</label>
+              <span id="val-opex-total-badge" class="text-[11px] font-bold text-amber-800 bg-amber-100/90 px-2.5 py-0.5 rounded-lg">Opex: Rp6.025.000/bln</span>
+            </div>
+
+            <!-- 1. Input Harga Sewa Tempat -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <label for="input-sewa" class="text-xs font-bold text-slate-800">Harga Sewa Tempat / Bulan (Rp)</label>
+                <span id="val-sewa-yearly" class="text-[11px] font-semibold text-ps-dark">= Rp18.000.000 / thn</span>
+              </div>
+              <input id="input-sewa" type="number" min="0" step="100000" value="1500000" oninput="updateSimulation()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-ps-blue focus:ring-2 focus:ring-ps-blue/20 outline-none" />
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setQuickRent(0)"
+                  class="px-2 py-1 rounded-lg text-[10px] font-semibold border border-slate-200 bg-white/70 hover:bg-ps-light hover:border-ps-blue hover:text-ps-dark text-slate-600 transition-colors">
+                  Rumah Sendiri (Rp0)
+                </button>
+                <button type="button" onclick="setQuickRent(1500000)"
+                  class="px-2 py-1 rounded-lg text-[10px] font-semibold border border-slate-200 bg-white/70 hover:bg-ps-light hover:border-ps-blue hover:text-ps-dark text-slate-600 transition-colors">
+                  Kios Rp1,5jt/bln
+                </button>
+                <button type="button" onclick="setQuickRent(2500000)"
+                  class="px-2 py-1 rounded-lg text-[10px] font-semibold border border-slate-200 bg-white/70 hover:bg-ps-light hover:border-ps-blue hover:text-ps-dark text-slate-600 transition-colors">
+                  Ruko Rp2,5jt/bln
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Penjaga (Dropdown Jumlah Orang x Input Gaji per Orang) -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-xs font-bold text-slate-800">Penjaga / Karyawan</span>
+                <span id="val-gaji-total" class="text-[11px] font-bold text-ps-dark bg-ps-light px-2 py-0.5 rounded-md">1 × Rp2.000.000 = Rp2.000.000/bln</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="input-penjaga-qty" class="block text-[11px] font-medium text-slate-600 mb-1">Jumlah Penjaga</label>
+                  <select id="input-penjaga-qty" onchange="updateSimulation()"
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-ps-blue focus:ring-2 focus:ring-ps-blue/20 outline-none cursor-pointer">
+                    <option value="0">0 orang (Jaga Sendiri)</option>
+                    <option value="1" selected>1 orang</option>
+                    <option value="2">2 orang (2 Shift)</option>
+                    <option value="3">3 orang (3 Shift / 24 Jam)</option>
+                    <option value="4">4 orang</option>
+                    <option value="5">5 orang</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="input-penjaga-gaji" class="block text-[11px] font-medium text-slate-600 mb-1">Gaji / Orang / Bln (Rp)</label>
+                  <input id="input-penjaga-gaji" type="number" min="0" step="100000" value="2000000" oninput="updateSimulation()"
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-ps-blue focus:ring-2 focus:ring-ps-blue/20 outline-none disabled:opacity-50" />
+                </div>
+              </div>
+              <p class="text-[10px] text-slate-500">
+                Total operasional juga mencakup estimasi listrik (Rp1,5jt) &amp; servis stik/perawatan (Rp650rb) + paket internet pilihan di bawah.
+              </p>
             </div>
           </div>
 
@@ -1432,7 +1478,6 @@
   <script>
     // State global simulator
     const state = {
-      scheme: 'kios', // 'kios' (base Rp5.650.000 + internet) | 'rumah' (base Rp2.200.000 + internet)
       ispProvider: 'biznet', // Default provider paling populer & direkomendasikan di rental PS
       ispPkgIndex: 1, // Default paket: Biznet Home 1D (300 Mbps - Rp375.000/bln)
       cashflowChart: null,
@@ -1441,10 +1486,10 @@
       modalChartsInitialized: false,
     };
 
-    // Biaya operasional dasar bulanan di luar biaya internet Wi-Fi
-    const BASE_OPEX_NO_NET = {
-      kios: 5650000, // Gaji Rp2jt + Sewa Rp1,5jt + Listrik Rp1,5jt + Servis Rp650rb
-      rumah: 2200000, // Listrik + Servis & perawatan rumahan
+    // Biaya tetap bulanan di luar sewa tempat, gaji penjaga, dan internet Wi-Fi
+    const FIXED_UTILITY_OPEX = {
+      listrik: 1500000, // Estimasi listrik TV, PS, AC/kipas
+      servis: 650000, // Dana servis stik & perawatan rutin
     };
 
     // Daftar Provider Internet Populer Indonesia (Estimasi Harga Paket 2026)
@@ -1802,31 +1847,14 @@
     }
 
     /**
-     * Memilih skema tempat & penjaga
+     * Tombol pintas mengisi nominal sewa tempat per bulan
      */
-    function setScheme(scheme) {
-      state.scheme = scheme;
-      const btnKios = document.getElementById('scheme-kios');
-      const btnRumah = document.getElementById('scheme-rumah');
-
-      if (scheme === 'kios') {
-        btnKios.className = 'p-3 rounded-xl border text-left transition-all bg-ps-light border-ps-blue';
-        btnKios.children[0].className = 'text-xs font-bold text-ps-dark';
-        btnKios.children[1].className = 'text-xs text-ps-blue font-semibold mt-0.5';
-
-        btnRumah.className = 'p-3 rounded-xl border text-left transition-all bg-slate-50 border-slate-200 hover:bg-slate-100';
-        btnRumah.children[0].className = 'text-xs font-bold text-slate-700';
-        btnRumah.children[1].className = 'text-xs text-slate-500 font-semibold mt-0.5';
-      } else {
-        btnRumah.className = 'p-3 rounded-xl border text-left transition-all bg-ps-light border-ps-blue';
-        btnRumah.children[0].className = 'text-xs font-bold text-ps-dark';
-        btnRumah.children[1].className = 'text-xs text-ps-blue font-semibold mt-0.5';
-
-        btnKios.className = 'p-3 rounded-xl border text-left transition-all bg-slate-50 border-slate-200 hover:bg-slate-100';
-        btnKios.children[0].className = 'text-xs font-bold text-slate-700';
-        btnKios.children[1].className = 'text-xs text-slate-500 font-semibold mt-0.5';
+    function setQuickRent(amount) {
+      const sewaInput = document.getElementById('input-sewa');
+      if (sewaInput) {
+        sewaInput.value = amount;
+        updateSimulation();
       }
-      updateSimulation();
     }
 
     /**
@@ -1861,12 +1889,14 @@
         document.getElementById('tarif-ps3').value = 5500;
         document.getElementById('tarif-ps4').value = 10000;
         document.getElementById('tarif-ps5').value = 18000;
+        document.getElementById('input-sewa').value = 1500000;
+        document.getElementById('input-penjaga-qty').value = '1';
+        document.getElementById('input-penjaga-gaji').value = 2000000;
         document.getElementById('input-fnb').value = 0;
         state.ispProvider = 'biznet';
         state.ispPkgIndex = ISP_PROVIDERS.biznet.recommendedIndex;
         renderIspProviders();
         renderIspSlider();
-        setScheme('kios');
       } else if (presetName === 'rumahan') {
         document.getElementById('input-unit-ps3').value = 4;
         document.getElementById('input-unit-ps4').value = 0;
@@ -1875,12 +1905,14 @@
         document.getElementById('tarif-ps3').value = 5500;
         document.getElementById('tarif-ps4').value = 10000;
         document.getElementById('tarif-ps5').value = 18000;
+        document.getElementById('input-sewa').value = 0;
+        document.getElementById('input-penjaga-qty').value = '0';
+        document.getElementById('input-penjaga-gaji').value = 2000000;
         document.getElementById('input-fnb').value = 0;
         state.ispProvider = 'offline';
         state.ispPkgIndex = 0;
         renderIspProviders();
         renderIspSlider();
-        setScheme('rumah');
       } else if (presetName === 'fullps4') {
         document.getElementById('input-unit-ps3').value = 0;
         document.getElementById('input-unit-ps4').value = 5;
@@ -1889,12 +1921,14 @@
         document.getElementById('tarif-ps3').value = 5500;
         document.getElementById('tarif-ps4').value = 10000;
         document.getElementById('tarif-ps5').value = 18000;
+        document.getElementById('input-sewa').value = 1500000;
+        document.getElementById('input-penjaga-qty').value = '1';
+        document.getElementById('input-penjaga-gaji').value = 2000000;
         document.getElementById('input-fnb').value = 0;
         state.ispProvider = 'biznet';
         state.ispPkgIndex = 0;
         renderIspProviders();
         renderIspSlider();
-        setScheme('kios');
       }
       highlightPreset(presetName);
       updateSimulation();
@@ -1946,24 +1980,61 @@
           totalModal = modalPs3 + modalPs4 + modalPs5 + setupRenov;
         }
 
-        // Operasional Bulanan & Harian (termasuk paket internet terpilih)
+        // Operasional Bulanan & Harian (sewa tempat + gaji penjaga + listrik/servis + internet)
+        const sewaBulanan = Math.max(0, parseInt(document.getElementById('input-sewa').value, 10) || 0);
+        const penjagaQty = Math.max(0, parseInt(document.getElementById('input-penjaga-qty').value, 10) || 0);
+        const gajiInputEl = document.getElementById('input-penjaga-gaji');
+        const penjagaGajiPerOrg = Math.max(0, parseInt(gajiInputEl.value, 10) || 0);
+        const totalGajiPenjaga = penjagaQty * penjagaGajiPerOrg;
+
+        if (gajiInputEl) {
+          gajiInputEl.disabled = penjagaQty === 0;
+        }
+
         const ispProvider = getCurrentIspProvider();
         const ispPkg = getCurrentIspPackage();
-        const kiosTotalOpex = BASE_OPEX_NO_NET.kios + ispPkg.price;
-        const rumahTotalOpex = BASE_OPEX_NO_NET.rumah + ispPkg.price;
-        const opexMonthly = state.scheme === 'kios' ? kiosTotalOpex : rumahTotalOpex;
+        const opexMonthly =
+          sewaBulanan +
+          totalGajiPenjaga +
+          FIXED_UTILITY_OPEX.listrik +
+          FIXED_UTILITY_OPEX.servis +
+          ispPkg.price;
         const opexDaily = opexMonthly / 30;
 
-        // Perbarui tampilan nominal bulanan pada tombol skema tempat
-        const kiosPriceEl = document.getElementById('scheme-kios-price');
-        const rumahPriceEl = document.getElementById('scheme-rumah-price');
-        if (kiosPriceEl) kiosPriceEl.textContent = formatRupiah(kiosTotalOpex) + ' / bln';
-        if (rumahPriceEl) rumahPriceEl.textContent = formatRupiah(rumahTotalOpex) + ' / bln';
+        // Perbarui badge rincian sewa tahunan, total gaji penjaga, dan total operasional
+        const sewaYearlyEl = document.getElementById('val-sewa-yearly');
+        if (sewaYearlyEl) {
+          sewaYearlyEl.textContent =
+            sewaBulanan > 0
+              ? '= ' + formatRupiah(sewaBulanan * 12) + ' / thn'
+              : 'Pakai tempat sendiri (Rp0)';
+        }
 
-        // Sinkronkan batang Internet di grafik Tab 2 jika sudah diinisialisasi
+        const gajiTotalEl = document.getElementById('val-gaji-total');
+        if (gajiTotalEl) {
+          gajiTotalEl.textContent =
+            penjagaQty > 0
+              ? `${penjagaQty} × ${formatRupiah(penjagaGajiPerOrg)} = ${formatRupiah(totalGajiPenjaga)}/bln`
+              : 'Rp0 (Jaga Sendiri)';
+        }
+
+        const opexBadgeEl = document.getElementById('val-opex-total-badge');
+        if (opexBadgeEl) {
+          opexBadgeEl.textContent = 'Opex: ' + formatRupiah(opexMonthly) + '/bln';
+        }
+
+        // Sinkronkan seluruh batang grafik Operasional di Tab 2 jika sudah diinisialisasi
         if (state.opexBarChart) {
+          state.opexBarChart.data.labels[0] =
+            penjagaQty > 0 ? `Gaji Penjaga (${penjagaQty} org)` : 'Gaji Penjaga (Jaga Sendiri)';
           state.opexBarChart.data.labels[4] = `Internet (${ispProvider.shortName} ${ispPkg.speed})`;
-          state.opexBarChart.data.datasets[0].data[4] = ispPkg.price;
+          state.opexBarChart.data.datasets[0].data = [
+            totalGajiPenjaga,
+            sewaBulanan,
+            FIXED_UTILITY_OPEX.listrik,
+            FIXED_UTILITY_OPEX.servis,
+            ispPkg.price,
+          ];
           state.opexBarChart.update();
         }
 
@@ -1998,7 +2069,7 @@
         // Update 4 Kartu KPI
         document.getElementById('kpi-modal').textContent = formatRupiah(totalModal);
         document.getElementById('kpi-modal-sub').textContent =
-          totalUnits + ' unit total (' + (state.scheme === 'kios' ? 'belum termasuk sewa kios' : 'pakai tempat sendiri') + ')';
+          totalUnits + ' unit total (' + (sewaBulanan > 0 ? 'belum termasuk sewa tempat' : 'pakai tempat sendiri') + ')';
 
         document.getElementById('kpi-bep').innerHTML =
           totalUnits > 0
@@ -2204,15 +2275,19 @@
         },
       });
 
-      // 2. Horizontal Bar Chart: Rincian Operasional Bulanan (sinkron dengan paket internet terpilih)
+      // 2. Horizontal Bar Chart: Rincian Operasional Bulanan (sinkron dengan input simulator)
       const opexCtx = document.getElementById('opexBarChart').getContext('2d');
       const initIspProv = getCurrentIspProvider();
       const initIspPkg = getCurrentIspPackage();
+      const initSewa = Math.max(0, parseInt(document.getElementById('input-sewa').value, 10) || 0);
+      const initPenjagaQty = Math.max(0, parseInt(document.getElementById('input-penjaga-qty').value, 10) || 0);
+      const initPenjagaGaji = Math.max(0, parseInt(document.getElementById('input-penjaga-gaji').value, 10) || 0);
+      const initTotalGaji = initPenjagaQty * initPenjagaGaji;
       state.opexBarChart = new Chart(opexCtx, {
         type: 'bar',
         data: {
           labels: [
-            'Gaji 1 Penjaga',
+            initPenjagaQty > 0 ? `Gaji Penjaga (${initPenjagaQty} org)` : 'Gaji Penjaga (Jaga Sendiri)',
             'Sewa Tempat (Prorata)',
             'Listrik (5 TV, 5 PS, AC)',
             'Dana Servis Stik & Perawatan',
@@ -2221,7 +2296,13 @@
           datasets: [
             {
               label: 'Biaya per Bulan',
-              data: [2000000, 1500000, 1500000, 650000, initIspPkg.price],
+              data: [
+                initTotalGaji,
+                initSewa,
+                FIXED_UTILITY_OPEX.listrik,
+                FIXED_UTILITY_OPEX.servis,
+                initIspPkg.price,
+              ],
               backgroundColor: ['#003791', '#0070D1', '#38BDF8', '#F59E0B', '#94A3B8'],
               borderRadius: 8,
               barThickness: 26,

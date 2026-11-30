@@ -417,24 +417,27 @@
             <p class="text-xs text-slate-500 mt-0.5">Sesuaikan jumlah unit, jam aktif, tarif, dan skema tempat.</p>
           </div>
 
-          <!-- Tombol Preset Cepat -->
+          <!-- Tombol Preset Cepat (Referensi Model Bisnis Ferry Pratondo) -->
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Preset Skenario Cepat</label>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Preset Skenario Cepat</label>
+              <span class="text-[10px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200/70">Ala Ferry Pratondo</span>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button type="button" onclick="applyPreset('hybrid')" id="preset-hybrid"
+              <button type="button" onclick="applyPreset('warmindo')" id="preset-warmindo"
                 class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-ps-light border-ps-blue text-ps-dark">
-                Hybrid 5 Unit
-                <span class="block text-[10px] font-normal text-ps-blue mt-0.5">Rekomendasi</span>
+                Playbox + Warmindo
+                <span class="block text-[10px] font-normal text-ps-blue mt-0.5">★ Rekomendasi</span>
               </button>
               <button type="button" onclick="applyPreset('rumahan')" id="preset-rumahan"
                 class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
-                Rumahan 4 PS3
-                <span class="block text-[10px] font-normal text-slate-500 mt-0.5">Modal Hemat</span>
+                Rumahan Pemula
+                <span class="block text-[10px] font-normal text-slate-500 mt-0.5">4 PS3 • Hemat</span>
               </button>
-              <button type="button" onclick="applyPreset('fullps4')" id="preset-fullps4"
+              <button type="button" onclick="applyPreset('lounge')" id="preset-lounge"
                 class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
-                Full 5 PS4
-                <span class="block text-[10px] font-normal text-slate-500 mt-0.5">Arus Kas Cepat</span>
+                Gaming Lounge
+                <span class="block text-[10px] font-normal text-slate-500 mt-0.5">10 Unit • VIP</span>
               </button>
               <button type="button" onclick="applyPreset('custom')" id="preset-custom"
                 class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
@@ -645,10 +648,10 @@
           <!-- Tambahan Laba Bersih F&B -->
           <div class="pt-3 border-t border-slate-100">
             <div class="flex justify-between items-center mb-1.5">
-              <span class="text-sm font-semibold text-slate-700">Laba Bersih F&amp;B / Camilan (bln)</span>
-              <span id="val-fnb" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">Rp0</span>
+              <span class="text-sm font-semibold text-slate-700">Laba Bersih F&amp;B / Warmindo (bln)</span>
+              <span id="val-fnb" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">Rp1.500.000</span>
             </div>
-            <input id="input-fnb" type="range" min="0" max="3000000" step="100000" value="0" oninput="updateSimulation()" class="w-full" />
+            <input id="input-fnb" type="range" min="0" max="3000000" step="100000" value="1500000" oninput="updateSimulation()" class="w-full" />
             <div class="flex justify-between text-[11px] text-slate-400 mt-1">
               <span>Rp0</span>
               <span>Rp1.500.000</span>
@@ -818,37 +821,37 @@
             </thead>
             <tbody class="divide-y divide-slate-100 text-sm">
               <tr class="hover:bg-slate-50/80 transition-colors">
-                <td class="py-4 px-4 font-bold text-slate-900">Rumahan 4 Unit PS3</td>
-                <td class="py-4 px-4 text-slate-600">4× PS3 HEN + 4× TV 43&quot; FHD + Billing 6CH + CCTV + 8 Kursi</td>
+                <td class="py-4 px-4 font-bold text-slate-900">Rumahan Pemula (4 Unit)</td>
+                <td class="py-4 px-4 text-slate-600">4× PS3 HEN + 4× TV 43&quot; FHD + Billing 6CH + CCTV + Kipas</td>
                 <td class="py-4 px-4 font-extrabold text-slate-900">Rp28.530.000</td>
-                <td class="py-4 px-4 text-slate-600">Modal paling ringan, sudah siap billing otomatis, CCTV &amp; stik cadangan.</td>
+                <td class="py-4 px-4 text-slate-600">Skala garasi/teras rumah tanpa sewa &amp; jaga sendiri, cocok uji pasar awal.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('rumahan')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
                   </button>
                 </td>
               </tr>
-              <tr class="hover:bg-slate-50/80 transition-colors">
-                <td class="py-4 px-4 font-bold text-slate-900">Full 5 Unit PS4</td>
-                <td class="py-4 px-4 text-slate-600">5× PS4 HEN + 5× TV 43&quot; FHD + Billing 6CH + Stik TMR + AC</td>
-                <td class="py-4 px-4 font-extrabold text-slate-900">Rp44.150.000</td>
-                <td class="py-4 px-4 text-slate-600">Perputaran kas paling stabil, tanpa PS Plus &amp; stik cadangan TMR anti-drift.</td>
+              <tr class="bg-ps-light/40 hover:bg-ps-light/70 transition-colors">
+                <td class="py-4 px-4 font-bold text-ps-dark flex items-center gap-2">
+                  Playbox + Warmindo (5 Unit)
+                  <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ps-blue text-white">Rekomendasi</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 HEN + 2× PS5 (TV 50&quot; 4K) + Billing 6CH + TMR + AC + F&amp;B</td>
+                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp65.800.000</td>
+                <td class="py-4 px-4 text-slate-700">Konsep andalan Ferry Pratondo: sewa PS + profit Warmindo percepat balik modal.</td>
                 <td class="py-4 px-4 text-right">
-                  <button onclick="simulateFromTable('fullps4')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
+                  <button onclick="simulateFromTable('warmindo')" class="px-3.5 py-2 rounded-xl bg-ps-dark hover:bg-ps-blue text-white text-xs font-semibold transition-colors">
                     Simulasikan →
                   </button>
                 </td>
               </tr>
-              <tr class="bg-ps-light/40 hover:bg-ps-light/70 transition-colors">
-                <td class="py-4 px-4 font-bold text-ps-dark flex items-center gap-2">
-                  Hybrid 5 Unit
-                  <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ps-blue text-white">Rekomendasi</span>
-                </td>
-                <td class="py-4 px-4 text-slate-700 font-medium">3× PS4 HEN + 2× PS5 (TV 50&quot; 4K) + Billing 6CH + TMR + AC</td>
-                <td class="py-4 px-4 font-extrabold text-ps-dark">Rp65.800.000</td>
-                <td class="py-4 px-4 text-slate-700">Lengkap siap buka: billing otomatis, CCTV, stabilizer, stik TMR &amp; 1 akun PS Plus.</td>
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="py-4 px-4 font-bold text-slate-900">Gaming Lounge / VIP (10 Unit)</td>
+                <td class="py-4 px-4 text-slate-600">4× PS4 HEN + 6× PS5 (TV 50&quot; 4K) + Billing 16CH + 2× AC + 2 Shift</td>
+                <td class="py-4 px-4 font-extrabold text-slate-900">Rp151.150.000</td>
+                <td class="py-4 px-4 text-slate-600">Skala eksklusif kota besar/kampus, 3 akun PS Plus sharing &amp; F&amp;B tinggi.</td>
                 <td class="py-4 px-4 text-right">
-                  <button onclick="simulateFromTable('hybrid')" class="px-3.5 py-2 rounded-xl bg-ps-dark hover:bg-ps-blue text-white text-xs font-semibold transition-colors">
+                  <button onclick="simulateFromTable('lounge')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
                   </button>
                 </td>
@@ -2215,28 +2218,28 @@
       }
     }
 
-    // Definisi nilai baku tiap preset skenario cepat (untuk deteksi otomatis mode Custom)
+    // Definisi 3 preset model bisnis rental PS populer dari channel YouTube Ferry Pratondo
     const PRESET_CONFIGS = {
-      hybrid: {
+      warmindo: {
         uPs3: 0, uPs4: 3, uPs5: 2, jamAktif: 6,
         tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
         sewaBulanan: 1500000, penjagaQty: 1, penjagaGajiPerOrg: 2000000,
-        jamBuka: 12, coolingKey: 'ac1', fnbMonthly: 0,
+        jamBuka: 12, coolingKey: 'ac1', fnbMonthly: 1500000,
         ispProvider: 'biznet', ispPkgIndex: 1,
       },
       rumahan: {
         uPs3: 4, uPs4: 0, uPs5: 0, jamAktif: 6,
         tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
         sewaBulanan: 0, penjagaQty: 0, penjagaGajiPerOrg: 2000000,
-        jamBuka: 12, coolingKey: 'kipas', fnbMonthly: 0,
+        jamBuka: 12, coolingKey: 'kipas', fnbMonthly: 300000,
         ispProvider: 'offline', ispPkgIndex: 0,
       },
-      fullps4: {
-        uPs3: 0, uPs4: 5, uPs5: 0, jamAktif: 6,
-        tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
-        sewaBulanan: 1500000, penjagaQty: 1, penjagaGajiPerOrg: 2000000,
-        jamBuka: 12, coolingKey: 'ac1', fnbMonthly: 0,
-        ispProvider: 'biznet', ispPkgIndex: 0,
+      lounge: {
+        uPs3: 0, uPs4: 4, uPs5: 6, jamAktif: 7,
+        tarifPs3: 5500, tarifPs4: 12000, tarifPs5: 20000,
+        sewaBulanan: 2500000, penjagaQty: 2, penjagaGajiPerOrg: 2000000,
+        jamBuka: 16, coolingKey: 'ac2', fnbMonthly: 2500000,
+        ispProvider: 'biznet', ispPkgIndex: 2,
       },
     };
 

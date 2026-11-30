@@ -97,7 +97,7 @@
     }
 
     /* Kartu konten frosted glass agar tetap kontras & teks sangat mudah dibaca */
-    main .bg-white {
+    main .bg-white.rounded-2xl {
       background-color: rgba(255, 255, 255, 0.93);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -645,7 +645,7 @@
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
         <h2 class="text-lg sm:text-xl font-bold text-slate-900">Perbandingan Konsol PlayStation untuk Usaha Rental (Akhir 2026)</h2>
         <p class="text-sm text-slate-500 mt-1">
-          Kenaikan harga resmi konsol baru di 2026 membuat segmen rental semakin diminati. Berikut perbandingan harga unit, tarif sewa, target pasar, serta plus-minus masing-masing generasi.
+          Kenaikan harga resmi konsol baru di 2026 membuat segmen rental semakin diminati. Berikut perbandingan harga unit, tarif sewa, target pasar, plus-minus masing-masing generasi, serta game populer wajib rental di tiap platform.
         </p>
       </div>
 
@@ -696,6 +696,78 @@
                 <p class="text-xs text-rose-900 mt-1">Tidak ada game baru resmi (hanya mengandalkan patch bola), peminat mulai terbatas.</p>
               </div>
             </div>
+
+            <!-- Game Populer Wajib Rental PS3 -->
+            <div class="mt-auto pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Game Populer Wajib Rental</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">4 Favorit</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <!-- Game 1: PES 2018 -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5 flex items-center justify-between">
+                    <span>PS3</span>
+                    <span class="text-[8px] font-semibold text-amber-300">WAJIB</span>
+                  </div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-slate-800 to-slate-900 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/592580/library_600x900.jpg"
+                      alt="Sampul PES 2018" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="PES 2018 (Patch 2026)">PES 2018 (Patch 2026)</div>
+                    <div class="text-[10px] text-slate-500 truncate">Bola • Mabar 2P</div>
+                  </div>
+                </div>
+
+                <!-- Game 2: GTA V -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS3</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-emerald-900 to-slate-900 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/271590/library_600x900.jpg"
+                      alt="Sampul GTA V" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Grand Theft Auto V">GTA V</div>
+                    <div class="text-[10px] text-slate-500 truncate">Open World</div>
+                  </div>
+                </div>
+
+                <!-- Game 3: Need for Speed Most Wanted -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS3</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-amber-900 to-slate-900 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1262560/library_600x900.jpg"
+                      alt="Sampul Need for Speed Most Wanted" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Need for Speed: Most Wanted">NFS: Most Wanted</div>
+                    <div class="text-[10px] text-slate-500 truncate">Balapan</div>
+                  </div>
+                </div>
+
+                <!-- Game 4: Call of Duty Black Ops II -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-slate-900 text-slate-100 text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS3</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-orange-900 to-slate-900 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/202970/library_600x900.jpg"
+                      alt="Sampul Call of Duty Black Ops II" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Call of Duty: Black Ops II">COD: Black Ops II</div>
+                    <div class="text-[10px] text-slate-500 truncate">FPS • Split-Screen</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -744,6 +816,78 @@
                 <p class="text-xs text-rose-900 mt-1">Persaingan tarif antar rental PS4 cukup ketat sehingga kenyamanan tempat jadi pembeda.</p>
               </div>
             </div>
+
+            <!-- Game Populer Wajib Rental PS4 -->
+            <div class="mt-auto pt-4 border-t border-blue-100">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-ps-dark">Game Populer Wajib Rental</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">4 Favorit</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <!-- Game 1: eFootball PES 2021 -->
+                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5 flex items-center justify-between">
+                    <span>PS4</span>
+                    <span class="text-[8px] font-semibold text-emerald-300">WAJIB</span>
+                  </div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-ps-dark to-slate-900 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1259970/library_600x900.jpg"
+                      alt="Sampul eFootball PES 2021" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="eFootball PES 2021 (Patch 2026)">PES 2021 (Patch 2026)</div>
+                    <div class="text-[10px] text-slate-500 truncate">Bola • Mabar 2P</div>
+                  </div>
+                </div>
+
+                <!-- Game 2: Naruto Storm 4 -->
+                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS4</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-orange-800 to-slate-900 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/349040/library_600x900.jpg"
+                      alt="Sampul Naruto Shippuden Ultimate Ninja Storm 4" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Naruto Shippuden: Ultimate Ninja Storm 4">Naruto: UNS 4</div>
+                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                  </div>
+                </div>
+
+                <!-- Game 3: Mortal Kombat 11 -->
+                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS4</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-amber-900 to-slate-950 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/976310/library_600x900.jpg"
+                      alt="Sampul Mortal Kombat 11" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Mortal Kombat 11">Mortal Kombat 11</div>
+                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                  </div>
+                </div>
+
+                <!-- Game 4: Red Dead Redemption 2 -->
+                <div class="group rounded-xl overflow-hidden border border-blue-200/80 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-gradient-to-r from-ps-dark to-ps-blue text-white text-[9px] font-extrabold tracking-widest px-2 py-0.5">PS4</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-rose-900 to-slate-950 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900.jpg"
+                      alt="Sampul Red Dead Redemption 2" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Red Dead Redemption 2">Red Dead Redemption 2</div>
+                    <div class="text-[10px] text-slate-500 truncate">Open World</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -790,6 +934,78 @@
                   Tantangan
                 </div>
                 <p class="text-xs text-rose-900 mt-1">Modal awal unit dan harga stik cadangan DualSense (Rp850rb–1,35jt) cukup mahal.</p>
+              </div>
+            </div>
+
+            <!-- Game Populer Wajib Rental PS5 -->
+            <div class="mt-auto pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Game Populer Wajib Rental</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-amber-400">4 Favorit</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <!-- Game 1: EA Sports FC 25 -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue flex items-center justify-between">
+                    <span>PS5</span>
+                    <span class="text-[8px] font-bold text-ps-blue">WAJIB</span>
+                  </div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-slate-800 to-slate-950 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/2669320/library_600x900.jpg"
+                      alt="Sampul EA Sports FC 25" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="EA Sports FC 25 / 26">EA Sports FC 25</div>
+                    <div class="text-[10px] text-slate-500 truncate">Bola • Mabar 2P–4P</div>
+                  </div>
+                </div>
+
+                <!-- Game 2: Tekken 8 -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue">PS5</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-indigo-950 to-slate-950 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1778820/library_600x900.jpg"
+                      alt="Sampul Tekken 8" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Tekken 8">Tekken 8</div>
+                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                  </div>
+                </div>
+
+                <!-- Game 3: Marvel's Spider-Man 2 -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue">PS5</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-red-900 to-slate-950 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/2651280/library_600x900.jpg"
+                      alt="Sampul Marvel's Spider-Man 2" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Marvel's Spider-Man 2">Spider-Man 2</div>
+                    <div class="text-[10px] text-slate-500 truncate">Action • Showcase PS5</div>
+                  </div>
+                </div>
+
+                <!-- Game 4: Mortal Kombat 1 -->
+                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div class="bg-white text-slate-950 text-[9px] font-extrabold tracking-widest px-2 py-0.5 border-b-2 border-ps-blue">PS5</div>
+                  <div class="relative aspect-[2/3] bg-gradient-to-br from-sky-900 to-slate-950 overflow-hidden">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1971870/library_600x900.jpg"
+                      alt="Sampul Mortal Kombat 1" loading="lazy" decoding="async"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div class="p-2 bg-white">
+                    <div class="text-[11px] font-bold text-slate-900 truncate" title="Mortal Kombat 1">Mortal Kombat 1</div>
+                    <div class="text-[10px] text-slate-500 truncate">Fighting • 2P</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

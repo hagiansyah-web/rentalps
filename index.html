@@ -794,7 +794,7 @@
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
         <div class="mb-4">
           <h3 class="text-lg font-bold text-slate-900">Perbandingan Cepat 3 Paket Modal Awal</h3>
-          <p class="text-xs text-slate-500">Pilih salah satu paket untuk langsung menguji proyeksinya di tab Simulator.</p>
+          <p class="text-xs text-slate-500">Klik tombol pada salah satu paket untuk langsung melihat perubahan grafik modal &amp; operasional di atas.</p>
         </div>
 
         <div class="overflow-x-auto">
@@ -2024,11 +2024,10 @@
     }
 
     /**
-     * Pindah dari tabel Tab 2 langsung ke Tab 1 dengan preset terpilih
+     * Terapkan paket dari tabel Tab 2 langsung di halaman ini tanpa berpindah tab
      */
     function simulateFromTable(presetName) {
       applyPreset(presetName);
-      switchTab('simulasi');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 

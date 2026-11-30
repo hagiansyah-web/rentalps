@@ -412,21 +412,26 @@
           <!-- Tombol Preset Cepat -->
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Preset Skenario Cepat</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button type="button" onclick="applyPreset('hybrid')" id="preset-hybrid"
-                class="preset-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-ps-light border-ps-blue text-ps-dark">
+                class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-ps-light border-ps-blue text-ps-dark">
                 Hybrid 5 Unit
                 <span class="block text-[10px] font-normal text-ps-blue mt-0.5">Rekomendasi</span>
               </button>
               <button type="button" onclick="applyPreset('rumahan')" id="preset-rumahan"
-                class="preset-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
+                class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
                 Rumahan 4 PS3
                 <span class="block text-[10px] font-normal text-slate-500 mt-0.5">Modal Hemat</span>
               </button>
               <button type="button" onclick="applyPreset('fullps4')" id="preset-fullps4"
-                class="preset-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
+                class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
                 Full 5 PS4
                 <span class="block text-[10px] font-normal text-slate-500 mt-0.5">Arus Kas Cepat</span>
+              </button>
+              <button type="button" onclick="applyPreset('custom')" id="preset-custom"
+                class="preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
+                Custom
+                <span class="block text-[10px] font-normal text-slate-500 mt-0.5">Atur Sendiri</span>
               </button>
             </div>
           </div>
@@ -1911,12 +1916,37 @@
       }
     }
 
+    // Definisi nilai baku tiap preset skenario cepat (untuk deteksi otomatis mode Custom)
+    const PRESET_CONFIGS = {
+      hybrid: {
+        uPs3: 0, uPs4: 3, uPs5: 2, jamAktif: 6,
+        tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
+        sewaBulanan: 1500000, penjagaQty: 1, penjagaGajiPerOrg: 2000000,
+        jamBuka: 12, coolingKey: 'ac1', fnbMonthly: 0,
+        ispProvider: 'biznet', ispPkgIndex: 1,
+      },
+      rumahan: {
+        uPs3: 4, uPs4: 0, uPs5: 0, jamAktif: 6,
+        tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
+        sewaBulanan: 0, penjagaQty: 0, penjagaGajiPerOrg: 2000000,
+        jamBuka: 12, coolingKey: 'kipas', fnbMonthly: 0,
+        ispProvider: 'offline', ispPkgIndex: 0,
+      },
+      fullps4: {
+        uPs3: 0, uPs4: 5, uPs5: 0, jamAktif: 6,
+        tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
+        sewaBulanan: 1500000, penjagaQty: 1, penjagaGajiPerOrg: 2000000,
+        jamBuka: 12, coolingKey: 'ac1', fnbMonthly: 0,
+        ispProvider: 'biznet', ispPkgIndex: 0,
+      },
+    };
+
     /**
      * Highlight tombol preset yang aktif
      */
     function highlightPreset(presetId) {
       document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.className = 'preset-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+        btn.className = 'preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
         if (btn.querySelector('span')) {
           btn.querySelector('span').className = 'block text-[10px] font-normal text-slate-500 mt-0.5';
         }
@@ -1924,7 +1954,7 @@
 
       const active = document.getElementById('preset-' + presetId);
       if (active) {
-        active.className = 'preset-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-ps-light border-ps-blue text-ps-dark';
+        active.className = 'preset-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center bg-ps-light border-ps-blue text-ps-dark';
         if (active.querySelector('span')) {
           active.querySelector('span').className = 'block text-[10px] font-normal text-ps-blue mt-0.5';
         }
@@ -1932,64 +1962,63 @@
     }
 
     /**
-     * Menerapkan preset skenario cepat
+     * Deteksi apakah nilai simulator saat ini cocok dengan salah satu preset atau masuk mode Custom
+     */
+    function detectActivePreset(current) {
+      if (state.forceCustom) return 'custom';
+      for (const [key, cfg] of Object.entries(PRESET_CONFIGS)) {
+        const isMatch =
+          current.uPs3 === cfg.uPs3 &&
+          current.uPs4 === cfg.uPs4 &&
+          current.uPs5 === cfg.uPs5 &&
+          current.jamAktif === cfg.jamAktif &&
+          current.tarifPs3 === cfg.tarifPs3 &&
+          current.tarifPs4 === cfg.tarifPs4 &&
+          current.tarifPs5 === cfg.tarifPs5 &&
+          current.sewaBulanan === cfg.sewaBulanan &&
+          current.penjagaQty === cfg.penjagaQty &&
+          (cfg.penjagaQty === 0 || current.penjagaGajiPerOrg === cfg.penjagaGajiPerOrg) &&
+          current.jamBuka === cfg.jamBuka &&
+          current.coolingKey === cfg.coolingKey &&
+          current.fnbMonthly === cfg.fnbMonthly &&
+          current.ispProvider === cfg.ispProvider &&
+          current.ispPkgIndex === cfg.ispPkgIndex;
+        if (isMatch) return key;
+      }
+      return 'custom';
+    }
+
+    /**
+     * Menerapkan preset skenario cepat (atau beralih ke Custom)
      */
     function applyPreset(presetName) {
-      if (presetName === 'hybrid') {
-        document.getElementById('input-unit-ps3').value = 0;
-        document.getElementById('input-unit-ps4').value = 3;
-        document.getElementById('input-unit-ps5').value = 2;
-        document.getElementById('input-jam').value = 6;
-        document.getElementById('tarif-ps3').value = 5500;
-        document.getElementById('tarif-ps4').value = 10000;
-        document.getElementById('tarif-ps5').value = 18000;
-        document.getElementById('input-sewa').value = 1500000;
-        document.getElementById('input-penjaga-qty').value = '1';
-        document.getElementById('input-penjaga-gaji').value = 2000000;
-        document.getElementById('input-jam-buka').value = 12;
-        document.getElementById('input-cooling').value = 'ac1';
-        document.getElementById('input-fnb').value = 0;
-        state.ispProvider = 'biznet';
-        state.ispPkgIndex = ISP_PROVIDERS.biznet.recommendedIndex;
-        renderIspProviders();
-        renderIspSlider();
-      } else if (presetName === 'rumahan') {
-        document.getElementById('input-unit-ps3').value = 4;
-        document.getElementById('input-unit-ps4').value = 0;
-        document.getElementById('input-unit-ps5').value = 0;
-        document.getElementById('input-jam').value = 6;
-        document.getElementById('tarif-ps3').value = 5500;
-        document.getElementById('tarif-ps4').value = 10000;
-        document.getElementById('tarif-ps5').value = 18000;
-        document.getElementById('input-sewa').value = 0;
-        document.getElementById('input-penjaga-qty').value = '0';
-        document.getElementById('input-penjaga-gaji').value = 2000000;
-        document.getElementById('input-jam-buka').value = 12;
-        document.getElementById('input-cooling').value = 'kipas';
-        document.getElementById('input-fnb').value = 0;
-        state.ispProvider = 'offline';
-        state.ispPkgIndex = 0;
-        renderIspProviders();
-        renderIspSlider();
-      } else if (presetName === 'fullps4') {
-        document.getElementById('input-unit-ps3').value = 0;
-        document.getElementById('input-unit-ps4').value = 5;
-        document.getElementById('input-unit-ps5').value = 0;
-        document.getElementById('input-jam').value = 6;
-        document.getElementById('tarif-ps3').value = 5500;
-        document.getElementById('tarif-ps4').value = 10000;
-        document.getElementById('tarif-ps5').value = 18000;
-        document.getElementById('input-sewa').value = 1500000;
-        document.getElementById('input-penjaga-qty').value = '1';
-        document.getElementById('input-penjaga-gaji').value = 2000000;
-        document.getElementById('input-jam-buka').value = 12;
-        document.getElementById('input-cooling').value = 'ac1';
-        document.getElementById('input-fnb').value = 0;
-        state.ispProvider = 'biznet';
-        state.ispPkgIndex = 0;
-        renderIspProviders();
-        renderIspSlider();
+      if (presetName === 'custom') {
+        state.forceCustom = true;
+        highlightPreset('custom');
+        return;
       }
+
+      const cfg = PRESET_CONFIGS[presetName];
+      if (!cfg) return;
+
+      state.forceCustom = false;
+      document.getElementById('input-unit-ps3').value = cfg.uPs3;
+      document.getElementById('input-unit-ps4').value = cfg.uPs4;
+      document.getElementById('input-unit-ps5').value = cfg.uPs5;
+      document.getElementById('input-jam').value = cfg.jamAktif;
+      document.getElementById('tarif-ps3').value = cfg.tarifPs3;
+      document.getElementById('tarif-ps4').value = cfg.tarifPs4;
+      document.getElementById('tarif-ps5').value = cfg.tarifPs5;
+      document.getElementById('input-sewa').value = cfg.sewaBulanan;
+      document.getElementById('input-penjaga-qty').value = String(cfg.penjagaQty);
+      document.getElementById('input-penjaga-gaji').value = cfg.penjagaGajiPerOrg;
+      document.getElementById('input-jam-buka').value = cfg.jamBuka;
+      document.getElementById('input-cooling').value = cfg.coolingKey;
+      document.getElementById('input-fnb').value = cfg.fnbMonthly;
+      state.ispProvider = cfg.ispProvider;
+      state.ispPkgIndex = cfg.ispPkgIndex;
+      renderIspProviders();
+      renderIspSlider();
       highlightPreset(presetName);
       updateSimulation();
     }
@@ -2116,6 +2145,26 @@
         if (opexBadgeEl) {
           opexBadgeEl.textContent = 'Opex: ' + formatRupiah(opexMonthly) + '/bln';
         }
+
+        // Deteksi otomatis tombol Preset vs Custom setiap kali ada perubahan input/slider
+        const detectedPreset = detectActivePreset({
+          uPs3,
+          uPs4,
+          uPs5,
+          jamAktif,
+          tarifPs3,
+          tarifPs4,
+          tarifPs5,
+          sewaBulanan,
+          penjagaQty,
+          penjagaGajiPerOrg,
+          jamBuka,
+          coolingKey,
+          fnbMonthly,
+          ispProvider: state.ispProvider,
+          ispPkgIndex: state.ispPkgIndex,
+        });
+        highlightPreset(detectedPreset);
 
         // Sinkronkan seluruh Tab 2 (Rincian Modal & Operasional) mengikuti input Simulator
         updateModalBreakdownUI({

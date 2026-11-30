@@ -559,8 +559,43 @@
                 </div>
               </div>
               <p class="text-[10px] text-slate-500">
-                Total operasional juga mencakup estimasi listrik (Rp1,5jt) &amp; servis stik/perawatan (Rp650rb) + paket internet pilihan di bawah.
+                Total operasional otomatis menjumlahkan Sewa Tempat + Gaji Penjaga + Listrik Dinamis + Servis Stik/Unit + Paket Internet.
               </p>
+            </div>
+
+            <!-- 3. Listrik Dinamis (Jam Aktif PS + Jam Buka AC & Lampu) & Servis Stik -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-xs font-bold text-slate-800">Listrik (PS+TV &amp; AC/Lampu) + Servis</span>
+                <span id="val-utility-total" class="text-[11px] font-bold text-ps-dark bg-ps-light px-2 py-0.5 rounded-md">Rp1.440.881/bln</span>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="input-jam-buka" class="text-[11px] font-medium text-slate-600">Jam Buka Toko (AC &amp; Lampu)</label>
+                  <span id="val-jam-buka" class="text-[11px] font-bold text-ps-dark">12 jam/hari</span>
+                </div>
+                <input id="input-jam-buka" type="range" min="6" max="24" step="1" value="12" oninput="updateSimulation()" class="w-full" />
+                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+                  <span>6 jam</span>
+                  <span>12 jam (Standar)</span>
+                  <span>24 jam</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="input-cooling" class="block text-[11px] font-medium text-slate-600 mb-1">Pendingin &amp; Penerangan Ruangan</label>
+                <select id="input-cooling" onchange="updateSimulation()"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-ps-blue focus:ring-2 focus:ring-ps-blue/20 outline-none cursor-pointer">
+                  <option value="ac1" selected>1× AC 1 PK + Lampu LED (~850W)</option>
+                  <option value="ac2">2× AC 1 PK + Lampu LED (~1.600W)</option>
+                  <option value="kipas">Kipas Angin + Lampu LED (~200W)</option>
+                </select>
+              </div>
+
+              <div id="val-utility-detail" class="text-[10px] text-slate-600 leading-relaxed pt-1 border-t border-slate-200/70">
+                Listrik PS+TV: <strong>Rp288.711</strong> • AC &amp; Lampu (12 jam): <strong>Rp442.170</strong> • Servis Stik (5 unit): <strong>Rp710.000</strong>
+              </div>
             </div>
           </div>
 
@@ -1487,10 +1522,28 @@
       modalChartsInitialized: false,
     };
 
-    // Biaya tetap bulanan di luar sewa tempat, gaji penjaga, dan internet Wi-Fi
-    const FIXED_UTILITY_OPEX = {
-      listrik: 1500000, // Estimasi listrik TV, PS, AC/kipas
-      servis: 650000, // Dana servis stik & perawatan rutin
+    // Model listrik dinamis (tarif PLN non-subsidi 2026 Rp1.445/kWh) & servis stik per unit konsol
+    const ELECTRICITY_MODEL = {
+      plnRatePerKwh: 1445,
+      ps3TvWatt: 160, // PS3 Slim (~85W) + TV 43" FHD (~75W)
+      ps4TvWatt: 170, // PS4 Slim (~95W) + TV 43" FHD (~75W)
+      ps5TvWatt: 300, // PS5 Slim (~190W) + TV 50" 4K UHD (~110W)
+      coolingWatt: {
+        ac1: 850,   // 1x AC 1 PK rata-rata (~750W) + Lampu LED (~100W)
+        ac2: 1600,  // 2x AC 1 PK rata-rata (~1500W) + Lampu LED (~100W)
+        kipas: 200, // Kipas angin (~120W) + Lampu LED (~80W)
+      },
+      coolingLabel: {
+        ac1: '1× AC + Lampu',
+        ac2: '2× AC + Lampu',
+        kipas: 'Kipas + Lampu',
+      },
+    };
+
+    const SERVICE_PER_UNIT = {
+      ps3: 75000,  // Servis stik & perawatan rutin PS3 / unit / bln
+      ps4: 120000, // Servis stik DualShock 4 & perawatan PS4 / unit / bln
+      ps5: 175000, // Servis stik DualSense & perawatan PS5 / unit / bln
     };
 
     // Daftar Provider Internet Populer Indonesia (Estimasi Harga Paket 2026)
@@ -1893,6 +1946,8 @@
         document.getElementById('input-sewa').value = 1500000;
         document.getElementById('input-penjaga-qty').value = '1';
         document.getElementById('input-penjaga-gaji').value = 2000000;
+        document.getElementById('input-jam-buka').value = 12;
+        document.getElementById('input-cooling').value = 'ac1';
         document.getElementById('input-fnb').value = 0;
         state.ispProvider = 'biznet';
         state.ispPkgIndex = ISP_PROVIDERS.biznet.recommendedIndex;
@@ -1909,6 +1964,8 @@
         document.getElementById('input-sewa').value = 0;
         document.getElementById('input-penjaga-qty').value = '0';
         document.getElementById('input-penjaga-gaji').value = 2000000;
+        document.getElementById('input-jam-buka').value = 12;
+        document.getElementById('input-cooling').value = 'kipas';
         document.getElementById('input-fnb').value = 0;
         state.ispProvider = 'offline';
         state.ispPkgIndex = 0;
@@ -1925,6 +1982,8 @@
         document.getElementById('input-sewa').value = 1500000;
         document.getElementById('input-penjaga-qty').value = '1';
         document.getElementById('input-penjaga-gaji').value = 2000000;
+        document.getElementById('input-jam-buka').value = 12;
+        document.getElementById('input-cooling').value = 'ac1';
         document.getElementById('input-fnb').value = 0;
         state.ispProvider = 'biznet';
         state.ispPkgIndex = 0;
@@ -1974,7 +2033,7 @@
         const modalItems = buildModalItems(uPs3, uPs4, uPs5);
         const totalModal = modalItems.reduce((sum, item) => sum + item.value, 0);
 
-        // Operasional Bulanan & Harian (sewa tempat + gaji penjaga + listrik/servis + internet)
+        // Operasional Bulanan & Harian (sewa tempat + gaji penjaga + listrik dinamis + servis per unit + internet)
         const sewaBulanan = Math.max(0, parseInt(document.getElementById('input-sewa').value, 10) || 0);
         const penjagaQty = Math.max(0, parseInt(document.getElementById('input-penjaga-qty').value, 10) || 0);
         const gajiInputEl = document.getElementById('input-penjaga-gaji');
@@ -1985,17 +2044,44 @@
           gajiInputEl.disabled = penjagaQty === 0;
         }
 
+        // Listrik dinamis:
+        // 1) Konsol + TV mengikuti jumlah unit & jam aktif PS per hari
+        // 2) AC & Lampu ruangan mengikuti jam buka toko (default 12 jam/hari)
+        const jamBuka = Math.max(1, parseInt(document.getElementById('input-jam-buka').value, 10) || 12);
+        const coolingKey = document.getElementById('input-cooling').value || 'ac1';
+        const coolingWatts = ELECTRICITY_MODEL.coolingWatt[coolingKey] || ELECTRICITY_MODEL.coolingWatt.ac1;
+        const coolingName = ELECTRICITY_MODEL.coolingLabel[coolingKey] || '1× AC + Lampu';
+
+        const consoleWatts =
+          (uPs3 * ELECTRICITY_MODEL.ps3TvWatt) +
+          (uPs4 * ELECTRICITY_MODEL.ps4TvWatt) +
+          (uPs5 * ELECTRICITY_MODEL.ps5TvWatt);
+        const listrikKonsolBulanan = Math.round(
+          (consoleWatts / 1000) * jamAktif * 30 * ELECTRICITY_MODEL.plnRatePerKwh
+        );
+        const listrikRuanganBulanan =
+          totalUnits > 0
+            ? Math.round((coolingWatts / 1000) * jamBuka * 30 * ELECTRICITY_MODEL.plnRatePerKwh)
+            : 0;
+        const totalListrikBulanan = listrikKonsolBulanan + listrikRuanganBulanan;
+
+        // Dana servis stik & perawatan rutin dinamis per unit konsol
+        const totalServisBulanan =
+          (uPs3 * SERVICE_PER_UNIT.ps3) +
+          (uPs4 * SERVICE_PER_UNIT.ps4) +
+          (uPs5 * SERVICE_PER_UNIT.ps5);
+
         const ispProvider = getCurrentIspProvider();
         const ispPkg = getCurrentIspPackage();
         const opexMonthly =
           sewaBulanan +
           totalGajiPenjaga +
-          FIXED_UTILITY_OPEX.listrik +
-          FIXED_UTILITY_OPEX.servis +
+          totalListrikBulanan +
+          totalServisBulanan +
           ispPkg.price;
         const opexDaily = opexMonthly / 30;
 
-        // Perbarui badge rincian sewa tahunan, total gaji penjaga, dan total operasional
+        // Perbarui badge rincian sewa tahunan, total gaji, listrik/servis, dan total operasional
         const sewaYearlyEl = document.getElementById('val-sewa-yearly');
         if (sewaYearlyEl) {
           sewaYearlyEl.textContent =
@@ -2012,6 +2098,20 @@
               : 'Rp0 (Jaga Sendiri)';
         }
 
+        const jamBukaEl = document.getElementById('val-jam-buka');
+        if (jamBukaEl) jamBukaEl.textContent = `${jamBuka} jam/hari`;
+
+        const utilTotalEl = document.getElementById('val-utility-total');
+        if (utilTotalEl) {
+          utilTotalEl.textContent = formatRupiah(totalListrikBulanan + totalServisBulanan) + '/bln';
+        }
+
+        const utilDetailEl = document.getElementById('val-utility-detail');
+        if (utilDetailEl) {
+          utilDetailEl.innerHTML =
+            `Listrik PS+TV (${formatDecimal(jamAktif)} jam): <strong>${formatRupiah(listrikKonsolBulanan)}</strong> • ${coolingName} (${jamBuka} jam): <strong>${formatRupiah(listrikRuanganBulanan)}</strong> • Servis (${totalUnits} unit): <strong>${formatRupiah(totalServisBulanan)}</strong>`;
+        }
+
         const opexBadgeEl = document.getElementById('val-opex-total-badge');
         if (opexBadgeEl) {
           opexBadgeEl.textContent = 'Opex: ' + formatRupiah(opexMonthly) + '/bln';
@@ -2024,6 +2124,13 @@
           uPs5,
           totalUnits,
           totalModal,
+          jamAktif,
+          jamBuka,
+          coolingName,
+          listrikKonsolBulanan,
+          listrikRuanganBulanan,
+          totalListrikBulanan,
+          totalServisBulanan,
           sewaBulanan,
           penjagaQty,
           penjagaGajiPerOrg,
@@ -2385,7 +2492,7 @@
           `Total: <strong class="text-slate-800">${formatRupiah(data.opexMonthly)}/bulan</strong> atau <strong class="text-slate-800">${formatRupiah(data.opexDaily)}/hari</strong> (${rentDesc} • ${guardDesc} • ${data.ispProvider.shortName} ${data.ispPkg.speed})`;
       }
 
-      const selfOpexMonthly = FIXED_UTILITY_OPEX.listrik + FIXED_UTILITY_OPEX.servis + data.ispPkg.price;
+      const selfOpexMonthly = data.totalListrikBulanan + data.totalServisBulanan + data.ispPkg.price;
       const selfOpexDaily = selfOpexMonthly / 30;
       const savingsPct =
         data.opexMonthly > selfOpexMonthly
@@ -2417,15 +2524,17 @@
         state.opexBarChart.data.labels = [
           data.penjagaQty > 0 ? `Gaji Penjaga (${data.penjagaQty} org)` : 'Gaji Penjaga (Jaga Sendiri)',
           'Sewa Tempat (Bulanan)',
-          'Listrik (TV, PS, AC)',
-          'Dana Servis Stik & Perawatan',
+          `Listrik PS & TV (${formatDecimal(data.jamAktif)} jam)`,
+          `Listrik ${data.coolingName} (${data.jamBuka} jam)`,
+          `Servis Stik (${data.totalUnits} unit)`,
           `Internet (${data.ispProvider.shortName} ${data.ispPkg.speed})`,
         ];
         state.opexBarChart.data.datasets[0].data = [
           data.totalGajiPenjaga,
           data.sewaBulanan,
-          FIXED_UTILITY_OPEX.listrik,
-          FIXED_UTILITY_OPEX.servis,
+          data.listrikKonsolBulanan,
+          data.listrikRuanganBulanan,
+          data.totalServisBulanan,
           data.ispPkg.price,
         ];
         state.opexBarChart.update();
@@ -2490,6 +2599,13 @@
       const initTotalGaji = d
         ? d.totalGajiPenjaga
         : initPenjagaQty * Math.max(0, parseInt(document.getElementById('input-penjaga-gaji').value, 10) || 0);
+      const initJamAktif = d ? d.jamAktif : 6;
+      const initJamBuka = d ? d.jamBuka : 12;
+      const initCoolingName = d ? d.coolingName : '1× AC + Lampu';
+      const initListrikKonsol = d ? d.listrikKonsolBulanan : 0;
+      const initListrikRuang = d ? d.listrikRuanganBulanan : 0;
+      const initServis = d ? d.totalServisBulanan : 0;
+      const initUnits = d ? d.totalUnits : 0;
 
       state.opexBarChart = new Chart(opexCtx, {
         type: 'bar',
@@ -2497,8 +2613,9 @@
           labels: [
             initPenjagaQty > 0 ? `Gaji Penjaga (${initPenjagaQty} org)` : 'Gaji Penjaga (Jaga Sendiri)',
             'Sewa Tempat (Bulanan)',
-            'Listrik (TV, PS, AC)',
-            'Dana Servis Stik & Perawatan',
+            `Listrik PS & TV (${formatDecimal(initJamAktif)} jam)`,
+            `Listrik ${initCoolingName} (${initJamBuka} jam)`,
+            `Servis Stik (${initUnits} unit)`,
             `Internet (${initIspProv.shortName} ${initIspPkg.speed})`,
           ],
           datasets: [
@@ -2507,13 +2624,14 @@
               data: [
                 initTotalGaji,
                 initSewa,
-                FIXED_UTILITY_OPEX.listrik,
-                FIXED_UTILITY_OPEX.servis,
+                initListrikKonsol,
+                initListrikRuang,
+                initServis,
                 initIspPkg.price,
               ],
-              backgroundColor: ['#003791', '#0070D1', '#38BDF8', '#F59E0B', '#94A3B8'],
+              backgroundColor: ['#003791', '#0070D1', '#38BDF8', '#06B6D4', '#F59E0B', '#94A3B8'],
               borderRadius: 8,
-              barThickness: 26,
+              barThickness: 22,
             },
           ],
         },

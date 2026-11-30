@@ -79,33 +79,57 @@
       scrollbar-width: none;
     }
 
-    /* Background halaman bertema PlayStation (gradasi ambient + pola titik halus) */
+    /* Background halaman bertema PS3 XMB (fallback gradasi biru klasik PS3) */
     .bg-ps-canvas {
-      background-color: #d8e6fb;
-      background-image:
-        radial-gradient(rgba(0, 55, 145, 0.08) 1px, transparent 1px),
-        radial-gradient(circle at 12% 18%, rgba(0, 112, 209, 0.20) 0%, transparent 42%),
-        radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.24) 0%, transparent 38%),
-        radial-gradient(circle at 80% 86%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 15% 88%, rgba(0, 55, 145, 0.14) 0%, transparent 40%),
-        linear-gradient(135deg, #cfe0fa 0%, #e1e8ff 48%, #d4e4f7 100%);
-      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-color: #031946;
+      background-image: linear-gradient(180deg, #021236 0%, #00338d 46%, #005dc4 78%, #072257 100%);
       background-attachment: fixed;
     }
 
-    /* Kartu konten frosted glass agar tetap kontras & teks mudah dibaca */
+    /* Canvas animasi gelombang PS3 XMB fixed di belakang seluruh konten */
+    #xmb-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Kartu konten frosted glass agar tetap kontras & teks sangat mudah dibaca */
     main .bg-white {
-      background-color: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px -8px rgba(0, 55, 145, 0.10), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+      background-color: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px -10px rgba(2, 16, 52, 0.42), 0 2px 8px -2px rgba(2, 16, 52, 0.20);
+    }
+
+    /* Transisi halus untuk header saat tema XMB diganti */
+    #main-header {
+      transition: background 0.6s ease;
+    }
+
+    /* Swatch pemilih warna PS3 XMB di kanan bawah */
+    .xmb-swatch {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .xmb-swatch:hover {
+      transform: scale(1.12);
+    }
+    .xmb-swatch[aria-pressed="true"] {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #ffffff, 0 0 12px rgba(255, 255, 255, 0.55);
     }
   </style>
 </head>
 <body class="bg-ps-canvas text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
+  <!-- Animasi Background Gelombang PS3 XMB -->
+  <canvas id="xmb-canvas" aria-hidden="true"></canvas>
+
   <!-- ==================== HEADER ==================== -->
-  <header class="bg-gradient-to-r from-ps-dark via-[#004BB5] to-ps-blue text-white shadow-md">
+  <header id="main-header" class="relative z-20 bg-gradient-to-r from-[#001d57]/85 via-[#003791]/80 to-[#0062c4]/80 backdrop-blur-md text-white shadow-lg border-b border-white/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="flex items-start sm:items-center gap-3.5">
@@ -138,7 +162,7 @@
     </div>
 
     <!-- ==================== NAVIGASI TAB ==================== -->
-    <div class="bg-white/85 backdrop-blur-md border-b border-blue-200/70 sticky top-0 z-30 shadow-sm">
+    <div class="bg-white/92 backdrop-blur-md border-b border-white/60 sticky top-0 z-30 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto no-scrollbar py-2" role="tablist" aria-label="Navigasi Dashboard">
           <button id="tab-btn-simulasi" role="tab" aria-selected="true" onclick="switchTab('simulasi')"
@@ -180,7 +204,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ======================================================
          TAB 1: RINGKASAN & SIMULASI
@@ -876,12 +900,57 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-white/85 backdrop-blur-md border-t border-blue-200/70 mt-auto">
+  <footer class="relative z-10 bg-white/92 backdrop-blur-md border-t border-white/60 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
       <span>Dashboard Perencanaan Bisnis Rental PlayStation • Estimasi Harga Akhir 2026</span>
       <span>Tip: Penjualan F&amp;B (camilan &amp; minuman) dapat mempercepat balik modal 2–3 bulan lebih cepat.</span>
     </div>
   </footer>
+
+  <!-- ==================== PS3 XMB COLOR SELECTOR (BOTTOM RIGHT) ==================== -->
+  <div id="xmb-color-picker" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
+    <!-- Popover Pilihan Warna Resmi PS3 XMB -->
+    <div id="xmb-popover" role="dialog" aria-label="PS3 XMB Color Settings"
+      class="hidden w-64 rounded-2xl bg-slate-950/85 backdrop-blur-xl border border-white/20 p-3.5 text-white shadow-2xl">
+      <div class="flex items-center justify-between mb-2.5">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">PS3 XMB Color</div>
+          <div id="xmb-active-label" class="text-xs font-semibold text-white mt-0.5">Blue (Classic)</div>
+        </div>
+        <button id="xmb-close-btn" type="button" aria-label="Tutup pemilih warna"
+          class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tombol Original (Auto Monthly XMB Color) -->
+      <button id="xmb-original-btn" type="button"
+        class="w-full mb-3 px-2.5 py-2 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 transition-colors flex items-center justify-between text-xs font-semibold text-white">
+        <span class="flex items-center gap-2">
+          <span class="w-4 h-4 rounded-full border border-white/50 shrink-0"
+            style="background: conic-gradient(from 0deg, #94a3b8, #eab308, #22c55e, #ec4899, #8b5cf6, #06b6d4, #2563eb, #f97316, #dc2626, #94a3b8);"></span>
+          <span>Original <span class="text-slate-300 font-normal">(Auto Month)</span></span>
+        </span>
+        <span id="xmb-original-check" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/20 text-white">ON</span>
+      </button>
+
+      <!-- Grid 13 Warna Resmi PS3 XMB -->
+      <div id="xmb-swatch-grid" class="grid grid-cols-5 gap-2.5 place-items-center py-0.5"></div>
+    </div>
+
+    <!-- Tombol Pill Mengambang -->
+    <button id="xmb-toggle-btn" type="button" aria-expanded="false" aria-controls="xmb-popover"
+      title="Pilih warna resmi background PS3 XMB"
+      class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-slate-950/80 hover:bg-slate-900/90 backdrop-blur-xl text-white border border-white/25 shadow-xl transition-all hover:scale-[1.03] active:scale-[0.98]">
+      <span id="xmb-toggle-dot" class="w-4 h-4 rounded-full border border-white/70 shadow-inner shrink-0" style="background: #0060c7;"></span>
+      <span class="text-xs font-semibold tracking-wide">XMB Color</span>
+      <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-white transition-transform" id="xmb-toggle-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
+  </div>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
@@ -1397,8 +1466,536 @@
       });
     }
 
+    /**
+     * Animasi Background Gelombang PS3 XMB (Ribbon Silk Waves + Sparkles + Official Color Selector)
+     */
+    function initXmbBackground() {
+      const canvas = document.getElementById('xmb-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Palet warna resmi PS3 XMB (12 warna bulanan + Graphite Black)
+      const XMB_THEMES = {
+        silver: {
+          name: 'Silver (Jan)',
+          swatch: '#9ca3af',
+          sky: [[38, 44, 54], [92, 102, 118], [134, 146, 164], [48, 55, 68]],
+          glow: [226, 232, 240],
+          waveTop: [248, 250, 252],
+          waveMid: [186, 198, 214],
+          header: 'linear-gradient(to right, rgba(38,44,54,0.88), rgba(71,82,98,0.84), rgba(100,114,132,0.82))',
+        },
+        yellow: {
+          name: 'Yellow (Feb)',
+          swatch: '#d4a017',
+          sky: [[58, 42, 6], [138, 102, 14], [192, 146, 26], [78, 56, 8]],
+          glow: [253, 224, 71],
+          waveTop: [254, 249, 195],
+          waveMid: [234, 179, 8],
+          header: 'linear-gradient(to right, rgba(66,46,6,0.90), rgba(124,88,10,0.86), rgba(161,116,14,0.84))',
+        },
+        green: {
+          name: 'Green (Mar)',
+          swatch: '#4d9a2a',
+          sky: [[14, 48, 12], [44, 116, 28], [84, 164, 46], [22, 64, 16]],
+          glow: [163, 230, 53],
+          waveTop: [236, 252, 203],
+          waveMid: [110, 200, 65],
+          header: 'linear-gradient(to right, rgba(16,52,14,0.90), rgba(38,102,24,0.86), rgba(62,134,34,0.84))',
+        },
+        pink: {
+          name: 'Pink (Apr)',
+          swatch: '#d9538f',
+          sky: [[66, 16, 44], [156, 44, 100], [212, 86, 144], [88, 22, 58]],
+          glow: [249, 168, 212],
+          waveTop: [253, 242, 248],
+          waveMid: [236, 114, 170],
+          header: 'linear-gradient(to right, rgba(78,18,52,0.90), rgba(142,36,90,0.86), rgba(184,58,118,0.84))',
+        },
+        emerald: {
+          name: 'Emerald (May)',
+          swatch: '#10946b',
+          sky: [[6, 44, 34], [12, 108, 80], [22, 158, 118], [8, 60, 46]],
+          glow: [110, 231, 183],
+          waveTop: [209, 250, 229],
+          waveMid: [45, 202, 154],
+          header: 'linear-gradient(to right, rgba(6,50,38,0.90), rgba(12,98,74,0.86), rgba(18,136,102,0.84))',
+        },
+        purple: {
+          name: 'Purple (Jun)',
+          swatch: '#7c4dff',
+          sky: [[32, 18, 68], [84, 48, 158], [130, 82, 212], [44, 24, 92]],
+          glow: [196, 181, 253],
+          waveTop: [243, 232, 255],
+          waveMid: [158, 114, 244],
+          header: 'linear-gradient(to right, rgba(38,20,80,0.90), rgba(76,42,146,0.86), rgba(108,64,186,0.84))',
+        },
+        cyan: {
+          name: 'Cyan (Jul)',
+          swatch: '#00a8c6',
+          sky: [[4, 42, 60], [8, 112, 146], [18, 168, 202], [6, 58, 82]],
+          glow: [103, 232, 249],
+          waveTop: [224, 249, 255],
+          waveMid: [56, 204, 232],
+          header: 'linear-gradient(to right, rgba(6,48,68,0.90), rgba(10,102,134,0.86), rgba(14,142,174,0.84))',
+        },
+        blue: {
+          name: 'Blue (Aug · Classic)',
+          swatch: '#0060c7',
+          sky: [[2, 17, 52], [0, 47, 135], [0, 96, 199], [6, 29, 79]],
+          glow: [56, 189, 248],
+          waveTop: [224, 244, 255],
+          waveMid: [56, 189, 248],
+          header: 'linear-gradient(to right, rgba(0,29,87,0.88), rgba(0,55,145,0.84), rgba(0,98,196,0.82))',
+        },
+        indigo: {
+          name: 'Indigo (Sep)',
+          swatch: '#4338ca',
+          sky: [[16, 14, 58], [46, 38, 138], [78, 66, 196], [24, 20, 80]],
+          glow: [165, 180, 252],
+          waveTop: [224, 231, 255],
+          waveMid: [110, 102, 235],
+          header: 'linear-gradient(to right, rgba(20,16,68,0.90), rgba(44,36,128,0.86), rgba(66,54,172,0.84))',
+        },
+        orange: {
+          name: 'Orange (Oct)',
+          swatch: '#e06d1a',
+          sky: [[66, 24, 6], [156, 66, 14], [218, 108, 28], [86, 34, 8]],
+          glow: [253, 186, 116],
+          waveTop: [255, 237, 213],
+          waveMid: [249, 146, 60],
+          header: 'linear-gradient(to right, rgba(78,28,8,0.90), rgba(144,58,12,0.86), rgba(188,84,18,0.84))',
+        },
+        brown: {
+          name: 'Brown (Nov)',
+          swatch: '#8b5a2b',
+          sky: [[42, 24, 12], [96, 58, 28], [142, 92, 46], [56, 34, 16]],
+          glow: [217, 178, 130],
+          waveTop: [250, 238, 222],
+          waveMid: [184, 130, 78],
+          header: 'linear-gradient(to right, rgba(48,28,14,0.90), rgba(88,52,24,0.86), rgba(120,74,36,0.84))',
+        },
+        red: {
+          name: 'Red (Dec)',
+          swatch: '#c81e3a',
+          sky: [[58, 8, 18], [140, 20, 42], [196, 34, 64], [76, 12, 24]],
+          glow: [252, 165, 165],
+          waveTop: [255, 228, 230],
+          waveMid: [244, 63, 94],
+          header: 'linear-gradient(to right, rgba(70,10,22,0.90), rgba(132,18,40,0.86), rgba(172,28,54,0.84))',
+        },
+        black: {
+          name: 'Graphite Black',
+          swatch: '#1f2937',
+          sky: [[8, 10, 15], [22, 26, 36], [42, 48, 62], [12, 15, 22]],
+          glow: [148, 163, 184],
+          waveTop: [226, 232, 240],
+          waveMid: [100, 116, 139],
+          header: 'linear-gradient(to right, rgba(10,12,18,0.92), rgba(24,28,38,0.88), rgba(40,46,60,0.86))',
+        },
+      };
+
+      // Urutan 12 bulan resmi PS3 XMB untuk mode "Original"
+      const MONTHLY_ORDER = [
+        'silver', 'yellow', 'green', 'pink', 'emerald', 'purple',
+        'cyan', 'blue', 'indigo', 'orange', 'brown', 'red',
+      ];
+      const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function cloneThemeColors(theme) {
+        return {
+          sky: theme.sky.map((c) => [...c]),
+          glow: [...theme.glow],
+          waveTop: [...theme.waveTop],
+          waveMid: [...theme.waveMid],
+        };
+      }
+
+      function lerpChannel(a, b, f) {
+        return a + (b - a) * f;
+      }
+
+      function lerpRgb(cur, tgt, f) {
+        cur[0] = lerpChannel(cur[0], tgt[0], f);
+        cur[1] = lerpChannel(cur[1], tgt[1], f);
+        cur[2] = lerpChannel(cur[2], tgt[2], f);
+      }
+
+      function rgbStr(c) {
+        return `${Math.round(c[0])}, ${Math.round(c[1])}, ${Math.round(c[2])}`;
+      }
+
+      function resolveThemeKey(selection) {
+        if (selection === 'original') {
+          return MONTHLY_ORDER[new Date().getMonth()] || 'blue';
+        }
+        return XMB_THEMES[selection] ? selection : 'blue';
+      }
+
+      const STORAGE_KEY = 'ps3-xmb-color';
+      let selectedMode = 'blue';
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === 'original' || (saved && XMB_THEMES[saved])) {
+          selectedMode = saved;
+        }
+      } catch (_) {}
+
+      let targetTheme = XMB_THEMES[resolveThemeKey(selectedMode)];
+      let currentColors = cloneThemeColors(targetTheme);
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let rafId = null;
+      let elapsed = 0;
+      let lastTimestamp = 0;
+
+      // 5 lapisan pita gelombang sutra ala PS3 XMB
+      const ribbons = [
+        {
+          yBase: 0.44,
+          amp1: 0.095, freq1: 1.55, speed1: 0.28, phase1: 0.2,
+          amp2: 0.045, freq2: 2.85, speed2: -0.19, phase2: 1.4,
+          thickness: 0.16, thickAmp: 0.05, thickFreq: 1.35, thickPhase: 0.7,
+          topAlpha: 0.24, midAlpha: 0.11, crestAlpha: 0.50,
+        },
+        {
+          yBase: 0.50,
+          amp1: 0.115, freq1: 1.25, speed1: 0.21, phase1: 1.9,
+          amp2: 0.048, freq2: 2.35, speed2: 0.15, phase2: 3.1,
+          thickness: 0.19, thickAmp: 0.06, thickFreq: 1.1, thickPhase: 2.2,
+          topAlpha: 0.20, midAlpha: 0.09, crestAlpha: 0.42,
+        },
+        {
+          yBase: 0.55,
+          amp1: 0.085, freq1: 1.80, speed1: -0.24, phase1: 3.4,
+          amp2: 0.040, freq2: 3.15, speed2: 0.22, phase2: 0.8,
+          thickness: 0.14, thickAmp: 0.045, thickFreq: 1.6, thickPhase: 4.1,
+          topAlpha: 0.22, midAlpha: 0.08, crestAlpha: 0.48,
+        },
+        {
+          yBase: 0.48,
+          amp1: 0.070, freq1: 2.10, speed1: 0.34, phase1: 4.8,
+          amp2: 0.032, freq2: 3.60, speed2: -0.27, phase2: 2.5,
+          thickness: 0.10, thickAmp: 0.035, thickFreq: 2.0, thickPhase: 1.1,
+          topAlpha: 0.18, midAlpha: 0.06, crestAlpha: 0.38,
+        },
+        {
+          yBase: 0.62,
+          amp1: 0.105, freq1: 1.10, speed1: -0.16, phase1: 5.5,
+          amp2: 0.050, freq2: 2.05, speed2: 0.12, phase2: 4.2,
+          thickness: 0.21, thickAmp: 0.055, thickFreq: 0.95, thickPhase: 3.3,
+          topAlpha: 0.14, midAlpha: 0.07, crestAlpha: 0.28,
+        },
+      ];
+
+      // Partikel kilau lembut (PS3 XMB Sparkles)
+      const SPARKLE_COUNT = 55;
+      const sparkles = Array.from({ length: SPARKLE_COUNT }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.7 + Math.random() * 1.6,
+        vx: 0.004 + Math.random() * 0.010,
+        vy: -(0.005 + Math.random() * 0.012),
+        wobbleAmp: 0.004 + Math.random() * 0.008,
+        wobbleSpeed: 0.4 + Math.random() * 0.9,
+        twinkleSpeed: 0.9 + Math.random() * 1.8,
+        phase: (i * 1.37) + Math.random() * Math.PI * 2,
+        baseAlpha: 0.18 + Math.random() * 0.42,
+      }));
+
+      // Setup UI Pemilih Warna XMB di pojok kanan bawah
+      const swatchGrid = document.getElementById('xmb-swatch-grid');
+      const popover = document.getElementById('xmb-popover');
+      const toggleBtn = document.getElementById('xmb-toggle-btn');
+      const toggleDot = document.getElementById('xmb-toggle-dot');
+      const toggleChevron = document.getElementById('xmb-toggle-chevron');
+      const closeBtn = document.getElementById('xmb-close-btn');
+      const activeLabel = document.getElementById('xmb-active-label');
+      const originalBtn = document.getElementById('xmb-original-btn');
+      const originalCheck = document.getElementById('xmb-original-check');
+      const mainHeader = document.getElementById('main-header');
+
+      function applyXmbSelection(mode, immediate = false) {
+        selectedMode = mode;
+        const resolvedKey = resolveThemeKey(mode);
+        targetTheme = XMB_THEMES[resolvedKey];
+
+        if (immediate || prefersReducedMotion) {
+          currentColors = cloneThemeColors(targetTheme);
+        }
+
+        try {
+          window.localStorage.setItem(STORAGE_KEY, mode);
+        } catch (_) {}
+
+        // Perbarui tampilan header, tombol pill, dan status swatch aktif
+        if (mainHeader) {
+          mainHeader.style.background = targetTheme.header;
+        }
+        if (toggleDot) {
+          toggleDot.style.background =
+            mode === 'original'
+              ? 'conic-gradient(from 0deg, #94a3b8, #eab308, #22c55e, #ec4899, #8b5cf6, #06b6d4, #2563eb, #f97316, #dc2626, #94a3b8)'
+              : targetTheme.swatch;
+        }
+        if (activeLabel) {
+          if (mode === 'original') {
+            const mIdx = new Date().getMonth();
+            activeLabel.textContent = `Original · ${MONTH_SHORT[mIdx]} (${targetTheme.name.split(' (')[0]})`;
+          } else {
+            activeLabel.textContent = targetTheme.name;
+          }
+        }
+        if (originalCheck && originalBtn) {
+          const isOrig = mode === 'original';
+          originalCheck.classList.toggle('hidden', !isOrig);
+          originalBtn.classList.toggle('border-white/60', isOrig);
+          originalBtn.classList.toggle('bg-white/20', isOrig);
+          originalBtn.setAttribute('aria-pressed', isOrig ? 'true' : 'false');
+        }
+        if (swatchGrid) {
+          swatchGrid.querySelectorAll('.xmb-swatch').forEach((btn) => {
+            const isActive = mode !== 'original' && btn.dataset.theme === mode;
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+        }
+
+        if (prefersReducedMotion) {
+          renderFrame(0);
+        }
+      }
+
+      if (swatchGrid) {
+        Object.entries(XMB_THEMES).forEach(([key, theme]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.theme = key;
+          btn.title = theme.name;
+          btn.setAttribute('aria-label', `Pilih warna PS3 XMB ${theme.name}`);
+          btn.setAttribute('aria-pressed', 'false');
+          btn.className = 'xmb-swatch w-7 h-7 rounded-full border border-white/40 cursor-pointer focus:outline-none';
+          btn.style.background = `radial-gradient(circle at 32% 30%, rgba(255,255,255,0.45), ${theme.swatch} 55%, rgba(0,0,0,0.45) 100%)`;
+          btn.addEventListener('click', () => applyXmbSelection(key));
+          swatchGrid.appendChild(btn);
+        });
+      }
+
+      if (originalBtn) {
+        originalBtn.addEventListener('click', () => applyXmbSelection('original'));
+      }
+
+      function setPopoverOpen(open) {
+        if (!popover || !toggleBtn) return;
+        popover.classList.toggle('hidden', !open);
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (toggleChevron) {
+          toggleChevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isClosed = popover && popover.classList.contains('hidden');
+          setPopoverOpen(isClosed);
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setPopoverOpen(false));
+      }
+      document.addEventListener('click', (e) => {
+        const picker = document.getElementById('xmb-color-picker');
+        if (picker && popover && !popover.classList.contains('hidden') && !picker.contains(e.target)) {
+          setPopoverOpen(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setPopoverOpen(false);
+      });
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (prefersReducedMotion) renderFrame(0);
+      }
+
+      function waveTopY(r, nx, t) {
+        const w1 = Math.sin(nx * Math.PI * 2 * r.freq1 + t * r.speed1 + r.phase1) * r.amp1;
+        const w2 = Math.sin(nx * Math.PI * 2 * r.freq2 + t * r.speed2 + r.phase2) * r.amp2;
+        return (r.yBase + w1 + w2) * height;
+      }
+
+      function waveThickness(r, nx, t) {
+        const mod = Math.sin(nx * Math.PI * 2 * r.thickFreq - t * (r.speed1 * 0.8) + r.thickPhase);
+        return Math.max(0.02, r.thickness + mod * r.thickAmp) * height;
+      }
+
+      function renderFrame(t, dt = 0) {
+        // Transisi warna halus (lerp) saat pengguna mengganti warna XMB
+        if (dt > 0) {
+          const blend = 1 - Math.exp(-dt * 4.5);
+          for (let k = 0; k < 4; k++) {
+            lerpRgb(currentColors.sky[k], targetTheme.sky[k], blend);
+          }
+          lerpRgb(currentColors.glow, targetTheme.glow, blend);
+          lerpRgb(currentColors.waveTop, targetTheme.waveTop, blend);
+          lerpRgb(currentColors.waveMid, targetTheme.waveMid, blend);
+        }
+
+        const glowRgb = rgbStr(currentColors.glow);
+        const topRgb = rgbStr(currentColors.waveTop);
+        const midRgb = rgbStr(currentColors.waveMid);
+
+        // 1. Langit gradasi PS3 XMB dengan pergeseran cahaya lembut
+        const skyShift = Math.sin(t * 0.12) * 0.04;
+        const bgGrad = ctx.createLinearGradient(0, 0, width * 0.3, height);
+        bgGrad.addColorStop(0, `rgb(${rgbStr(currentColors.sky[0])})`);
+        bgGrad.addColorStop(0.38 + skyShift, `rgb(${rgbStr(currentColors.sky[1])})`);
+        bgGrad.addColorStop(0.72 + skyShift, `rgb(${rgbStr(currentColors.sky[2])})`);
+        bgGrad.addColorStop(1, `rgb(${rgbStr(currentColors.sky[3])})`);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Cahaya ambient lembut di belakang pita gelombang
+        const glowX = width * (0.5 + Math.sin(t * 0.15) * 0.12);
+        const glowY = height * (0.52 + Math.cos(t * 0.11) * 0.06);
+        const glowGrad = ctx.createRadialGradient(
+          glowX, glowY, 0,
+          glowX, glowY, Math.max(width, height) * 0.65
+        );
+        glowGrad.addColorStop(0, `rgba(${glowRgb}, 0.26)`);
+        glowGrad.addColorStop(0.5, `rgba(${midRgb}, 0.11)`);
+        glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glowGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // 2. Gambar 5 pita gelombang sutra XMB dengan blending 'screen'
+        const segments = Math.max(48, Math.min(96, Math.round(width / 18)));
+        ctx.globalCompositeOperation = 'screen';
+
+        for (let i = 0; i < ribbons.length; i++) {
+          const r = ribbons[i];
+          const topPts = new Array(segments + 1);
+          const botPts = new Array(segments + 1);
+          let minY = height;
+          let maxY = 0;
+
+          for (let s = 0; s <= segments; s++) {
+            const nx = s / segments;
+            const x = nx * width;
+            const yTop = waveTopY(r, nx, t);
+            const thick = waveThickness(r, nx, t);
+            const yBot = yTop + thick;
+            topPts[s] = { x, y: yTop };
+            botPts[s] = { x, y: yBot };
+            if (yTop < minY) minY = yTop;
+            if (yBot > maxY) maxY = yBot;
+          }
+
+          // Isi pita dengan gradasi vertikal lembut (terang di puncak, memudar ke bawah)
+          const ribGrad = ctx.createLinearGradient(0, minY, 0, Math.max(maxY, minY + 1));
+          ribGrad.addColorStop(0, `rgba(${topRgb}, ${r.topAlpha})`);
+          ribGrad.addColorStop(0.45, `rgba(${midRgb}, ${r.midAlpha})`);
+          ribGrad.addColorStop(1, `rgba(${midRgb}, 0)`);
+
+          ctx.beginPath();
+          ctx.moveTo(topPts[0].x, topPts[0].y);
+          for (let s = 1; s <= segments; s++) {
+            ctx.lineTo(topPts[s].x, topPts[s].y);
+          }
+          for (let s = segments; s >= 0; s--) {
+            ctx.lineTo(botPts[s].x, botPts[s].y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = ribGrad;
+          ctx.fill();
+
+          // Garis tepi bercahaya (silk crest) di sepanjang sisi atas gelombang
+          ctx.beginPath();
+          ctx.moveTo(topPts[0].x, topPts[0].y);
+          for (let s = 1; s <= segments; s++) {
+            ctx.lineTo(topPts[s].x, topPts[s].y);
+          }
+          ctx.strokeStyle = `rgba(${topRgb}, ${r.crestAlpha})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        // 3. Partikel kilau (sparkles) melayang halus
+        for (let i = 0; i < sparkles.length; i++) {
+          const p = sparkles[i];
+          const px = ((p.x + t * p.vx + Math.sin(t * p.wobbleSpeed + p.phase) * p.wobbleAmp) % 1 + 1) % 1;
+          const py = ((p.y + t * p.vy) % 1 + 1) % 1;
+          const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * p.twinkleSpeed + p.phase));
+          const alpha = p.baseAlpha * twinkle;
+          const x = px * width;
+          const y = py * height;
+
+          const spGrad = ctx.createRadialGradient(x, y, 0, x, y, p.r * 3.2);
+          spGrad.addColorStop(0, `rgba(${topRgb}, ${alpha})`);
+          spGrad.addColorStop(0.4, `rgba(${glowRgb}, ${alpha * 0.45})`);
+          spGrad.addColorStop(1, `rgba(${midRgb}, 0)`);
+          ctx.fillStyle = spGrad;
+          ctx.beginPath();
+          ctx.arc(x, y, p.r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      function loop(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = timestamp;
+        elapsed += dt;
+        renderFrame(elapsed, dt);
+        rafId = window.requestAnimationFrame(loop);
+      }
+
+      function start() {
+        if (prefersReducedMotion) {
+          renderFrame(0);
+          return;
+        }
+        if (rafId === null) {
+          lastTimestamp = 0;
+          rafId = window.requestAnimationFrame(loop);
+        }
+      }
+
+      function stop() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      applyXmbSelection(selectedMode, true);
+      resize();
+      start();
+    }
+
     // Inisialisasi awal saat halaman selesai dimuat
     window.addEventListener('DOMContentLoaded', () => {
+      initXmbBackground();
       updateSimulation();
     });
   </script>

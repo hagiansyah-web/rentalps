@@ -505,13 +505,43 @@
               <button type="button" id="scheme-kios" onclick="setScheme('kios')"
                 class="p-3 rounded-xl border text-left transition-all bg-ps-light border-ps-blue">
                 <div class="text-xs font-bold text-ps-dark">Sewa Kios + 1 Penjaga</div>
-                <div class="text-xs text-ps-blue font-semibold mt-0.5">Rp6.000.000 / bln</div>
+                <div id="scheme-kios-price" class="text-xs text-ps-blue font-semibold mt-0.5">Rp6.025.000 / bln</div>
               </button>
               <button type="button" id="scheme-rumah" onclick="setScheme('rumah')"
                 class="p-3 rounded-xl border text-left transition-all bg-slate-50 border-slate-200 hover:bg-slate-100">
                 <div class="text-xs font-bold text-slate-700">Rumah Sendiri + Jaga Sendiri</div>
-                <div class="text-xs text-slate-500 font-semibold mt-0.5">Rp2.550.000 / bln</div>
+                <div id="scheme-rumah-price" class="text-xs text-slate-500 font-semibold mt-0.5">Rp2.575.000 / bln</div>
               </button>
+            </div>
+          </div>
+
+          <!-- Provider & Paket Internet Wi-Fi -->
+          <div class="pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Provider &amp; Paket Internet</label>
+              <span id="val-isp-price" class="text-xs font-bold text-ps-dark bg-ps-light px-2.5 py-0.5 rounded-lg">Rp375.000/bln</span>
+            </div>
+
+            <!-- Pilihan Provider Populer -->
+            <div id="isp-provider-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+
+            <!-- Slider Pilihan Paket dari Provider Terpilih -->
+            <div id="isp-slider-box" class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span id="val-isp-pkg-name" class="text-xs font-bold text-slate-800">Home Internet 1D • 300 Mbps</span>
+                <span id="badge-isp-rec" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  ★ Rekomendasi Rental
+                </span>
+              </div>
+
+              <div id="isp-slider-control">
+                <input id="input-isp-pkg" type="range" min="0" max="3" step="1" value="1" oninput="onIspSliderChange()" class="w-full" />
+                <div id="isp-pkg-ticks" class="grid gap-1 mt-1.5"></div>
+              </div>
+
+              <p id="val-isp-desc" class="text-[11px] text-slate-600 leading-snug">
+                Paling populer di rental PS: koneksi fiber stabil, upload kencang, ideal untuk 5–10 unit &amp; update game PS4/PS5.
+              </p>
             </div>
           </div>
 
@@ -1402,18 +1432,317 @@
   <script>
     // State global simulator
     const state = {
-      scheme: 'kios', // 'kios' (Rp6.000.000/bln) | 'rumah' (Rp2.550.000/bln)
+      scheme: 'kios', // 'kios' (base Rp5.650.000 + internet) | 'rumah' (base Rp2.200.000 + internet)
+      ispProvider: 'biznet', // Default provider paling populer & direkomendasikan di rental PS
+      ispPkgIndex: 1, // Default paket: Biznet Home 1D (300 Mbps - Rp375.000/bln)
       cashflowChart: null,
       modalDonutChart: null,
       opexBarChart: null,
       modalChartsInitialized: false,
     };
 
-    // Konstanta biaya operasional bulanan
-    const OPEX_MAP = {
-      kios: 6000000,
-      rumah: 2550000,
+    // Biaya operasional dasar bulanan di luar biaya internet Wi-Fi
+    const BASE_OPEX_NO_NET = {
+      kios: 5650000, // Gaji Rp2jt + Sewa Rp1,5jt + Listrik Rp1,5jt + Servis Rp650rb
+      rumah: 2200000, // Listrik + Servis & perawatan rumahan
     };
+
+    // Daftar Provider Internet Populer Indonesia (Estimasi Harga Paket 2026)
+    const ISP_PROVIDERS = {
+      biznet: {
+        name: 'Biznet Home',
+        shortName: 'Biznet',
+        tag: '★ Populer',
+        recommendedIndex: 1,
+        packages: [
+          {
+            name: 'Home Internet 0D',
+            speed: '100 Mbps',
+            shortPrice: '250rb',
+            price: 250000,
+            desc: 'Paket ekonomis fiber Biznet, cukup lancar untuk 3–5 unit PS4/PS5.',
+          },
+          {
+            name: 'Home Internet 1D',
+            speed: '300 Mbps',
+            shortPrice: '375rb',
+            price: 375000,
+            recommended: true,
+            desc: 'Paling populer di rental PS: koneksi fiber stabil, upload kencang, ideal untuk 5–10 unit & update game PS4/PS5.',
+          },
+          {
+            name: 'Home Internet 2D',
+            speed: '400 Mbps',
+            shortPrice: '575rb',
+            price: 575000,
+            desc: 'Cocok untuk rental ramai dengan banyak unit PS5 main online bersamaan.',
+          },
+          {
+            name: 'Gamers 3D',
+            speed: '500 Mbps',
+            shortPrice: '700rb',
+            price: 700000,
+            desc: 'Dilengkapi IP Public & prioritas routing game, cocok untuk rental besar 10+ unit atau turnamen.',
+          },
+        ],
+      },
+      indihome: {
+        name: 'IndiHome',
+        shortName: 'IndiHome',
+        tag: 'Jangkauan Luas',
+        recommendedIndex: 2,
+        packages: [
+          {
+            name: 'Internet Only 50',
+            speed: '50 Mbps',
+            shortPrice: '240rb',
+            price: 240000,
+            desc: 'Pilihan hemat untuk rental rumahan 3–4 unit di area jangkauan Telkom.',
+          },
+          {
+            name: 'Internet Only 75',
+            speed: '75 Mbps',
+            shortPrice: '265rb',
+            price: 265000,
+            desc: 'Cukup untuk 4–5 unit dengan pemakaian kasual & update rutin.',
+          },
+          {
+            name: 'Internet Only 150',
+            speed: '150 Mbps',
+            shortPrice: '325rb',
+            price: 325000,
+            recommended: true,
+            desc: 'Rekomendasi terbaik IndiHome untuk rental kios 5–8 unit dengan jangkauan hampir di seluruh daerah.',
+          },
+          {
+            name: 'Internet Only 200',
+            speed: '200 Mbps',
+            shortPrice: '490rb',
+            price: 490000,
+            desc: 'Untuk kios rental berkapasitas besar yang membutuhkan bandwidth lega.',
+          },
+        ],
+      },
+      myrepublic: {
+        name: 'MyRepublic',
+        shortName: 'MyRepublic',
+        tag: 'Tanpa FUP',
+        recommendedIndex: 0,
+        packages: [
+          {
+            name: 'Velo',
+            speed: '150 Mbps',
+            shortPrice: '275rb',
+            price: 275000,
+            recommended: true,
+            desc: 'Favorit gamer & rental: simetris 1:1 dan unlimited tanpa FUP dengan harga sangat kompetitif.',
+          },
+          {
+            name: 'Nova',
+            speed: '250 Mbps',
+            shortPrice: '350rb',
+            price: 350000,
+            desc: 'Sangat nyaman untuk 6–10 unit PS4/PS5 plus Wi-Fi pengunjung sekaligus.',
+          },
+          {
+            name: 'Wonder',
+            speed: '500 Mbps',
+            shortPrice: '500rb',
+            price: 500000,
+            desc: 'Download game PS5 puluhan GB selesai dalam hitungan menit tanpa FUP.',
+          },
+          {
+            name: 'MyGamer Gold',
+            speed: '500 Mbps',
+            shortPrice: '550rb',
+            price: 550000,
+            desc: 'Routing khusus gaming low-latency & IP Public, ideal untuk rental kompetitif.',
+          },
+        ],
+      },
+      iconnet: {
+        name: 'ICONNET (PLN)',
+        shortName: 'ICONNET',
+        tag: 'Hemat PLN',
+        recommendedIndex: 2,
+        packages: [
+          {
+            name: 'ICONNET 35',
+            speed: '35 Mbps',
+            shortPrice: '220rb',
+            price: 220000,
+            desc: 'Paket fiber paling ekonomis dari PLN untuk rental pemula / rumahan.',
+          },
+          {
+            name: 'ICONNET 50',
+            speed: '50 Mbps',
+            shortPrice: '280rb',
+            price: 280000,
+            desc: 'Seimbang untuk rental 3–5 unit dengan budget operasional ketat.',
+          },
+          {
+            name: 'ICONNET 100',
+            speed: '100 Mbps',
+            shortPrice: '365rb',
+            price: 365000,
+            recommended: true,
+            desc: 'Rekomendasi ICONNET untuk kios rental 5+ unit dengan jaringan fiber PLN yang luas.',
+          },
+        ],
+      },
+      firstmedia: {
+        name: 'First Media / XL',
+        shortName: 'First Media',
+        tag: 'Perkotaan',
+        recommendedIndex: 1,
+        packages: [
+          {
+            name: 'Starter',
+            speed: '50 Mbps',
+            shortPrice: '205rb',
+            price: 205000,
+            desc: 'Paket dasar internet rumah untuk rental kecil di area perkotaan.',
+          },
+          {
+            name: 'Joy',
+            speed: '100 Mbps',
+            shortPrice: '295rb',
+            price: 295000,
+            recommended: true,
+            desc: 'Paket paling diminati untuk kios rental perkotaan dengan 5–6 unit.',
+          },
+          {
+            name: 'Stream',
+            speed: '150 Mbps',
+            shortPrice: '420rb',
+            price: 420000,
+            desc: 'Bandwidth ekstra untuk mabar online & download game berukuran besar.',
+          },
+        ],
+      },
+      offline: {
+        name: 'Tanpa Wi-Fi',
+        shortName: 'Offline',
+        tag: 'Rp0 / bln',
+        recommendedIndex: 0,
+        packages: [
+          {
+            name: 'Mode Offline',
+            speed: 'Tanpa Internet',
+            shortPrice: 'Rp0',
+            price: 0,
+            desc: 'Khusus rental PS3 / PS4 HEN murni offline (tanpa mabar online & tanpa PS Plus).',
+          },
+        ],
+      },
+    };
+
+    function getCurrentIspProvider() {
+      return ISP_PROVIDERS[state.ispProvider] || ISP_PROVIDERS.biznet;
+    }
+
+    function getCurrentIspPackage() {
+      const provider = getCurrentIspProvider();
+      const idx = Math.max(0, Math.min(state.ispPkgIndex, provider.packages.length - 1));
+      return provider.packages[idx];
+    }
+
+    function renderIspProviders() {
+      const grid = document.getElementById('isp-provider-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      Object.entries(ISP_PROVIDERS).forEach(([key, prov]) => {
+        const isActive = state.ispProvider === key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectIspProvider(key);
+        btn.className = isActive
+          ? 'px-2.5 py-2 rounded-xl border text-left transition-all bg-ps-light border-ps-blue shadow-xs'
+          : 'px-2.5 py-2 rounded-xl border text-left transition-all bg-slate-50 border-slate-200 hover:bg-slate-100';
+        btn.innerHTML = `
+          <div class="text-[11px] font-bold truncate ${isActive ? 'text-ps-dark' : 'text-slate-700'}">${prov.shortName}</div>
+          <div class="text-[10px] font-medium truncate mt-0.5 ${isActive ? 'text-ps-blue' : 'text-slate-500'}">${prov.tag}</div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderIspSlider() {
+      const provider = getCurrentIspProvider();
+      const slider = document.getElementById('input-isp-pkg');
+      const sliderControl = document.getElementById('isp-slider-control');
+      const ticksEl = document.getElementById('isp-pkg-ticks');
+      const pkgNameEl = document.getElementById('val-isp-pkg-name');
+      const recBadgeEl = document.getElementById('badge-isp-rec');
+      const descEl = document.getElementById('val-isp-desc');
+      const priceBadgeEl = document.getElementById('val-isp-price');
+
+      const pkg = getCurrentIspPackage();
+      const count = provider.packages.length;
+
+      if (pkgNameEl) pkgNameEl.textContent = `${provider.shortName} ${pkg.name} • ${pkg.speed}`;
+      if (priceBadgeEl) priceBadgeEl.textContent = `${formatRupiah(pkg.price)}/bln`;
+      if (descEl) descEl.textContent = pkg.desc;
+      if (recBadgeEl) {
+        recBadgeEl.classList.toggle('hidden', !pkg.recommended);
+      }
+
+      if (sliderControl) {
+        sliderControl.classList.toggle('hidden', count <= 1);
+      }
+
+      if (slider && count > 1) {
+        slider.min = 0;
+        slider.max = count - 1;
+        slider.step = 1;
+        slider.value = state.ispPkgIndex;
+      }
+
+      if (ticksEl && count > 1) {
+        ticksEl.style.gridTemplateColumns = `repeat(${count}, minmax(0, 1fr))`;
+        ticksEl.innerHTML = '';
+        provider.packages.forEach((p, idx) => {
+          const isSelected = idx === state.ispPkgIndex;
+          const tickBtn = document.createElement('button');
+          tickBtn.type = 'button';
+          tickBtn.onclick = () => {
+            state.ispPkgIndex = idx;
+            renderIspSlider();
+            updateSimulation();
+          };
+          tickBtn.className = isSelected
+            ? 'px-1.5 py-1 rounded-lg text-center border border-ps-blue bg-ps-light transition-all'
+            : 'px-1.5 py-1 rounded-lg text-center border border-transparent hover:bg-slate-200/60 transition-all';
+          tickBtn.innerHTML = `
+            <div class="text-[10px] font-bold leading-tight ${isSelected ? 'text-ps-dark' : 'text-slate-700'}">${p.speed}${p.recommended ? ' ★' : ''}</div>
+            <div class="text-[9px] font-semibold leading-tight mt-0.5 ${isSelected ? 'text-ps-blue' : 'text-slate-500'}">${p.shortPrice}</div>
+          `;
+          ticksEl.appendChild(tickBtn);
+        });
+      }
+    }
+
+    function selectIspProvider(providerKey, customPkgIndex = null) {
+      if (!ISP_PROVIDERS[providerKey]) return;
+      state.ispProvider = providerKey;
+      const prov = ISP_PROVIDERS[providerKey];
+      state.ispPkgIndex =
+        customPkgIndex !== null
+          ? Math.max(0, Math.min(customPkgIndex, prov.packages.length - 1))
+          : prov.recommendedIndex;
+      renderIspProviders();
+      renderIspSlider();
+      updateSimulation();
+    }
+
+    function onIspSliderChange() {
+      const slider = document.getElementById('input-isp-pkg');
+      if (!slider) return;
+      state.ispPkgIndex = parseInt(slider.value, 10) || 0;
+      renderIspSlider();
+      updateSimulation();
+    }
 
     /**
      * Format angka menjadi format Rupiah rapi (RpX.XXX.XXX)
@@ -1533,6 +1862,10 @@
         document.getElementById('tarif-ps4').value = 10000;
         document.getElementById('tarif-ps5').value = 18000;
         document.getElementById('input-fnb').value = 0;
+        state.ispProvider = 'biznet';
+        state.ispPkgIndex = ISP_PROVIDERS.biznet.recommendedIndex;
+        renderIspProviders();
+        renderIspSlider();
         setScheme('kios');
       } else if (presetName === 'rumahan') {
         document.getElementById('input-unit-ps3').value = 4;
@@ -1543,6 +1876,10 @@
         document.getElementById('tarif-ps4').value = 10000;
         document.getElementById('tarif-ps5').value = 18000;
         document.getElementById('input-fnb').value = 0;
+        state.ispProvider = 'offline';
+        state.ispPkgIndex = 0;
+        renderIspProviders();
+        renderIspSlider();
         setScheme('rumah');
       } else if (presetName === 'fullps4') {
         document.getElementById('input-unit-ps3').value = 0;
@@ -1553,6 +1890,10 @@
         document.getElementById('tarif-ps4').value = 10000;
         document.getElementById('tarif-ps5').value = 18000;
         document.getElementById('input-fnb').value = 0;
+        state.ispProvider = 'biznet';
+        state.ispPkgIndex = 0;
+        renderIspProviders();
+        renderIspSlider();
         setScheme('kios');
       }
       highlightPreset(presetName);
@@ -1605,9 +1946,26 @@
           totalModal = modalPs3 + modalPs4 + modalPs5 + setupRenov;
         }
 
-        // Operasional Bulanan & Harian
-        const opexMonthly = OPEX_MAP[state.scheme];
+        // Operasional Bulanan & Harian (termasuk paket internet terpilih)
+        const ispProvider = getCurrentIspProvider();
+        const ispPkg = getCurrentIspPackage();
+        const kiosTotalOpex = BASE_OPEX_NO_NET.kios + ispPkg.price;
+        const rumahTotalOpex = BASE_OPEX_NO_NET.rumah + ispPkg.price;
+        const opexMonthly = state.scheme === 'kios' ? kiosTotalOpex : rumahTotalOpex;
         const opexDaily = opexMonthly / 30;
+
+        // Perbarui tampilan nominal bulanan pada tombol skema tempat
+        const kiosPriceEl = document.getElementById('scheme-kios-price');
+        const rumahPriceEl = document.getElementById('scheme-rumah-price');
+        if (kiosPriceEl) kiosPriceEl.textContent = formatRupiah(kiosTotalOpex) + ' / bln';
+        if (rumahPriceEl) rumahPriceEl.textContent = formatRupiah(rumahTotalOpex) + ' / bln';
+
+        // Sinkronkan batang Internet di grafik Tab 2 jika sudah diinisialisasi
+        if (state.opexBarChart) {
+          state.opexBarChart.data.labels[4] = `Internet (${ispProvider.shortName} ${ispPkg.speed})`;
+          state.opexBarChart.data.datasets[0].data[4] = ispPkg.price;
+          state.opexBarChart.update();
+        }
 
         // Pendapatan Sewa per Jam (gabungan semua unit aktif bersamaan)
         const hourlyAllUnits = (uPs3 * tarifPs3) + (uPs4 * tarifPs4) + (uPs5 * tarifPs5);
@@ -1846,8 +2204,10 @@
         },
       });
 
-      // 2. Horizontal Bar Chart: Rincian Operasional Bulanan (Rp6.000.000)
+      // 2. Horizontal Bar Chart: Rincian Operasional Bulanan (sinkron dengan paket internet terpilih)
       const opexCtx = document.getElementById('opexBarChart').getContext('2d');
+      const initIspProv = getCurrentIspProvider();
+      const initIspPkg = getCurrentIspPackage();
       state.opexBarChart = new Chart(opexCtx, {
         type: 'bar',
         data: {
@@ -1856,12 +2216,12 @@
             'Sewa Tempat (Prorata)',
             'Listrik (5 TV, 5 PS, AC)',
             'Dana Servis Stik & Perawatan',
-            'Internet Wi-Fi',
+            `Internet (${initIspProv.shortName} ${initIspPkg.speed})`,
           ],
           datasets: [
             {
               label: 'Biaya per Bulan',
-              data: [2000000, 1500000, 1500000, 650000, 350000],
+              data: [2000000, 1500000, 1500000, 650000, initIspPkg.price],
               backgroundColor: ['#003791', '#0070D1', '#38BDF8', '#F59E0B', '#94A3B8'],
               borderRadius: 8,
               barThickness: 26,
@@ -1880,7 +2240,8 @@
               cornerRadius: 10,
               callbacks: {
                 label: (ctx) => {
-                  const pct = ((ctx.raw / 6000000) * 100).toFixed(1).replace('.', ',');
+                  const totalOpex = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
+                  const pct = ((ctx.raw / totalOpex) * 100).toFixed(1).replace('.', ',');
                   return ` ${formatRupiah(ctx.raw)} (${pct}%)`;
                 },
               },
@@ -2477,6 +2838,8 @@
     // Inisialisasi awal saat halaman selesai dimuat
     window.addEventListener('DOMContentLoaded', () => {
       initXmbBackground();
+      renderIspProviders();
+      renderIspSlider();
       updateSimulation();
     });
   </script>

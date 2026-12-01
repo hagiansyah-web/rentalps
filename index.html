@@ -527,7 +527,7 @@
             </span>
           </div>
           <div id="kpi-modal" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">Rp70.350.000</div>
-          <p id="kpi-modal-sub" class="text-xs text-slate-500 mt-1.5">5 unit + Booth Warmindo (belum termasuk sewa tempat)</p>
+          <p id="kpi-modal-sub" class="text-xs text-slate-500 mt-1.5">5 unit + Full Warmindo (belum termasuk sewa tempat)</p>
         </div>
 
         <!-- KPI 2: Target BEP Operasional -->
@@ -569,7 +569,7 @@
             </span>
           </div>
           <div id="kpi-roi" class="text-2xl sm:text-3xl font-extrabold text-ps-dark mt-3 tracking-tight">~8,7 bulan</div>
-          <p id="kpi-roi-sub" class="text-xs text-slate-500 mt-1.5">Termasuk tambahan laba F&amp;B</p>
+          <p id="kpi-roi-sub" class="text-xs text-slate-500 mt-1.5">Termasuk laba Full Warmindo</p>
         </div>
       </div>
 
@@ -811,28 +811,45 @@
             </div>
           </div>
 
-          <!-- Tambahan Laba Bersih F&B & Paket Modal Warmindo -->
-          <div class="pt-3 border-t border-slate-100 space-y-2.5">
-            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2.5 cursor-pointer">
-              <span class="min-w-0">
-                <span class="block text-xs font-bold text-slate-900">Sertakan Paket Booth Warmindo</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5">Tambahkan modal peralatan &amp; stok awal Warmindo (+Rp4.550.000)</span>
-              </span>
-              <input id="input-warmindo-enabled" type="checkbox" checked onchange="updateSimulation()"
-                class="h-4 w-4 rounded border-slate-300 accent-sky-400 cursor-pointer shrink-0" />
-            </label>
+          <!-- Tambahan Laba Bersih F&B & Pilihan Modal F&B (Warmindo / Minuman Saja / Tidak Ada) -->
+          <div class="pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Tambahan F&amp;B &amp; Modal</label>
+              <span id="val-fnb-modal-badge" class="text-[11px] font-bold text-ps-dark bg-ps-light px-2.5 py-0.5 rounded-lg">Modal: +Rp4.550.000</span>
+            </div>
 
-            <div>
-              <div class="flex justify-between items-center mb-1.5">
-                <span class="text-sm font-semibold text-slate-700">Laba Bersih F&amp;B / Warmindo (bln)</span>
-                <span id="val-fnb" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">Rp1.500.000</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="fnb-mode-warmindo" onclick="selectFnbMode('warmindo')"
+                class="fnb-mode-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-all text-center bg-ps-light border-ps-blue text-ps-dark">
+                Full Warmindo
+                <span class="block text-[10px] font-normal text-ps-blue mt-0.5">+Rp4,55jt</span>
+              </button>
+              <button type="button" id="fnb-mode-minuman" onclick="selectFnbMode('minuman')"
+                class="fnb-mode-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
+                Minuman Saja
+                <span class="block text-[10px] font-normal text-slate-500 mt-0.5">+Rp2,0jt</span>
+              </button>
+              <button type="button" id="fnb-mode-none" onclick="selectFnbMode('none')"
+                class="fnb-mode-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
+                Tidak Ada
+                <span class="block text-[10px] font-normal text-slate-500 mt-0.5">Rp0</span>
+              </button>
+            </div>
+
+            <div id="fnb-slider-wrap" class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2 transition-opacity">
+              <div class="flex justify-between items-center gap-2">
+                <span id="label-fnb-profit" class="text-xs sm:text-sm font-semibold text-slate-700">Laba Bersih Full Warmindo (bln)</span>
+                <span id="val-fnb" class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg whitespace-nowrap">Rp1.500.000</span>
               </div>
               <input id="input-fnb" type="range" min="0" max="3000000" step="100000" value="1500000" oninput="updateSimulation()" class="w-full" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <div class="flex justify-between text-[11px] text-slate-400">
                 <span>Rp0</span>
                 <span>Rp1.500.000</span>
                 <span>Rp3.000.000</span>
               </div>
+              <p id="val-fnb-hint" class="text-[10px] text-slate-500 leading-snug pt-0.5">
+                Estimasi laba bersih mi instan, kopi/teh, minuman dingin &amp; camilan (sudah dikurangi modal bahan &amp; gas).
+              </p>
             </div>
           </div>
         </div>
@@ -930,7 +947,7 @@
               Dinamis • Sinkron Simulator
             </span>
             <h2 id="modal-donut-title" class="text-lg font-bold text-slate-900">Komposisi Modal Awal (5 Unit)</h2>
-            <p id="modal-donut-sub" class="text-xs text-slate-500 mt-0.5">3× PS4 Slim + 2× PS5 Slim + Booth Warmindo — Total Peralatan: <strong class="text-slate-800">Rp70.350.000</strong></p>
+            <p id="modal-donut-sub" class="text-xs text-slate-500 mt-0.5">3× PS4 Slim + 2× PS5 Slim + Full Warmindo — Total Peralatan: <strong class="text-slate-800">Rp70.350.000</strong></p>
           </div>
 
           <div class="relative h-64 sm:h-72 w-full my-2">
@@ -978,89 +995,41 @@
         </div>
       </div>
 
-      <!-- Kartu Rincian Kebutuhan & Modal Awal Warmindo (Dinamis sinkron dengan Toggle Warmindo) -->
-      <div id="warmindo-breakdown-card" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Kartu Rincian Kebutuhan & Modal Awal F&B (Dinamis: Full Warmindo / Minuman Saja / Tidak Ada) -->
+      <div id="fnb-breakdown-card" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <span id="warmindo-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1">
+            <span id="fnb-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              Aktif • Masuk Komposisi Modal
+              Aktif • Full Warmindo (+Rp4.550.000)
             </span>
-            <h3 class="text-lg font-extrabold text-slate-900">Rincian Kebutuhan &amp; Modal Awal Booth Warmindo</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Estimasi peralatan dapur mini &amp; stok awal F&amp;B untuk kolaborasi <strong>Rental PS + Warmindo</strong> (total <strong class="text-slate-900">Rp4.550.000</strong>).</p>
+            <h3 id="fnb-card-title" class="text-lg font-extrabold text-slate-900">Rincian Kebutuhan &amp; Modal Awal Full Warmindo</h3>
+            <p id="fnb-card-desc" class="text-xs text-slate-500 mt-0.5">Estimasi peralatan dapur mini &amp; stok awal F&amp;B untuk kolaborasi <strong>Rental PS + Warmindo</strong> (total <strong class="text-slate-900">Rp4.550.000</strong>).</p>
           </div>
-          <button id="warmindo-toggle-tab2-btn" type="button" onclick="toggleWarmindoFromTab2()"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold border border-ps-blue bg-ps-light text-ps-dark hover:opacity-90 transition-all shrink-0 self-start sm:self-center">
-            Nonaktifkan Paket Warmindo
-          </button>
+
+          <div class="grid grid-cols-3 gap-1.5 shrink-0 self-start lg:self-center">
+            <button type="button" id="tab2-fnb-warmindo" onclick="selectFnbMode('warmindo')"
+              class="tab2-fnb-btn px-3 py-2 rounded-xl text-xs font-bold border border-ps-blue bg-ps-light text-ps-dark transition-all text-center">
+              Full Warmindo
+              <span class="block text-[10px] font-normal text-ps-blue">+Rp4,55jt</span>
+            </button>
+            <button type="button" id="tab2-fnb-minuman" onclick="selectFnbMode('minuman')"
+              class="tab2-fnb-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all text-center">
+              Minuman Saja
+              <span class="block text-[10px] font-normal text-slate-500">+Rp2,0jt</span>
+            </button>
+            <button type="button" id="tab2-fnb-none" onclick="selectFnbMode('none')"
+              class="tab2-fnb-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all text-center">
+              Tidak Ada
+              <span class="block text-[10px] font-normal text-slate-500">Rp0</span>
+            </button>
+          </div>
         </div>
 
-        <div id="warmindo-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900">Showcase Cooler / Kulkas Minuman</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Unit</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">Showcase mini 1 pintu (bekas mulus / baru compact) untuk minuman dingin, es teh, &amp; air mineral.</p>
-            </div>
-            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp1.600.000</div>
-          </div>
+        <div id="fnb-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
 
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900">Booth Mini &amp; Rak Display Mi/Kopi</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Set</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">Meja konter kasir/dapur mini, rak gantung rentengan kopi &amp; etalase camilan rapi.</p>
-            </div>
-            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp750.000</div>
-          </div>
-
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900">Kompor 2 Tungku + 2 Tabung LPG 3kg</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Paket</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">Kompor gas Rinnai/Miyako + selang regulator SNI + 2 tabung (1 pakai, 1 cadangan).</p>
-            </div>
-            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp650.000</div>
-          </div>
-
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900">Dispenser Panas/Dingin + Galon &amp; Teko</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Set</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">Mempercepat seduh kopi/teh &amp; rebus air mi instan saat jam ramai mabar.</p>
-            </div>
-            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp550.000</div>
-          </div>
-
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900">Peralatan Masak &amp; Alat Saji</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">1 Paket</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">Panci rebus, wajan telur, 12 mangkuk, 12 gelas plastik/cup, sendok-garpu, nampan &amp; tisu.</p>
-            </div>
-            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp450.000</div>
-          </div>
-
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900">Stok Awal Bahan &amp; Minuman</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Belanja Awal</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">5 dus mi instan, telur, kopi/teh/susu sachet, camilan kemasan, &amp; minuman botol dingin.</p>
-            </div>
-            <div class="text-sm font-extrabold text-emerald-600 mt-2.5">Rp550.000</div>
-          </div>
+        <div id="fnb-compare-note" class="bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+          <span><strong>Bandingkan Modal F&amp;B:</strong> Full Warmindo <strong>Rp4.550.000</strong> (6 pos, dapur + showcase) vs Minuman Saja <strong>Rp2.000.000</strong> (2 pos, showcase + stok minuman — hemat <strong>Rp2.550.000</strong>).</span>
         </div>
       </div>
 
@@ -1087,7 +1056,7 @@
                 <td class="py-4 px-4 font-bold text-slate-900">Rumahan Pemula (4 Unit)</td>
                 <td class="py-4 px-4 text-slate-600">4× PS3 HEN + 4× TV 43&quot; FHD + Billing 6CH + CCTV + Kipas</td>
                 <td class="py-4 px-4 font-extrabold text-slate-900">Rp28.530.000</td>
-                <td class="py-4 px-4 text-slate-600">Skala garasi/teras rumah tanpa sewa &amp; tanpa booth Warmindo, cocok uji pasar awal.</td>
+                <td class="py-4 px-4 text-slate-600">Skala garasi/teras rumah tanpa sewa &amp; tanpa F&amp;B, cocok uji pasar awal.</td>
                 <td class="py-4 px-4 text-right">
                   <button onclick="simulateFromTable('rumahan')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-ps-dark hover:text-white text-slate-700 text-xs font-semibold transition-colors">
                     Simulasikan →
@@ -2072,6 +2041,7 @@
     const state = {
       ispProvider: 'biznet', // Default provider paling populer & direkomendasikan di rental PS
       ispPkgIndex: 1, // Default paket: Biznet Home 1D (300 Mbps - Rp375.000/bln)
+      fnbMode: 'warmindo', // Pilihan F&B: 'warmindo' (Rp4,55jt) | 'minuman' (Rp2,0jt) | 'none' (Rp0)
       forceCustom: false,
       lastModalData: null,
       cashflowChart: null,
@@ -2469,24 +2439,130 @@
       }
     }
 
-    // Definisi 3 preset model bisnis rental PS populer dari channel YouTube Ferry Pratondo
-    const WARMINDO_MODAL_TOTAL = 4550000; // Showcase 1,6jt + Booth 750rb + Kompor+LPG 650rb + Dispenser 550rb + Alat Masak 450rb + Stok Awal 550rb
+    // Definisi 3 opsi paket F&B (Full Warmindo, Minuman Saja / Showcase, atau Tidak Ada)
+    const FNB_MODES = {
+      warmindo: {
+        id: 'warmindo',
+        label: 'Full Warmindo',
+        shortLabel: 'Full Warmindo',
+        modalLabel: 'Paket Full Warmindo & Stok Awal F&B (6 pos)',
+        modalCost: 4550000,
+        defaultProfit: 1500000,
+        profitLabel: 'Laba Bersih Full Warmindo (bln)',
+        sliderHint: 'Estimasi laba bersih mi instan, kopi/teh, minuman dingin & camilan (sudah dikurangi modal bahan & gas).',
+        cardTitle: 'Rincian Kebutuhan & Modal Awal Full Warmindo',
+        cardDesc: 'Estimasi peralatan dapur mini & stok awal F&B untuk kolaborasi <strong>Rental PS + Warmindo</strong> (total <strong class="text-slate-900">Rp4.550.000</strong>).',
+        color: '#FB923C',
+        items: [
+          {
+            title: 'Showcase Cooler / Kulkas Minuman',
+            badge: '1 Unit',
+            badgeType: 'ps',
+            desc: 'Showcase mini 1 pintu (bekas mulus / baru compact) untuk minuman dingin, es teh, & air mineral.',
+            price: 1600000,
+          },
+          {
+            title: 'Booth Mini & Rak Display Mi/Kopi',
+            badge: '1 Set',
+            badgeType: 'ps',
+            desc: 'Meja konter kasir/dapur mini, rak gantung rentengan kopi & etalase camilan rapi.',
+            price: 750000,
+          },
+          {
+            title: 'Kompor 2 Tungku + 2 Tabung LPG 3kg',
+            badge: '1 Paket',
+            badgeType: 'ps',
+            desc: 'Kompor gas Rinnai/Miyako + selang regulator SNI + 2 tabung (1 pakai, 1 cadangan).',
+            price: 650000,
+          },
+          {
+            title: 'Dispenser Panas/Dingin + Galon & Teko',
+            badge: '1 Set',
+            badgeType: 'ps',
+            desc: 'Mempercepat seduh kopi/teh & rebus air mi instan saat jam ramai mabar.',
+            price: 550000,
+          },
+          {
+            title: 'Peralatan Masak & Alat Saji',
+            badge: '1 Paket',
+            badgeType: 'ps',
+            desc: 'Panci rebus, wajan telur, 12 mangkuk, 12 gelas plastik/cup, sendok-garpu, nampan & tisu.',
+            price: 450000,
+          },
+          {
+            title: 'Stok Awal Bahan & Minuman',
+            badge: 'Belanja Awal',
+            badgeType: 'amber',
+            desc: '5 dus mi instan, telur, kopi/teh/susu sachet, camilan kemasan, & minuman botol dingin.',
+            price: 550000,
+          },
+        ],
+      },
+      minuman: {
+        id: 'minuman',
+        label: 'Minuman Saja',
+        shortLabel: 'Showcase & Minuman',
+        modalLabel: 'Paket Showcase & Stok Awal Minuman Dingin (2 pos)',
+        modalCost: 2000000,
+        defaultProfit: 600000,
+        profitLabel: 'Laba Bersih Minuman Saja (bln)',
+        sliderHint: 'Estimasi laba bersih minuman dingin siap saji dari showcase (air mineral, teh, kopi botol, isotonik) tanpa dapur masak.',
+        cardTitle: 'Rincian Kebutuhan & Modal Awal Showcase + Minuman',
+        cardDesc: 'Opsi ringkas tanpa kompor/masak: cukup pengadaan <strong>showcase pendingin &amp; stok awal minuman dingin</strong> (total <strong class="text-slate-900">Rp2.000.000</strong>).',
+        color: '#FB923C',
+        items: [
+          {
+            title: 'Showcase Cooler / Kulkas Minuman',
+            badge: '1 Unit',
+            badgeType: 'ps',
+            desc: 'Showcase mini 1 pintu (bekas mulus / baru compact) hemat ruang untuk display minuman botol & kaleng dingin.',
+            price: 1600000,
+          },
+          {
+            title: 'Stok Awal Minuman Dingin & Pendukung',
+            badge: 'Belanja Awal',
+            badgeType: 'amber',
+            desc: '5–6 dus campuran air mineral, teh/kopi botol siap minum, isotonik/soda, plus sedotan, tisu & tempat sampah botol.',
+            price: 400000,
+          },
+        ],
+      },
+      none: {
+        id: 'none',
+        label: 'Tidak Ada',
+        shortLabel: 'Tanpa F&B',
+        modalLabel: '',
+        modalCost: 0,
+        defaultProfit: 0,
+        profitLabel: 'Laba Bersih F&B (Nonaktif)',
+        sliderHint: 'Opsi F&B nonaktif — pendapatan murni dari sewa jam PS (modal F&B Rp0 & laba F&B Rp0).',
+        cardTitle: 'Rincian Kebutuhan & Modal Awal F&B (Nonaktif)',
+        cardDesc: 'Saat ini simulasi berjalan <strong>tanpa tambahan F&amp;B (Rp0)</strong>. Klik <strong>Minuman Saja (+Rp2,0jt)</strong> atau <strong>Full Warmindo (+Rp4,55jt)</strong> di samping untuk membandingkan modal &amp; ROI.',
+        color: '#FB923C',
+        items: [],
+      },
+    };
 
+    function getFnbModeConfig(mode) {
+      return FNB_MODES[mode] || FNB_MODES.none;
+    }
+
+    // Definisi 3 preset model bisnis rental PS populer dari channel YouTube Ferry Pratondo
     const PRESET_CONFIGS = {
       warmindo: {
         uPs3: 0, uPs4: 3, uPs5: 2, jamAktif: 6,
         tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
         sewaBulanan: 1500000, penjagaQty: 1, penjagaGajiPerOrg: 2000000,
         jamBuka: 12, coolingKey: 'ac1', fnbMonthly: 1500000,
-        warmindoEnabled: true,
+        fnbMode: 'warmindo',
         ispProvider: 'biznet', ispPkgIndex: 1,
       },
       rumahan: {
         uPs3: 4, uPs4: 0, uPs5: 0, jamAktif: 6,
         tarifPs3: 5500, tarifPs4: 10000, tarifPs5: 18000,
         sewaBulanan: 0, penjagaQty: 0, penjagaGajiPerOrg: 2000000,
-        jamBuka: 12, coolingKey: 'kipas', fnbMonthly: 300000,
-        warmindoEnabled: false,
+        jamBuka: 12, coolingKey: 'kipas', fnbMonthly: 0,
+        fnbMode: 'none',
         ispProvider: 'offline', ispPkgIndex: 0,
       },
       lounge: {
@@ -2494,7 +2570,7 @@
         tarifPs3: 5500, tarifPs4: 12000, tarifPs5: 20000,
         sewaBulanan: 2500000, penjagaQty: 2, penjagaGajiPerOrg: 2000000,
         jamBuka: 16, coolingKey: 'ac2', fnbMonthly: 2500000,
-        warmindoEnabled: true,
+        fnbMode: 'warmindo',
         ispProvider: 'biznet', ispPkgIndex: 2,
       },
     };
@@ -2539,7 +2615,7 @@
           current.jamBuka === cfg.jamBuka &&
           current.coolingKey === cfg.coolingKey &&
           current.fnbMonthly === cfg.fnbMonthly &&
-          current.warmindoEnabled === cfg.warmindoEnabled &&
+          current.fnbMode === cfg.fnbMode &&
           current.ispProvider === cfg.ispProvider &&
           current.ispPkgIndex === cfg.ispPkgIndex;
         if (isMatch) return key;
@@ -2548,14 +2624,71 @@
     }
 
     /**
-     * Toggle Paket Booth Warmindo langsung dari Tab 2
+     * Sinkronkan tampilan tombol pemilih mode F&B di Tab 1 & Tab 2
      */
-    function toggleWarmindoFromTab2() {
-      const cb = document.getElementById('input-warmindo-enabled');
-      if (cb) {
-        cb.checked = !cb.checked;
-        updateSimulation();
+    function syncFnbModeControls(mode) {
+      const cfg = getFnbModeConfig(mode);
+      ['warmindo', 'minuman', 'none'].forEach((id) => {
+        const isActive = id === cfg.id;
+        const btn1 = document.getElementById('fnb-mode-' + id);
+        if (btn1) {
+          btn1.className = isActive
+            ? 'fnb-mode-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-all text-center bg-ps-light border-ps-blue text-ps-dark'
+            : 'fnb-mode-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+          const sp = btn1.querySelector('span');
+          if (sp) sp.className = isActive ? 'block text-[10px] font-normal text-ps-blue mt-0.5' : 'block text-[10px] font-normal text-slate-500 mt-0.5';
+        }
+        const btn2 = document.getElementById('tab2-fnb-' + id);
+        if (btn2) {
+          btn2.className = isActive
+            ? 'tab2-fnb-btn px-3 py-2 rounded-xl text-xs font-bold border border-ps-blue bg-ps-light text-ps-dark transition-all text-center'
+            : 'tab2-fnb-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all text-center';
+          const sp2 = btn2.querySelector('span');
+          if (sp2) sp2.className = isActive ? 'block text-[10px] font-normal text-ps-blue' : 'block text-[10px] font-normal text-slate-500';
+        }
+      });
+
+      const modalBadge = document.getElementById('val-fnb-modal-badge');
+      if (modalBadge) {
+        modalBadge.textContent = cfg.modalCost > 0 ? 'Modal: +' + formatRupiah(cfg.modalCost) : 'Modal: Rp0';
       }
+
+      const profitLabel = document.getElementById('label-fnb-profit');
+      if (profitLabel) profitLabel.textContent = cfg.profitLabel;
+
+      const hintEl = document.getElementById('val-fnb-hint');
+      if (hintEl) hintEl.textContent = cfg.sliderHint;
+
+      const fnbSlider = document.getElementById('input-fnb');
+      const fnbWrap = document.getElementById('fnb-slider-wrap');
+      const fnbBadge = document.getElementById('val-fnb');
+      if (fnbSlider) {
+        fnbSlider.disabled = cfg.id === 'none';
+        fnbSlider.classList.toggle('opacity-50', cfg.id === 'none');
+        fnbSlider.classList.toggle('cursor-not-allowed', cfg.id === 'none');
+      }
+      if (fnbWrap) {
+        fnbWrap.classList.toggle('opacity-70', cfg.id === 'none');
+      }
+      if (fnbBadge) {
+        fnbBadge.className =
+          cfg.id === 'none'
+            ? 'text-xs sm:text-sm font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-lg whitespace-nowrap'
+            : 'text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg whitespace-nowrap';
+      }
+    }
+
+    /**
+     * Memilih opsi F&B ('warmindo' | 'minuman' | 'none') dari Tab 1 maupun Tab 2
+     */
+    function selectFnbMode(mode) {
+      const cfg = getFnbModeConfig(mode);
+      state.fnbMode = cfg.id;
+      const fnbSlider = document.getElementById('input-fnb');
+      if (fnbSlider) {
+        fnbSlider.value = cfg.defaultProfit;
+      }
+      updateSimulation();
     }
 
     /**
@@ -2584,9 +2717,8 @@
       document.getElementById('input-penjaga-gaji').value = cfg.penjagaGajiPerOrg;
       document.getElementById('input-jam-buka').value = cfg.jamBuka;
       document.getElementById('input-cooling').value = cfg.coolingKey;
+      state.fnbMode = cfg.fnbMode;
       document.getElementById('input-fnb').value = cfg.fnbMonthly;
-      const warmindoCb = document.getElementById('input-warmindo-enabled');
-      if (warmindoCb) warmindoCb.checked = cfg.warmindoEnabled;
       state.ispProvider = cfg.ispProvider;
       state.ispPkgIndex = cfg.ispPkgIndex;
       renderIspProviders();
@@ -2617,7 +2749,15 @@
         const tarifPs3 = Math.max(0, parseInt(document.getElementById('tarif-ps3').value, 10) || 0);
         const tarifPs4 = Math.max(0, parseInt(document.getElementById('tarif-ps4').value, 10) || 0);
         const tarifPs5 = Math.max(0, parseInt(document.getElementById('tarif-ps5').value, 10) || 0);
-        const fnbMonthly = parseInt(document.getElementById('input-fnb').value, 10) || 0;
+
+        const fnbMode = state.fnbMode || 'warmindo';
+        const fnbCfg = getFnbModeConfig(fnbMode);
+        const fnbInputEl = document.getElementById('input-fnb');
+        if (fnbMode === 'none' && fnbInputEl && fnbInputEl.value !== '0') {
+          fnbInputEl.value = 0;
+        }
+        const fnbMonthly = fnbMode === 'none' ? 0 : (parseInt(fnbInputEl.value, 10) || 0);
+        syncFnbModeControls(fnbMode);
 
         // Perbarui label nilai slider
         document.getElementById('val-unit-ps3').textContent = uPs3 + ' unit';
@@ -2628,12 +2768,10 @@
 
         const jamBuka = Math.max(1, parseInt(document.getElementById('input-jam-buka').value, 10) || 12);
         const coolingKey = document.getElementById('input-cooling').value || 'ac1';
-        const warmindoCb = document.getElementById('input-warmindo-enabled');
-        const warmindoEnabled = warmindoCb ? warmindoCb.checked : true;
 
         // Perhitungan Modal Peralatan otomatis (single source of truth dari buildModalItems):
-        // Termasuk TV sesuai segmen, Billing Otomatis (Mitraboss/Relay), Stabilizer+CCTV, Stik Cadangan TMR/Hall Effect, AC/Kipas, 2 Kursi Lesehan/unit, & opsional Booth Warmindo
-        const modalItems = buildModalItems(uPs3, uPs4, uPs5, coolingKey, warmindoEnabled);
+        // Termasuk TV sesuai segmen, Billing Otomatis (Mitraboss/Relay), Stabilizer+CCTV, Stik Cadangan TMR/Hall Effect, AC/Kipas, 2 Kursi Lesehan/unit, & pilihan F&B (Full Warmindo / Minuman Saja / Tidak Ada)
+        const modalItems = buildModalItems(uPs3, uPs4, uPs5, coolingKey, fnbMode);
         const totalModal = modalItems.reduce((sum, item) => sum + item.value, 0);
 
         // Operasional Bulanan & Harian (sewa tempat + gaji penjaga + listrik dinamis + servis per unit + internet)
@@ -2733,7 +2871,7 @@
           jamBuka,
           coolingKey,
           fnbMonthly,
-          warmindoEnabled,
+          fnbMode,
           ispProvider: state.ispProvider,
           ispPkgIndex: state.ispPkgIndex,
         });
@@ -2750,7 +2888,7 @@
           jamBuka,
           coolingKey,
           coolingName,
-          warmindoEnabled,
+          fnbMode,
           listrikKonsolBulanan,
           listrikRuanganBulanan,
           totalListrikBulanan,
@@ -2790,14 +2928,17 @@
         } else if (monthlyNetProfit > 0) {
           const roiMonths = totalModal / monthlyNetProfit;
           roiText = '~' + formatDecimal(roiMonths, 1) + ' bulan';
-          roiSub = fnbMonthly > 0 ? 'Termasuk tambahan laba F&B' : 'Berdasarkan laba bersih saat ini';
+          roiSub =
+            fnbMonthly > 0
+              ? 'Termasuk laba ' + fnbCfg.label
+              : 'Berdasarkan laba bersih saat ini';
         }
 
         // Update 4 Kartu KPI
         document.getElementById('kpi-modal').textContent = formatRupiah(totalModal);
         document.getElementById('kpi-modal-sub').textContent =
           totalUnits +
-          (warmindoEnabled ? ' unit + Booth Warmindo (' : ' unit total (') +
+          (fnbCfg.modalCost > 0 ? ' unit + ' + fnbCfg.shortLabel + ' (' : ' unit total (') +
           (sewaBulanan > 0 ? 'belum termasuk sewa tempat)' : 'pakai tempat sendiri)');
 
         document.getElementById('kpi-bep').innerHTML =
@@ -2968,10 +3109,11 @@
      * - 1 Konsol = 2 Kursi Lesehan Plastik (Olymplast / Napolly) & Bracket/Rak
      * - PS Plus Extra 12 Bln sharing (1 akun = 2 PS5)
      */
-    function buildModalItems(uPs3, uPs4, uPs5, coolingKey = 'ac1', warmindoEnabled = true) {
+    function buildModalItems(uPs3, uPs4, uPs5, coolingKey = 'ac1', fnbMode = 'warmindo') {
       const items = [];
       const totalUnits = uPs3 + uPs4 + uPs5;
-      if (totalUnits <= 0 && !warmindoEnabled) return items;
+      const fnbCfg = getFnbModeConfig(fnbMode);
+      if (totalUnits <= 0 && fnbCfg.modalCost <= 0) return items;
 
       const tv43Units = uPs3 + uPs4;
       const kursiCount = totalUnits * 2;
@@ -3099,12 +3241,12 @@
         }
       }
 
-      // Paket Booth Warmindo & Stok Awal F&B (jika diaktifkan)
-      if (warmindoEnabled) {
+      // Paket F&B sesuai pilihan: Full Warmindo (+Rp4,55jt) atau Minuman Saja / Showcase (+Rp2,0jt)
+      if (fnbCfg.modalCost > 0) {
         items.push({
-          label: 'Paket Booth Warmindo & Stok Awal F&B (6 pos)',
-          value: WARMINDO_MODAL_TOTAL,
-          color: '#FB923C',
+          label: fnbCfg.modalLabel,
+          value: fnbCfg.modalCost,
+          color: fnbCfg.color,
         });
       }
 
@@ -3116,23 +3258,88 @@
      */
     function updateModalBreakdownUI(data) {
       state.lastModalData = data;
-      const items = buildModalItems(data.uPs3, data.uPs4, data.uPs5, data.coolingKey, data.warmindoEnabled);
+      const fnbCfg = getFnbModeConfig(data.fnbMode);
+      const items = buildModalItems(data.uPs3, data.uPs4, data.uPs5, data.coolingKey, data.fnbMode);
 
-      // Sinkronkan tampilan kartu Rincian Warmindo di Tab 2
-      const warmindoBadge = document.getElementById('warmindo-status-badge');
-      const warmindoBtn = document.getElementById('warmindo-toggle-tab2-btn');
-      const warmindoGrid = document.getElementById('warmindo-items-grid');
-      if (warmindoBadge && warmindoBtn && warmindoGrid) {
-        if (data.warmindoEnabled) {
-          warmindoBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1';
-          warmindoBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Aktif • Masuk Komposisi Modal';
-          warmindoBtn.textContent = 'Nonaktifkan Paket Warmindo';
-          warmindoGrid.classList.remove('opacity-50');
+      // Sinkronkan tampilan kartu Rincian Kebutuhan F&B di Tab 2 (Warmindo / Minuman Saja / Tidak Ada)
+      const fnbBadge = document.getElementById('fnb-status-badge');
+      const fnbTitle = document.getElementById('fnb-card-title');
+      const fnbDesc = document.getElementById('fnb-card-desc');
+      const fnbGrid = document.getElementById('fnb-items-grid');
+      if (fnbBadge && fnbTitle && fnbDesc && fnbGrid) {
+        fnbTitle.textContent = fnbCfg.cardTitle;
+        fnbDesc.innerHTML = fnbCfg.cardDesc;
+
+        if (fnbCfg.id === 'warmindo') {
+          fnbBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1';
+          fnbBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Aktif • Full Warmindo (+Rp4.550.000)';
+          fnbGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
+        } else if (fnbCfg.id === 'minuman') {
+          fnbBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full mb-1';
+          fnbBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Aktif • Showcase &amp; Minuman (+Rp2.000.000)';
+          fnbGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
         } else {
-          warmindoBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full mb-1';
-          warmindoBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Nonaktif • Belum Dihitung di Modal';
-          warmindoBtn.textContent = 'Aktifkan Paket Warmindo (+Rp4,55jt)';
-          warmindoGrid.classList.add('opacity-50');
+          fnbBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full mb-1';
+          fnbBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Nonaktif • Tidak Masuk Modal (Rp0)';
+          fnbGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        }
+
+        if (fnbCfg.items.length > 0) {
+          fnbGrid.innerHTML = fnbCfg.items
+            .map((item) => {
+              const badgeClass =
+                item.badgeType === 'amber'
+                  ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 whitespace-nowrap'
+                  : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark whitespace-nowrap';
+              return `
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-slate-900">${item.title}</span>
+                      <span class="${badgeClass}">${item.badge}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${item.desc}</p>
+                  </div>
+                  <div class="text-sm font-extrabold text-emerald-600 mt-2.5">${formatRupiah(item.price)}</div>
+                </div>
+              `;
+            })
+            .join('');
+        } else {
+          fnbGrid.innerHTML = `
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-900">Opsi 1: Minuman Saja (Showcase)</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">2 Pos</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Showcase mini 1 pintu (Rp1,6jt) + stok awal minuman dingin &amp; pendukung (Rp400rb). Praktis tanpa masak.</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-sm font-extrabold text-emerald-600">+Rp2.000.000</span>
+                <button type="button" onclick="selectFnbMode('minuman')"
+                  class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-ps-blue bg-ps-light text-ps-dark hover:opacity-90 transition-all">
+                  Pakai Opsi Ini
+                </button>
+              </div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-900">Opsi 2: Full Warmindo</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">6 Pos</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Showcase + booth mini + kompor LPG + dispenser + alat masak/saji + stok awal mi, kopi &amp; minuman.</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-sm font-extrabold text-emerald-600">+Rp4.550.000</span>
+                <button type="button" onclick="selectFnbMode('warmindo')"
+                  class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-ps-blue bg-ps-light text-ps-dark hover:opacity-90 transition-all">
+                  Pakai Opsi Ini
+                </button>
+              </div>
+            </div>
+          `;
         }
       }
 
@@ -3151,7 +3358,7 @@
         if (data.uPs3 > 0) parts.push(`${data.uPs3}× PS3`);
         if (data.uPs4 > 0) parts.push(`${data.uPs4}× PS4 Slim`);
         if (data.uPs5 > 0) parts.push(`${data.uPs5}× PS5 Slim`);
-        if (data.warmindoEnabled) parts.push('Booth Warmindo');
+        if (fnbCfg.modalCost > 0) parts.push(fnbCfg.shortLabel);
         const unitDesc = parts.length > 0 ? parts.join(' + ') : 'Pilih minimal 1 unit di Simulator';
         subEl.innerHTML = `${unitDesc} — Total Peralatan: <strong class="text-slate-800">${formatRupiah(data.totalModal)}</strong>`;
       }
@@ -3271,8 +3478,8 @@
     function initModalCharts() {
       const d = state.lastModalData;
       const items = d
-        ? buildModalItems(d.uPs3, d.uPs4, d.uPs5, d.coolingKey, d.warmindoEnabled)
-        : buildModalItems(0, 3, 2, 'ac1', true);
+        ? buildModalItems(d.uPs3, d.uPs4, d.uPs5, d.coolingKey, d.fnbMode)
+        : buildModalItems(0, 3, 2, 'ac1', 'warmindo');
 
       // 1. Donut Chart: Komposisi Modal Awal (Dinamis mengikuti Simulator)
       const donutCtx = document.getElementById('modalDonutChart').getContext('2d');

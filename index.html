@@ -186,6 +186,7 @@
     }
     main .hover\:bg-slate-100:hover,
     main .hover\:bg-slate-50\/80:hover,
+    main .hover\:bg-slate-200\/60:hover,
     main .hover\:bg-white\/70:hover {
       background-color: rgba(255, 255, 255, 0.15);
     }
@@ -205,12 +206,25 @@
     /* Badge & pill highlight aktif ala XMB */
     main .bg-ps-light,
     main .bg-ps-light\/60,
-    main .bg-ps-light\/40 {
+    main .bg-ps-light\/40,
+    main .hover\:bg-ps-light:hover,
+    main .hover\:bg-ps-light\/70:hover {
       background-color: var(--xmb-accent-soft);
       border-color: var(--xmb-accent-border);
     }
-    main .border-ps-blue {
+    main .border-ps-blue,
+    main .bg-white.rounded-2xl.border-ps-blue,
+    main .hover\:border-ps-blue:hover {
       border-color: var(--xmb-accent-border);
+    }
+    main .hover\:text-ps-dark:hover {
+      color: var(--xmb-accent-text);
+    }
+    main .hover\:bg-rose-50:hover {
+      background-color: rgba(244, 63, 94, 0.22);
+    }
+    main .hover\:text-rose-600:hover {
+      color: #fda4af;
     }
     main .bg-emerald-50,
     main .bg-emerald-50\/70,
@@ -431,7 +445,7 @@
               </span>
             </div>
             <p class="text-white/85 text-sm mt-1">
-              Simulasi modal, titik impas (BEP), arus kas, perbandingan PS3 / PS4 / PS5, dan analisis lokasi potensial.
+              Simulasi modal, titik impas (BEP), arus kas, perbandingan PS3 / PS4 / PS5, analisis lokasi, dan panduan sustain.
             </p>
           </div>
         </div>
@@ -512,8 +526,8 @@
               </svg>
             </span>
           </div>
-          <div id="kpi-modal" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">Rp65.000.000</div>
-          <p id="kpi-modal-sub" class="text-xs text-slate-500 mt-1.5">5 unit total (belum termasuk sewa kios)</p>
+          <div id="kpi-modal" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">Rp70.350.000</div>
+          <p id="kpi-modal-sub" class="text-xs text-slate-500 mt-1.5">5 unit + Booth Warmindo (belum termasuk sewa tempat)</p>
         </div>
 
         <!-- KPI 2: Target BEP Operasional -->
@@ -526,8 +540,8 @@
               </svg>
             </span>
           </div>
-          <div id="kpi-bep" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">3,1 jam<span class="text-base font-semibold text-slate-500">/unit/hari</span></div>
-          <p id="kpi-bep-sub" class="text-xs text-slate-500 mt-1.5">Beban operasional: Rp200.000/hari</p>
+          <div id="kpi-bep" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">2,7 jam<span class="text-base font-semibold text-slate-500">/unit/hari</span></div>
+          <p id="kpi-bep-sub" class="text-xs text-slate-500 mt-1.5">Beban operasional: Rp177.196/hari</p>
         </div>
 
         <!-- KPI 3: Laba Bersih Bulanan -->
@@ -540,8 +554,8 @@
               </svg>
             </span>
           </div>
-          <div id="kpi-laba" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-3 tracking-tight">Rp5.880.000</div>
-          <p id="kpi-laba-sub" class="text-xs text-slate-500 mt-1.5">Pendapatan kotor: Rp11.880.000/bln</p>
+          <div id="kpi-laba" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-3 tracking-tight">Rp8.064.119</div>
+          <p id="kpi-laba-sub" class="text-xs text-slate-500 mt-1.5">Pendapatan kotor: Rp13.380.000/bln</p>
         </div>
 
         <!-- KPI 4: Estimasi Balik Modal / ROI -->
@@ -554,8 +568,8 @@
               </svg>
             </span>
           </div>
-          <div id="kpi-roi" class="text-2xl sm:text-3xl font-extrabold text-ps-dark mt-3 tracking-tight">~11,1 bulan</div>
-          <p id="kpi-roi-sub" class="text-xs text-slate-500 mt-1.5">Berdasarkan laba bersih saat ini</p>
+          <div id="kpi-roi" class="text-2xl sm:text-3xl font-extrabold text-ps-dark mt-3 tracking-tight">~8,7 bulan</div>
+          <p id="kpi-roi-sub" class="text-xs text-slate-500 mt-1.5">Termasuk tambahan laba F&amp;B</p>
         </div>
       </div>
 
@@ -674,7 +688,7 @@
           <div class="pt-3 border-t border-slate-100 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Sewa Tempat &amp; Penjaga</label>
-              <span id="val-opex-total-badge" class="text-[11px] font-bold text-amber-800 bg-amber-100/90 px-2.5 py-0.5 rounded-lg">Opex: Rp6.025.000/bln</span>
+              <span id="val-opex-total-badge" class="text-[11px] font-bold text-amber-800 bg-amber-100/90 px-2.5 py-0.5 rounded-lg">Opex: Rp5.315.881/bln</span>
             </div>
 
             <!-- 1. Input Harga Sewa Tempat -->
@@ -762,7 +776,7 @@
               </div>
 
               <div id="val-utility-detail" class="text-[10px] text-slate-600 leading-relaxed pt-1 border-t border-slate-200/70">
-                Listrik PS+TV: <strong>Rp288.711</strong> • AC &amp; Lampu (12 jam): <strong>Rp442.170</strong> • Servis Stik (5 unit): <strong>Rp710.000</strong>
+                Listrik PS+TV (6,0 jam): <strong>Rp288.711</strong> • 1× AC + Lampu (12 jam): <strong>Rp442.170</strong> • Servis (5 unit): <strong>Rp710.000</strong>
               </div>
             </div>
           </div>
@@ -780,7 +794,7 @@
             <!-- Slider Pilihan Paket dari Provider Terpilih -->
             <div id="isp-slider-box" class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <span id="val-isp-pkg-name" class="text-xs font-bold text-slate-800">Home Internet 1D • 300 Mbps</span>
+                <span id="val-isp-pkg-name" class="text-xs font-bold text-slate-800">Biznet Home Internet 1D • 300 Mbps</span>
                 <span id="badge-isp-rec" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                   ★ Rekomendasi Rental
                 </span>
@@ -835,16 +849,16 @@
               </div>
               <span id="bep-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                UNTUNG (+2,9 jam di atas BEP)
+                UNTUNG (+3,3 jam di atas BEP)
               </span>
             </div>
 
             <!-- Progress Bar Visual -->
             <div class="relative pt-7 pb-6">
               <!-- Marker BEP -->
-              <div id="bep-marker" class="absolute top-0 flex flex-col items-center transition-all duration-300 z-10" style="left: 22.14%;">
+              <div id="bep-marker" class="absolute top-0 flex flex-col items-center transition-all duration-300 z-10" style="left: 19.29%; transform: translateX(-50%);">
                 <span id="bep-marker-label" class="text-[11px] font-bold text-amber-700 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md whitespace-nowrap shadow-xs">
-                  BEP: 3,1 jam
+                  BEP: 2,7 jam
                 </span>
                 <div class="w-0.5 h-10 bg-amber-500"></div>
               </div>
@@ -872,11 +886,11 @@
               </div>
               <div class="bg-slate-50 rounded-xl p-3">
                 <div class="text-[11px] font-semibold text-slate-500 uppercase">Operasional / Hari</div>
-                <div id="daily-opex" class="text-base font-extrabold text-slate-900 mt-0.5">Rp200.000</div>
+                <div id="daily-opex" class="text-base font-extrabold text-slate-900 mt-0.5">Rp177.196</div>
               </div>
               <div class="bg-slate-50 rounded-xl p-3">
                 <div class="text-[11px] font-semibold text-slate-500 uppercase">Surplus Harian (Sewa)</div>
-                <div id="daily-surplus" class="text-base font-extrabold text-emerald-600 mt-0.5">+Rp196.000</div>
+                <div id="daily-surplus" class="text-base font-extrabold text-emerald-600 mt-0.5">+Rp218.804</div>
               </div>
             </div>
           </div>
@@ -916,7 +930,7 @@
               Dinamis • Sinkron Simulator
             </span>
             <h2 id="modal-donut-title" class="text-lg font-bold text-slate-900">Komposisi Modal Awal (5 Unit)</h2>
-            <p id="modal-donut-sub" class="text-xs text-slate-500 mt-0.5">3× PS4 Slim + 2× PS5 Slim — Total Peralatan: <strong class="text-slate-800">Rp65.000.000</strong></p>
+            <p id="modal-donut-sub" class="text-xs text-slate-500 mt-0.5">3× PS4 Slim + 2× PS5 Slim + Booth Warmindo — Total Peralatan: <strong class="text-slate-800">Rp70.350.000</strong></p>
           </div>
 
           <div class="relative h-64 sm:h-72 w-full my-2">
@@ -930,7 +944,7 @@
             <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
             </svg>
-            <span id="modal-rent-note"><strong>Catatan Sewa Tempat:</strong> Input sewa saat ini <strong>Rp1.500.000/bln</strong> (<strong>Rp18.000.000/tahun</strong>), dihitung di beban operasional bulanan.</span>
+            <span id="modal-rent-note"><strong>Catatan Sewa Tempat:</strong> Input sewa saat ini <strong>Rp1.500.000/bln</strong> (<strong>Rp18.000.000/tahun</strong>), dihitung pada beban operasional bulanan di samping.</span>
           </div>
         </div>
 
@@ -942,7 +956,7 @@
               Dinamis • Sinkron Simulator
             </span>
             <h2 id="modal-opex-title" class="text-lg font-bold text-slate-900">Rincian Operasional Bulanan (5 Unit)</h2>
-            <p id="modal-opex-sub" class="text-xs text-slate-500 mt-0.5">Total: <strong class="text-slate-800">Rp6.025.000/bulan</strong> atau <strong class="text-slate-800">Rp200.833/hari</strong></p>
+            <p id="modal-opex-sub" class="text-xs text-slate-500 mt-0.5">Total: <strong class="text-slate-800">Rp5.315.881/bulan</strong> atau <strong class="text-slate-800">Rp177.196/hari</strong> (sewa Rp1.500.000 • 1 penjaga • Biznet 300 Mbps)</p>
           </div>
 
           <div class="relative h-72 sm:h-80 w-full my-2">
@@ -952,13 +966,13 @@
           <div class="mt-auto pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
               <div class="text-xs text-slate-600 font-semibold">Pengeluaran per Bulan</div>
-              <div id="modal-opex-current-val" class="text-lg font-extrabold text-slate-900 mt-0.5">Rp6.025.000<span class="text-xs font-normal text-slate-500">/bln</span></div>
-              <div id="modal-opex-current-sub" class="text-[11px] text-slate-500 mt-0.5">Rp200.833 / hari</div>
+              <div id="modal-opex-current-val" class="text-lg font-extrabold text-slate-900 mt-0.5">Rp5.315.881<span class="text-xs font-normal text-slate-500">/bln</span></div>
+              <div id="modal-opex-current-sub" class="text-[11px] text-slate-500 mt-0.5">Rp177.196 / hari</div>
             </div>
             <div class="bg-emerald-50/90 rounded-xl p-3.5 border border-emerald-200/80">
               <div class="text-xs text-emerald-700 font-semibold">Pembanding: Rumah + Jaga Sendiri</div>
-              <div id="modal-opex-self-val" class="text-lg font-extrabold text-emerald-800 mt-0.5">Rp2.525.000<span class="text-xs font-normal text-emerald-600">/bln</span></div>
-              <div id="modal-opex-self-sub" class="text-[11px] text-emerald-700 mt-0.5">Rp84.167 / hari (Hemat 58%)</div>
+              <div id="modal-opex-self-val" class="text-lg font-extrabold text-emerald-800 mt-0.5">Rp1.815.881<span class="text-xs font-normal text-emerald-600">/bln</span></div>
+              <div id="modal-opex-self-sub" class="text-[11px] text-emerald-700 mt-0.5">Rp60.529 / hari (Hemat 66%)</div>
             </div>
           </div>
         </div>
@@ -1232,7 +1246,7 @@
               <div class="bg-ps-light/60 rounded-xl p-3 border border-blue-100">
                 <div class="text-[11px] font-semibold text-ps-dark uppercase">Harga Bekas HEN</div>
                 <div class="text-sm font-extrabold text-slate-900 mt-0.5">Rp2,2 – 4,5 jt</div>
-                <div class="text-[11px] text-slate-600">Fat 2,2jt • Slim 3jt • Pro 4jt</div>
+                <div class="text-[11px] text-slate-600">Fat 2,2jt • Slim 3–3,3jt • Pro 4jt</div>
               </div>
               <div class="bg-ps-light/60 rounded-xl p-3 border border-blue-100">
                 <div class="text-[11px] font-semibold text-ps-dark uppercase">Tarif Sewa</div>
@@ -1409,10 +1423,24 @@
     ======================================================= -->
     <section id="panel-lokasi" class="tab-panel hidden space-y-6">
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Daerah &amp; Lingkungan Mikro Paling Menjanjikan</h2>
-        <p class="text-sm text-slate-500 mt-1">
-          Keberhasilan bisnis rental PS lebih ditentukan oleh <strong>lingkungan mikro</strong> di sekitar kios (jarak jalan kaki/motor 5 menit) dibanding nama kotanya saja.
-        </p>
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-200">
+              Referensi: YouTube Ferry Pratondo (AbelPS Malang)
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Daerah &amp; Lingkungan Mikro Paling Menjanjikan</h2>
+            <p class="text-sm text-slate-500 max-w-3xl leading-relaxed">
+              Keberhasilan bisnis rental PS lebih ditentukan oleh <strong>lingkungan mikro</strong> di sekitar kios (jarak jalan kaki/motor 5 menit) dibanding nama kotanya saja. Dari berbagai review rental lintas kota, pelanggan sekarang memilih tempat yang <strong>luas, adem, terang, rapi, dan mudah parkir</strong> — bukan sekadar yang termurah.
+            </p>
+          </div>
+          <a href="https://www.youtube.com/@ferrypratondo1927" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors shrink-0 self-start md:self-center">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+            Channel Ferry Pratondo ↗
+          </a>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1513,12 +1541,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
                 </svg>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950">Rekomendasi: PS5 AC &amp; Sofa</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950">Rekomendasi: PS5 Ber-AC &amp; Rapi</span>
             </div>
 
             <h3 class="text-lg font-extrabold text-slate-900 mt-4">4. Kota Kabupaten / Pinggiran Kota Besar</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-              Persaingan rental PS5 ber-AC dengan sofa bersih di pusat kota besar sudah cukup padat, sedangkan di area pinggiran atau kota tier-2 masih <strong>minim kompetitor yang rapi &amp; nyaman</strong>.
+              Persaingan rental PS5 ber-AC dengan kursi lesehan bersih di pusat kota besar sudah cukup padat, sedangkan di area pinggiran atau kota tier-2 masih <strong>minim kompetitor yang rapi &amp; nyaman</strong>.
             </p>
           </div>
 
@@ -1526,12 +1554,169 @@
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Strategi Pemenang</div>
             <div class="flex flex-wrap gap-1.5">
               <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Ruangan Ber-AC &amp; Wangi</span>
-              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Sofa Bersih</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Kursi Lesehan Bersih</span>
               <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Kopi &amp; Mi Instan</span>
             </div>
           </div>
         </div>
 
+        <!-- Lokasi 5: Perumahan Baru / Perkampungan (Lokasi "Sepi") -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="p-3 rounded-2xl bg-sky-100 text-sky-700">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-600 text-white">Rekomendasi: PS3 &amp; PS4 HEN</span>
+            </div>
+
+            <h3 class="text-lg font-extrabold text-slate-900 mt-4">5. Perumahan Baru, Perkampungan &amp; Garasi Rumah</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Lokasi &ldquo;sepi&rdquo; tetap bisa untung karena <strong>biaya sewa sangat murah atau Rp0</strong> (pakai rumah sendiri), sehingga BEP lebih cepat walau pengunjung tidak sebanyak kota. Kuncinya suasana akrab &amp; <strong>paket loyalitas</strong> agar pelanggan lokal tidak pindah.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Strategi Pemenang</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Sewa Murah / Rp0</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Main 3 Jam Bonus 30 Menit</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Suasana Homey</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lokasi 6: Ruko Pinggir Jalan Utama / Area Apartemen -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="p-3 rounded-2xl bg-rose-100 text-rose-700">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">Rekomendasi: Game Center 10+ Unit</span>
+            </div>
+
+            <h3 class="text-lg font-extrabold text-slate-900 mt-4">6. Ruko Pinggir Jalan Utama &amp; Area Apartemen</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Cocok untuk konsep <strong>game center modern / Playbox + Warmindo</strong> berkapasitas belasan hingga puluhan unit. Akses kendaraan mudah &amp; terlihat dari jalan jauh lebih unggul dibanding masuk gang sempit yang minim parkir.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Kriteria Titik Ideal</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Terlihat dari Jalan</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Parkir Motor Luas</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Toilet Bersih</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Jarak Antar TV Lega</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Strategi Lokasi Ramai vs Sepi -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full mb-1">Strategi Lokasi</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Lokasi &ldquo;Ramai&rdquo; vs Lokasi &ldquo;Sepi&rdquo; — Dua-duanya Bisa Untung</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Pendekatan berbeda sesuai karakter lokasi, sering dibahas dalam review rental PS di berbagai daerah.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">🏙️ Lokasi Ramai (Komersial / Dekat Kampus &amp; Sekolah)</div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Target area anak muda:</strong> radius dekat kampus, sekolah, kos-kosan, &amp; tongkrongan.</li>
+              <li><strong>Jangan takut kompetitor:</strong> area yang sudah jadi &ldquo;pusat rental&rdquo; justru mudah menarik massa — asal punya nilai lebih (lebih adem, stik terawat, harga bersaing).</li>
+              <li><strong>Kapasitas memadai:</strong> ruang cukup untuk belasan unit dengan jarak antar TV yang nyaman.</li>
+              <li><strong>Sewa lebih mahal:</strong> wajib pakai billing otomatis &amp; F&amp;B agar margin tetap sehat.</li>
+            </ul>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
+            <div class="text-sm font-extrabold text-slate-900">🏡 Lokasi Sepi (Perumahan / Pinggiran / Desa)</div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Tekan biaya tetap:</strong> manfaatkan garasi/rumah sendiri atau sewa murah agar BEP cepat.</li>
+              <li><strong>Suasana homey:</strong> pasar cenderung anak sekitar &amp; komunitas lokal yang loyal — pelayanan akrab jadi kunci.</li>
+              <li><strong>Paket hemat &amp; loyalitas:</strong> misalnya main 3 jam bonus 30 menit, kartu member, atau harga khusus pelajar.</li>
+              <li><strong>Mulai kecil:</strong> 3–4 unit PS3/PS4 HEN dulu, tambah unit setelah okupansi stabil.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studi Kasus dari Channel + Kalkulator Skor Kelayakan Lokasi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Studi Kasus -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full mb-1">Contoh dari Channel</span>
+            <h3 class="text-lg font-extrabold text-slate-900">Pola Lokasi yang Sering Diulas</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Gambaran umum pola lokasi dari konten review &amp; proyek rental di channel Ferry Pratondo.</p>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h4 class="text-sm font-extrabold text-slate-900">Malang — Kota Pelajar &amp; Kampus</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ps-light text-ps-dark">Basis AbelPS</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Konsentrasi mahasiswa &amp; kos-kosan yang padat membuat area sekitar kampus dan apartemen mahasiswa jadi titik favorit untuk rental PS4/PS5 dengan paket begadang.</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h4 class="text-sm font-extrabold text-slate-900">Yogyakarta — Proyek Renovasi Rental</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Dekat Kampus</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Seri video progres renovasi rental di Jogja menunjukkan pentingnya penataan ruang, instalasi listrik rapi, &amp; lokasi di kawasan kampus (mis. area Sleman) yang ramai mahasiswa.</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h4 class="text-sm font-extrabold text-slate-900">Rental PS + Warmindo dekat Kampus</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Konsep Andalan</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Menggabungkan rental dengan warung makan membuat mahasiswa betah nongkrong lebih lama — cocok di lokasi yang dilewati jam makan siang &amp; malam.</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h4 class="text-sm font-extrabold text-slate-900">Rental Rumahan yang Ditinggalkan</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Pelajaran</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Rental yang sempit, pengap, &amp; gelap mulai ditinggalkan pelanggan walau murah. Lokasi strategis tetap harus diimbangi kenyamanan ruang.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Skor Kelayakan Lokasi -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full mb-1">Interaktif</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Skor Kelayakan Calon Lokasi</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Centang kriteria yang dipenuhi calon lokasi Anda saat survey.</p>
+            </div>
+            <button type="button" onclick="resetLocationScore()"
+              class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition-colors">
+              Reset
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-700">Skor Lokasi</span>
+              <span id="location-score-label" class="text-ps-dark">0 / 100</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
+              <div id="location-score-bar" class="h-full rounded-full transition-all duration-300 bg-rose-500" style="width: 0%;"></div>
+            </div>
+            <p id="location-score-verdict" class="text-xs font-semibold text-rose-600">Belum ada kriteria dicentang.</p>
+          </div>
+
+          <div id="location-score-list" class="space-y-2"></div>
+        </div>
       </div>
     </section>
 
@@ -1887,6 +2072,8 @@
     const state = {
       ispProvider: 'biznet', // Default provider paling populer & direkomendasikan di rental PS
       ispPkgIndex: 1, // Default paket: Biznet Home 1D (300 Mbps - Rp375.000/bln)
+      forceCustom: false,
+      lastModalData: null,
       cashflowChart: null,
       modalDonutChart: null,
       opexBarChart: null,
@@ -2590,7 +2777,7 @@
         // Target BEP Harian (jam per unit per hari)
         let bepHoursPerUnit = 0;
         if (hourlyAllUnits > 0) {
-          // Dibulatkan ke atas 1 desimal agar target aman (default: 200.000 / 66.000 = 3.03 -> 3,1 jam)
+          // Dibulatkan ke atas 1 desimal agar target aman (default: 177.196 / 66.000 = 2.68 -> 2,7 jam)
           bepHoursPerUnit = Math.ceil((opexDaily / hourlyAllUnits) * 10) / 10;
         }
 
@@ -2609,7 +2796,9 @@
         // Update 4 Kartu KPI
         document.getElementById('kpi-modal').textContent = formatRupiah(totalModal);
         document.getElementById('kpi-modal-sub').textContent =
-          totalUnits + ' unit total (' + (sewaBulanan > 0 ? 'belum termasuk sewa tempat' : 'pakai tempat sendiri') + ')';
+          totalUnits +
+          (warmindoEnabled ? ' unit + Booth Warmindo (' : ' unit total (') +
+          (sewaBulanan > 0 ? 'belum termasuk sewa tempat)' : 'pakai tempat sendiri)');
 
         document.getElementById('kpi-bep').innerHTML =
           totalUnits > 0
@@ -2962,6 +3151,7 @@
         if (data.uPs3 > 0) parts.push(`${data.uPs3}× PS3`);
         if (data.uPs4 > 0) parts.push(`${data.uPs4}× PS4 Slim`);
         if (data.uPs5 > 0) parts.push(`${data.uPs5}× PS5 Slim`);
+        if (data.warmindoEnabled) parts.push('Booth Warmindo');
         const unitDesc = parts.length > 0 ? parts.join(' + ') : 'Pilih minimal 1 unit di Simulator';
         subEl.innerHTML = `${unitDesc} — Total Peralatan: <strong class="text-slate-800">${formatRupiah(data.totalModal)}</strong>`;
       }
@@ -3003,7 +3193,7 @@
         if (items.length === 0) {
           state.modalDonutChart.data.labels = ['Belum ada unit'];
           state.modalDonutChart.data.datasets[0].data = [1];
-          state.modalDonutChart.data.datasets[0].backgroundColor = ['#CBD5E1'];
+          state.modalDonutChart.data.datasets[0].backgroundColor = ['#475569'];
         } else {
           state.modalDonutChart.data.labels = items.map((i) => i.label);
           state.modalDonutChart.data.datasets[0].data = items.map((i) => i.value);
@@ -3113,7 +3303,7 @@
               callbacks: {
                 label: (ctx) => {
                   const total = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
-                  if (state.lastModalData && state.lastModalData.totalUnits === 0) {
+                  if (ctx.label === 'Belum ada unit') {
                     return ' Belum ada unit konsol dipilih';
                   }
                   const val = ctx.raw;
@@ -3796,7 +3986,7 @@
     const READINESS_STORAGE_KEY = 'rentalps-readiness-checklist';
     const READINESS_ITEMS = [
       { id: 'lokasi', title: 'Survey lokasi & cek kompetitor radius 5 menit', desc: 'Pastikan target pasar cocok dengan pilihan PS3/PS4/PS5.' },
-      { id: 'listrik', title: 'Cek daya PLN (min. 2200VA) & pasang Stabilizer/UPS', desc: 'Hindari jeglek dan lindungi HDD/SSD konsol dari mati lampu.' },
+      { id: 'listrik', title: 'Cek daya PLN (min. 2.200 VA) & pasang Stabilizer/UPS', desc: 'Hindari jeglek dan lindungi HDD/SSD konsol dari mati lampu.' },
       { id: 'billing', title: 'Pasang sistem Billing/Timer otomatis + CCTV', desc: 'Cegah kebocoran omset dan pantau operasional dari HP.' },
       { id: 'stik', title: 'Siapkan stik cadangan & pertimbangkan Hall Effect/TMR', desc: 'Rasio aman 2 stik aktif + 1 cadangan per unit konsol.' },
       { id: 'game', title: 'Update patch bola terbaru (PES / EA FC) & game wajib', desc: 'Pastikan game 2P (bola, fighting, open world) langsung siap main.' },
@@ -3840,7 +4030,7 @@
           : 'flex items-start gap-3 p-3 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-white/70 cursor-pointer transition-all';
         row.innerHTML = `
           <input type="checkbox" ${isChecked ? 'checked' : ''}
-            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-ps-dark focus:ring-ps-blue cursor-pointer shrink-0" />
+            class="mt-0.5 h-4 w-4 rounded border-slate-300 accent-sky-400 cursor-pointer shrink-0" />
           <span class="min-w-0">
             <span class="block text-xs font-bold ${isChecked ? 'text-emerald-900 line-through' : 'text-slate-900'}">${item.title}</span>
             <span class="block text-[11px] ${isChecked ? 'text-emerald-700' : 'text-slate-500'} mt-0.5 leading-snug">${item.desc}</span>
@@ -3937,6 +4127,99 @@
       });
     }
 
+    /**
+     * Kalkulator Skor Kelayakan Calon Lokasi (Tab Lokasi — tersimpan di localStorage)
+     */
+    const LOCATION_SCORE_KEY = 'rentalps-location-score';
+    const LOCATION_CRITERIA = [
+      { id: 'target', weight: 20, title: 'Ada kampus / sekolah / kos-kosan dalam radius 5 menit', desc: 'Target pasar utama rental PS berada sangat dekat.' },
+      { id: 'parkir', weight: 15, title: 'Parkir motor mudah & luas', desc: 'Pelanggan malas mampir jika parkir susah atau masuk gang sempit.' },
+      { id: 'akses', weight: 10, title: 'Terlihat dari jalan / akses kendaraan mudah', desc: 'Visibilitas tinggi = promosi gratis setiap hari.' },
+      { id: 'sewa', weight: 15, title: 'Harga sewa masuk akal terhadap BEP', desc: 'Sewa ≤ 25–30% dari estimasi omzet bulanan.' },
+      { id: 'ruang', weight: 10, title: 'Ruangan cukup luas & jarak antar TV lega', desc: 'Nyaman untuk mabar, tidak saling mengganggu.' },
+      { id: 'listrik', weight: 10, title: 'Daya listrik cukup (min. 2.200 VA) & bisa dinaikkan', desc: 'Aman untuk banyak TV, konsol, dan AC.' },
+      { id: 'kompetitor', weight: 10, title: 'Bisa unggul dari kompetitor sekitar', desc: 'Lebih adem, lebih bersih, stik terawat, atau harga bersaing.' },
+      { id: 'fasilitas', weight: 10, title: 'Ada toilet & ruang untuk F&B / Warmindo', desc: 'Faktor kecil yang membuat pelanggan betah lebih lama.' },
+    ];
+
+    function loadLocationScore() {
+      try {
+        return JSON.parse(window.localStorage.getItem(LOCATION_SCORE_KEY) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function renderLocationScore() {
+      const list = document.getElementById('location-score-list');
+      const bar = document.getElementById('location-score-bar');
+      const label = document.getElementById('location-score-label');
+      const verdict = document.getElementById('location-score-verdict');
+      if (!list) return;
+
+      const checked = loadLocationScore();
+      let score = 0;
+      list.innerHTML = '';
+
+      LOCATION_CRITERIA.forEach((c) => {
+        const isChecked = Boolean(checked[c.id]);
+        if (isChecked) score += c.weight;
+        const row = document.createElement('label');
+        row.className = isChecked
+          ? 'flex items-start gap-3 p-3 rounded-xl border border-emerald-200 bg-emerald-50/75 cursor-pointer transition-all'
+          : 'flex items-start gap-3 p-3 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-white/70 cursor-pointer transition-all';
+        row.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''}
+            class="mt-0.5 h-4 w-4 rounded border-slate-300 accent-sky-400 cursor-pointer shrink-0" />
+          <span class="min-w-0 flex-1">
+            <span class="flex items-center justify-between gap-2">
+              <span class="block text-xs font-bold text-slate-900">${c.title}</span>
+              <span class="text-[10px] font-bold ${isChecked ? 'text-emerald-700' : 'text-ps-dark'} whitespace-nowrap">+${c.weight}</span>
+            </span>
+            <span class="block text-[11px] text-slate-500 mt-0.5 leading-snug">${c.desc}</span>
+          </span>
+        `;
+        row.querySelector('input').addEventListener('change', (e) => {
+          const updated = loadLocationScore();
+          updated[c.id] = e.target.checked;
+          try {
+            window.localStorage.setItem(LOCATION_SCORE_KEY, JSON.stringify(updated));
+          } catch (_) {}
+          renderLocationScore();
+        });
+        list.appendChild(row);
+      });
+
+      if (bar) {
+        bar.style.width = score + '%';
+        bar.className = 'h-full rounded-full transition-all duration-300 ' +
+          (score >= 75 ? 'bg-emerald-500' : score >= 50 ? 'bg-amber-400' : 'bg-rose-500');
+      }
+      if (label) label.textContent = `${score} / 100`;
+      if (verdict) {
+        if (score === 0) {
+          verdict.textContent = 'Belum ada kriteria dicentang.';
+          verdict.className = 'text-xs font-semibold text-rose-600';
+        } else if (score >= 75) {
+          verdict.textContent = 'Sangat layak — lokasi potensial, lanjutkan negosiasi sewa & hitung simulasi.';
+          verdict.className = 'text-xs font-semibold text-emerald-600';
+        } else if (score >= 50) {
+          verdict.textContent = 'Cukup layak — tutupi kekurangan dengan kenyamanan, promo, atau F&B.';
+          verdict.className = 'text-xs font-semibold text-amber-600';
+        } else {
+          verdict.textContent = 'Berisiko — pertimbangkan lokasi lain atau mulai skala kecil dengan sewa murah.';
+          verdict.className = 'text-xs font-semibold text-rose-600';
+        }
+      }
+    }
+
+    function resetLocationScore() {
+      try {
+        window.localStorage.removeItem(LOCATION_SCORE_KEY);
+      } catch (_) {}
+      renderLocationScore();
+    }
+
     // Inisialisasi awal saat halaman selesai dimuat
     window.addEventListener('DOMContentLoaded', () => {
       initXmbBackground();
@@ -3944,6 +4227,7 @@
       renderIspSlider();
       renderReadinessChecklist();
       renderConsoleGames();
+      renderLocationScore();
       updateSimulation();
     });
   </script>
